@@ -434,22 +434,7 @@ function buildLogoSection(){
   sec.appendChild(row);
   clients.parentNode.insertBefore(sec,clients);
 }
-/* ── Hero strip: seamless left-to-right loop ───────────── */
-/* The strip holds the same cards twice; shifting it by one set's width loops it with no jump. */
-function heroCarousel(){
-  document.querySelectorAll('.framer-1yw984n').forEach(function(el){
-    var k=el.children;
-    if(k.length<2||!el.getBoundingClientRect().width)return;
-    var half=k.length/2;
-    var d=Math.round(k[half].getBoundingClientRect().left-k[0].getBoundingClientRect().left);
-    if(!(d>0))return;
-    if(el._gsAnim){if(el._gsDist===d)return;el._gsAnim.cancel();}
-    el._gsDist=d;
-    el._gsAnim=el.animate([{translate:'0 0'},{translate:d+'px 0'}],{duration:d*45,iterations:Infinity,easing:'linear'});
-  });
-}
-window.addEventListener('resize',function(){setTimeout(heroCarousel,150);});
-function run(){swapLogos();initCounters();buildLogoSection();heroCarousel();}
+function run(){swapLogos();initCounters();buildLogoSection();}
 setTimeout(run,400);setTimeout(run,1800);setTimeout(run,4000);
 })()</script>
 <style>[data-framer-appear-id]{opacity:1!important}</style>
