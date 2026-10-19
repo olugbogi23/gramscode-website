@@ -338,12 +338,16 @@ function swapLogos(){
     for(var k in logoMap){
       if(s.indexOf(k)!==-1){
         if(img.getAttribute('data-logo-swapped'))break;
-        var orig=img.getAttribute('src'),origSet=img.getAttribute('srcset');
         img.setAttribute('data-logo-swapped','1');
-        img.addEventListener('error',function(){this.onerror=null;if(origSet)this.setAttribute('srcset',origSet);this.setAttribute('src',orig);},{once:true});
-        img.removeAttribute('srcset');
-        img.setAttribute('src','https://logo.clearbit.com/'+logoMap[k]);
-        img.style.cssText='display:block;width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box;border-radius:inherit';
+        (function(img,url){
+          var probe=new Image();
+          probe.onload=function(){
+            img.removeAttribute('srcset');
+            img.setAttribute('src',url);
+            img.style.cssText='display:block;width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box;border-radius:inherit';
+          };
+          probe.src=url;
+        })(img,'https://logo.clearbit.com/'+logoMap[k]);
         break;
       }
     }
