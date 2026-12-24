@@ -355,6 +355,26 @@
   .offer.in .plan li:nth-child(4) .n { transition-delay: 1.4s; }
   .offer.in .plan li:nth-child(5) .n { transition-delay: 1.7s; }
 
+  /* ── S6: Proof (one real, approved review) ── */
+  .proof { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .quote-card {
+    position: relative; margin: var(--head-gap) 0 0; padding: 3px; border-radius: 18px; background: var(--brand-gradient);
+  }
+  .quote-inner {
+    position: relative; overflow: hidden; background: #fff; border-radius: 15px;
+    padding: clamp(28px, 3.6vw, 72px) clamp(24px, 4vw, 80px);
+    display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 2.5vw, 48px); align-items: start;
+  }
+  .quote-mark { font-size: clamp(72px, 7vw, 140px); line-height: .8; font-weight: 600; background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .quote-card blockquote { margin: 0; }
+  .quote-card blockquote p { margin: 0; font-size: clamp(22px, 2.1vw, 42px); line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); font-weight: 500; }
+  .quote-by { display: flex; align-items: center; gap: 1em; margin-top: 1.6em; font-size: clamp(15px, 1.15vw, 22px); }
+  .quote-initials { flex: none; width: 3em; height: 3em; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--navy); color: #fff; font-weight: 600; letter-spacing: .03em; }
+  .quote-by b { display: block; color: var(--ink); font-weight: 500; }
+  .quote-by b + span { color: #6b7280; }
+  .quote-context { margin: 1.4em 0 0; padding-top: 1.2em; border-top: 1px solid #e8ebf0; font-size: clamp(14px, 1vw, 19px); line-height: 1.55; color: #6b7280; }
+  .quote-context strong { color: #4b5563; font-weight: 500; }
+
   @media (max-width: 1100px) {
     .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -390,6 +410,7 @@
     .sys-panel { grid-template-columns: 1fr; }
     .sys-visual { min-height: 0; }
     .offer-inner { grid-template-columns: 1fr; }
+    .quote-inner { grid-template-columns: 1fr; gap: 8px; }
     .offer-facts div { grid-template-columns: 1fr; gap: .2em; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -702,6 +723,28 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="proof" id="proof" aria-labelledby="proof-heading">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="margin:0"><span>Proof</span></p>
+      <h2 id="proof-heading">What teams say about our research.</h2>
+    </div>
+    <figure class="quote-card reveal" style="margin-bottom:0">
+      <div class="quote-inner">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <div>
+          <blockquote>
+            <p>[The research documents] gave us a much clearer picture of our target market and how signal-based lead sourcing works.</p>
+          </blockquote>
+          <figcaption class="quote-by">
+            <span class="quote-initials" aria-hidden="true">IR</span>
+            <span><b>Talia</b><span>Integrated Retail</span></span>
+          </figcaption>
+          <p class="quote-context"><strong>Market research.</strong> We took the Integrated Retail team through our process and shared research on their target market, including how signal-based lead sourcing works.</p>
+        </div>
+      </div>
+    </figure>
   </section>
 </main>
 
