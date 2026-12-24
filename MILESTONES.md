@@ -2,12 +2,12 @@
 
 ## Scope
 
-Rebuild **the homepage only** (`agencygtm.framer.website/index.html`), one section at a time, following the structure of the reference you chose (pipeline.tech). The wording is gramscode's own, not copied. Other pages (About, Blogs, Case Studies and the rest) stay as they are.
+Rebuild **the homepage only** (`agencygtm.framer.website/index.html`), one section at a time, following the section order of the current site, https://agencygtm.framer.website/ (the hero layout follows pipeline.tech). The wording is gramscode's own, not copied. Other pages (About, Blogs, Case Studies and the rest) stay as they are.
 
 ## Approach
 
 - The Framer homepage is replaced with a plain, hand-built page. Framer deletes or redraws anything that changes its layout, so restructuring inside it is not possible.
-- No Framer scroll animations. Sections appear as they are.
+- No Framer runtime. Simple reveal animations taken from the live site; off for visitors who ask for reduced motion.
 - Fonts (Geist), logo and colours carry over from the current site.
 - Nothing is invented: no client logos, numbers, testimonials or ratings unless they are real and approved.
 
@@ -26,62 +26,49 @@ Rebuild **the homepage only** (`agencygtm.framer.website/index.html`), one secti
 
 ## Sections
 
-### S1: Navigation and hero with video
-**Branch:** `homepage/s1-hero`
+The page follows the section order of https://agencygtm.framer.website/. Each row is that site's section and what gramscode puts there. Sections already built keep their branch names.
 
-Two columns, like the reference:
+| # | Template section | gramscode section | Branch | Status |
+|---|---|---|---|---|
+| 1 | Hero | Hero with video | `homepage/s1-hero` | Approved |
+| 2 | "Trusted by" logo strip | Tech Stack logo strip (no client logos until real ones exist) | `homepage/s2-logos` | Approved |
+| 3 | Problem: "You have a clarity problem" | Problem | `homepage/s3-problem` | Approved |
+| 4 | System: four steps | How It Works | `homepage/s4-how-it-works` | Approved |
+| 5 | Case Studies | Case Studies: Integrated Retail | `homepage/s8-case-studies` | In progress |
+| 6 | "Three things the GTM industry will not say out loud" | Honest truths about outbound | not started | Not started |
+| 7 | The Real Cost calculator | Pipeline-gap calculator (visitor enters their own numbers) | not started | Not started |
+| 8 | Testimonials | Proof: Talia's quote | `homepage/s6-proof` | Approved |
+| 9 | Why Us comparison | Why gramscode vs most agencies | not started | Not started |
+| 10 | Seamless Process: "Go live in under 3 weeks" | Process timeline | not started | Not started |
+| 11 | Services (gramscode only) | Free test campaign | `homepage/s5-services` | Approved; moves here |
+| 12 | Founder | Founder: Afeez | `homepage/s7-founder` | Built, waiting for approval |
+| 13 | FAQ: "Common queries" | FAQ | not started | Not started |
+| 14 | Closing call to action | Closing call to action with the Cal.com booking calendar | not started | Not started |
+| 15 | Footer | Footer | not started | Not started |
 
-- **Left:** a small label, the headline, one supporting line with the key phrase in bold, a "Book a strategy call" button, and a short line under the button.
-- **Right:** the video (VSL) player with a play button. It loads only when pressed. Shows a "Video coming soon" cover until the video exists.
-- **Navigation:** logo on the left, page links in the middle, "Book a Call" on the right. A menu button on phones.
-- "Book a strategy call" and "Book a Call" open your Cal.com booking page.
-- The reference shows client photos, star ratings and "$270M pipeline generated". gramscode has no approved figures yet, so that line is honest text instead, replaced when real proof exists.
+Notes:
 
-**Needed from you:** the video link (cover shows until then).
+- **Tech Stack** appears twice on the template (a logo strip under the hero and a Tech Stack section near the end). gramscode has no client logos yet, so the Tech Stack strip fills the slot under the hero and is not repeated.
+- **Services** has no matching template section. It sits after the process, just before the founder.
+- **Case Studies** uses the template's card: image on the left; logo, title, summary, a row of facts and a link on the right. Integrated Retail paused the work, so the card shows what was done (scope, focus) and no result figures, and does not call them a client.
+- **Real Cost calculator** shows only the visitor's own numbers; no invented averages.
+- New sections still need content from you: the honest truths, the Why Us comparison, process timings, and FAQ answers.
 
-### S2: Tool logo strip
-The tools gramscode works with (Clay, Apollo, Smartlead and others).
+### Still needed from you
 
-### S3: The problem
-What goes wrong with outbound today.
-
-### S4: How it works
-The step-by-step process.
-
-### S5: Services
-The ways to work with gramscode. **Needed from you:** which you offer, and whether to show prices.
-
-### S6: Proof
-Real results and approved testimonials only. **Needed from you:** results and client permission, or "none yet" (section left out).
-
-### S7: Founder
-**Needed from you:** name, role, short bio, photo.
-
-### S8: FAQ
-**Needed from you:** confirm answers such as timelines and pricing.
-
-### S9: Booking
-The Cal.com calendar embedded on the page, with a closing call to action.
-
-### S10: Footer
-Page links, your social profiles (**needed from you**), copyright. No template credit.
+- The video link (hero).
+- A form link for test-campaign applications (the Apply buttons go to Cal.com for now).
+- Social links for the footer.
+- Talia's surname and role, if they should be shown; an Integrated Retail logo, if they supply one.
 
 ### Launch
 Full desktop and phone check, then merge `homepage/rebuild` into `main` with your approval.
 
 ## Photos (Cloudflare)
 
-Photos (founder, video cover, client logos) will be stored on Cloudflare R2 and linked from the page. Needs access to your Cloudflare account; required by S6 and S7.
+Photos (founder, video cover, client logos) will be stored on Cloudflare R2 and linked from the page. Needs access to your Cloudflare account; the founder photo is in the repo for now.
 
 ## Replaced
 
 - `homepage/h2-video`: the video section below the Framer hero. Replaced by S1, which puts the video in the hero. Not merged.
 - The old H3 to H7 steps (copy fixes, founder, proof, links, cleanup) are covered by the sections above. The rebuild also removes the leftover template content: the Framer promo video pop-up, the broken tool logos, the hidden carousel, and the "Takeover-Labs.com" credit.
-
-## Status
-
-| Section | Branch | Status |
-|---|---|---|
-| S1 Navigation and hero | `homepage/s1-hero` | In progress |
-| S2 to S10 | one branch each | Not started |
-| Launch | `homepage/rebuild` into `main` | Not started |
