@@ -315,7 +315,7 @@
   .mock-note { display: flex; justify-content: space-between; margin-top: .5em; font-size: .85em; color: #6b7280; }
 
   /* ── S5: Services (one offer: the free test campaign) ── */
-  .offer { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .offer { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
   .offer-card {
     margin-top: var(--head-gap); padding: 3px; border-radius: 18px; background: var(--brand-gradient);
     box-shadow: 0 30px 70px rgba(8, 20, 57, .12);
@@ -356,7 +356,7 @@
   .offer.in .plan li:nth-child(5) .n { transition-delay: 1.7s; }
 
   /* ── S6: Proof (one real, approved review) ── */
-  .proof { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .proof { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
   .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: clamp(16px, 2vw, 40px); margin: var(--head-gap) 0 0; }
   .quote-card {
     margin: 0; background: #fff; border: 1px solid #e3e6ec; border-radius: 20px; box-shadow: 0 6px 12.6px rgba(196,200,212,.35);
@@ -372,7 +372,7 @@
   .quote-note { margin: 1.2em 0 0; color: var(--blue); font-weight: 500; }
 
   /* ── S7: Founder ── */
-  .founder { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .founder { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
   .founder-grid { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: clamp(28px, 4.5vw, 96px); align-items: center; margin-top: var(--head-gap); }
   .founder-photo { margin: 0; padding: 3px; border-radius: 20px; background: var(--brand-gradient); }
   .founder-photo > div { aspect-ratio: 1; border-radius: 17px; background: #fff url(../framerusercontent.com/images/gc-hero-grid.webp) center / 900px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
@@ -404,6 +404,19 @@
   .case-foot a { color: var(--ink); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: .5em; }
   .case-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+  /* ── Our point of view (template: "Three things the GTM industry will not say") ── */
+  .truths { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .truth-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 28px); margin-top: var(--head-gap); }
+  .truth { padding: 3px; border-radius: 14px; background: linear-gradient(20deg, #1374ff 0%, #cbdcec 45%, #f5c240 100%); }
+  .truth > div { height: 100%; background: #fff; border-radius: 11px; padding: clamp(24px, 2.3vw, 44px); font-size: clamp(15px, 1.1vw, 21px); }
+  .truth svg { width: 2.4em; height: 2.4em; color: #5b6cf9; }
+  .truth h3 { margin: 1.3em 0 .45em; font-size: 1.4em; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); line-height: 1.25; }
+  .truth p { margin: 0; line-height: 1.6; color: var(--text); }
+  .truth-grid.in .truth { animation: rise-in .8s cubic-bezier(.2, 1.15, .4, 1) both; }
+  .truth-grid.in .truth:nth-child(2) { animation-delay: .12s; }
+  .truth-grid.in .truth:nth-child(3) { animation-delay: .24s; }
+  .js .truth-grid:not(.in) .truth { opacity: 0; }
+
   @media (max-width: 1100px) {
     .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -411,6 +424,7 @@
   /* ── Phones and small tablets ── */
   @media (max-width: 960px) {
     .wrap { padding: 0 20px; }
+    .truth-grid { grid-template-columns: 1fr; }
     .case-card { grid-template-columns: 1fr; }
     .case-card .sys-visual { min-height: 0; }
     .case-facts div + div { padding-left: 0; border-left: 0; }
@@ -750,6 +764,30 @@
           </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="truths" id="point-of-view" aria-labelledby="truths-heading">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="margin:0"><span>Our Point of View</span></p>
+      <h2 id="truths-heading">Three things most outbound agencies won&rsquo;t tell you.</h2>
+    </div>
+    <div class="truth-grid reveal-group">
+      <article class="truth"><div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg>
+        <h3>More emails won&rsquo;t fix it</h3>
+        <p>Sending more is the easy answer. A list built on the wrong companies just fails faster. We qualify every company before anyone on it gets an email.</p>
+      </div></article>
+      <article class="truth"><div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+        <h3>A signal is not a reason</h3>
+        <p>A company posting a job is not a reason to email them. We check that a signal is recent, relevant to your offer and backed by others before it earns a message.</p>
+      </div></article>
+      <article class="truth"><div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6.5 8-6.5s7 2.3 8 6.5"/><path d="M16.5 3.5l1.5 1.5 3-3"/></svg>
+        <h3>AI shouldn&rsquo;t press send</h3>
+        <p>AI can research, score and draft. It should not decide what goes out under your name. A person approves every campaign before anything is sent.</p>
+      </div></article>
     </div>
   </section>
 
