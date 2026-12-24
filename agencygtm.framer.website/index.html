@@ -371,6 +371,21 @@
   .quote-card blockquote p { margin: 0; font-style: italic; font-size: clamp(18px, 1.45vw, 30px); line-height: 1.6; color: var(--text); }
   .quote-note { margin: 1.2em 0 0; color: var(--blue); font-weight: 500; }
 
+  /* ── S7: Founder ── */
+  .founder { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .founder-grid { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: clamp(28px, 4.5vw, 96px); align-items: center; margin-top: var(--head-gap); }
+  .founder-photo { margin: 0; padding: 3px; border-radius: 20px; background: var(--brand-gradient); }
+  .founder-photo > div { aspect-ratio: 1; border-radius: 17px; background: #fff url(../framerusercontent.com/images/gc-hero-grid.webp) center / 900px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
+  .founder-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .founder-initial { width: clamp(96px, 9vw, 180px); height: clamp(96px, 9vw, 180px); border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: clamp(40px, 3.6vw, 72px); font-weight: 600; }
+  .founder-photo small { color: #6b7280; font-size: clamp(13px, .95vw, 18px); }
+  .founder-text { font-size: clamp(16px, 1.2vw, 24px); }
+  .founder-name { margin: 0; font-size: clamp(26px, 2.4vw, 48px); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+  .founder-role { margin: .3em 0 0; color: #6b7280; }
+  .founder-text p.founder-bio { margin: 1.3em 0 0; line-height: 1.65; color: var(--text); }
+  .founder-todo { border: 1.5px dashed #b9c0cc; border-radius: 12px; padding: .9em 1.1em; color: #6b7280 !important; background: rgba(255,255,255,.55); }
+  .founder-text .offer-ctas { margin-top: 1.8em; }
+
   @media (max-width: 1100px) {
     .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -378,6 +393,8 @@
   /* ── Phones and small tablets ── */
   @media (max-width: 960px) {
     .wrap { padding: 0 20px; }
+    .founder-grid { grid-template-columns: 1fr; }
+    .founder-photo { max-width: 420px; }
     .hero-shell { padding: 8px; }
     .hero-card { padding: calc(80px + 3vh) 0 3vh; }
     .hero-card > .hero { padding: 0 20px; }
@@ -736,6 +753,36 @@
         </blockquote>
         <p class="quote-note">Target-market research prepared by Afeez</p>
       </figure>
+    </div>
+  </section>
+
+  <section class="founder" id="founder" aria-labelledby="founder-heading">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="margin:0"><span>Founder</span></p>
+      <h2 id="founder-heading">Meet the person behind gramscode.</h2>
+    </div>
+    <div class="founder-grid">
+      <figure class="founder-photo reveal">
+        <!-- PLACEHOLDER: replace this div's contents with <img src="..." alt="Afeez, founder of gramscode"> once the photo is supplied -->
+        <div data-placeholder="founder-photo">
+          <span class="founder-initial" aria-hidden="true">A</span>
+          <small>Photo coming soon</small>
+        </div>
+      </figure>
+      <div class="founder-text reveal">
+        <p class="founder-name">Afeez</p>
+        <p class="founder-role">Founder, gramscode</p>
+        <p class="founder-bio">Afeez leads every gramscode engagement, from the target-market research and ICP through to the messaging, the sending setup and the reporting.</p>
+        <!-- PLACEHOLDER: founder bio still needed from the owner -->
+        <p class="founder-bio founder-todo" data-placeholder="founder-bio">Bio coming soon: background, why gramscode started, and the work done so far (2 to 3 sentences).</p>
+        <div class="offer-ctas">
+          <a class="btn btn-lg" href="https://cal.com/olugbogi-afeez-xprnub/30min?overlayCalendar=true" target="_blank" rel="noopener" data-book>
+            <span>Book a call with Afeez
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
