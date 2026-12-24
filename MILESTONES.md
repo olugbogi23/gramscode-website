@@ -2,112 +2,86 @@
 
 ## Scope
 
-This plan changes **only the existing homepage**: `agencygtm.framer.website/index.html` and the Framer scripts it loads. There is no new website and no new design direction. Other pages are left alone.
+Rebuild **the homepage only** (`agencygtm.framer.website/index.html`), one section at a time, following the structure of the reference you chose (pipeline.tech). The wording is gramscode's own, not copied. Other pages (About, Blogs, Case Studies and the rest) stay as they are.
+
+## Approach
+
+- The Framer homepage is replaced with a plain, hand-built page. Framer deletes or redraws anything that changes its layout, so restructuring inside it is not possible.
+- No Framer scroll animations. Sections appear as they are.
+- Fonts (Geist), logo and colours carry over from the current site.
+- Nothing is invented: no client logos, numbers, testimonials or ratings unless they are real and approved.
 
 ## How changes are made
 
-- Each milestone gets its own branch from `main`, created before any building starts.
-- All work, including changes you ask for, happens on that branch.
-- Nothing is merged into `main` until you approve it. Merging to `main` publishes the website.
-- The homepage is a Framer export: its scripts redraw the page after it loads, so each change is made in both the HTML and the matching script, then checked in a browser.
+- All rebuild work collects on one branch, `homepage/rebuild`, made from `main`.
+- Each section gets its own branch from `homepage/rebuild`, created before building starts. Changes you ask for happen on that section's branch.
+- A section is merged into `homepage/rebuild` once you approve it.
+- The live homepage keeps the current Framer version until you approve the rebuilt page. Then `homepage/rebuild` is merged into `main`, which publishes it.
 
-## Already done (on `main`)
+## Already live (on `main`)
 
 - gramscode logo and name in place of AgencyGTM.
-- Template testimonials, team and founder ("Marcus Webb") hidden.
-- Publishing fixed so images load from the right addresses.
+- Template testimonials, team and founder hidden.
+- Booking works: your Cal.com calendar (`olugbogi-afeez-xprnub/30min`) replaced Framer's placeholder.
 
-## Milestones
+## Sections
 
-Listed in recommended order. Booking comes first because it is broken today.
+### S1: Navigation and hero with video
+**Branch:** `homepage/s1-hero`
 
-### H1: Make booking work
-**Branch:** `homepage/h1-booking`
+Two columns, like the reference:
 
-Every "Book a Call" and "Get Started" button leads to the calendar section, which shows Framer's placeholder calendar (`cal.com/framer-placeholder`). Visitors cannot book.
+- **Left:** a small label, the headline, one supporting line with the key phrase in bold, a "Book a strategy call" button, and a short line under the button.
+- **Right:** the video (VSL) player with a play button. It loads only when pressed. Shows a "Video coming soon" cover until the video exists.
+- **Navigation:** logo on the left, page links in the middle, "Book a Call" on the right. A menu button on phones.
+- "Book a strategy call" and "Book a Call" open your Cal.com booking page.
+- The reference shows client photos, star ratings and "$270M pipeline generated". gramscode has no approved figures yet, so that line is honest text instead, replaced when real proof exists.
 
-- [x] Replace the placeholder with your calendar.
-- [x] Check every booking button on the page reaches it.
+**Needed from you:** the video link (cover shows until then).
 
-**Needed from you:** your booking link (Cal.com, Calendly or similar).
+### S2: Tool logo strip
+The tools gramscode works with (Clay, Apollo, Smartlead and others).
 
-### H2: Add the VSL video section
-**Branch:** `homepage/h2-video`
+### S3: The problem
+What goes wrong with outbound today.
 
-The hero's "Watch Process" button currently leads nowhere.
+### S4: How it works
+The step-by-step process.
 
-- [ ] Add a video section directly below the hero: heading, one line of text, a 16:9 player and a "Book a Call" button.
-- [ ] Point "Watch Process" at it (renamed "Watch how it works").
-- [ ] The video loads only when pressed, so the page stays fast. Works with YouTube, Vimeo, Loom or an MP4.
-- [ ] Until the video exists, show a "Video coming soon" cover. Do not merge with the cover still in place.
+### S5: Services
+The ways to work with gramscode. **Needed from you:** which you offer, and whether to show prices.
 
-Draft text: **See how we'd build your pipeline.** In about 3 minutes: why most outbound stalls, what we fix first, and what working with us looks like.
+### S6: Proof
+Real results and approved testimonials only. **Needed from you:** results and client permission, or "none yet" (section left out).
 
-**Needed from you:** the video link or file, and optionally a cover image.
+### S7: Founder
+**Needed from you:** name, role, short bio, photo.
 
-### H3: Hero and copy fixes
-**Branch:** `homepage/h3-copy`
+### S8: FAQ
+**Needed from you:** confirm answers such as timelines and pricing.
 
-- [ ] Hero pill "For B2B Brands" and closing heading "For B2B SaaS Brands": align them to your audience.
-- [ ] The browser tab title switches to the old template wording ("B2B Outbound Infrastructure for GTM Agencies") after the page loads. Fix it to the gramscode title.
-- [ ] Confirm or change "Go live in under 3 weeks" in the process section.
-- [ ] Confirm the FAQ answers, especially "results within 30 to 45 days".
+### S9: Booking
+The Cal.com calendar embedded on the page, with a closing call to action.
 
-**Needed from you:** your audience (UK agencies, or B2B companies generally), and whether the two claims above are accurate.
+### S10: Footer
+Page links, your social profiles (**needed from you**), copyright. No template credit.
 
-### H4: Founder section
-**Branch:** `homepage/h4-founder`
-
-The founder and team section is hidden because it showed template people.
-
-- [ ] Bring it back with your real name, role, bio and photo.
-- [ ] Show only real team members, or none.
-
-**Needed from you:** name, role, 2 to 3 sentence bio, photo, and real figures for "years of experience" and "pipeline generated" (or remove them).
-
-### H5: Proof (case studies and testimonials)
-**Branch:** `homepage/h5-proof`
-
-- [ ] The Case Studies section shows template results: "214% Qualified Pipeline Growth", "2.7x Increase in Reply Rates", "14 Days To First Qualified Meeting", "12 Qualified Conversations in Month 1". Hide it until there are real results.
-- [ ] Bring back the testimonial section only with real, approved quotes. One quote from a prospect is awaiting permission (kept off GitHub because this repository is public).
-- [ ] Never reuse the template portraits next to real names or companies.
-
-**Needed from you:** real results and client permission, or "none yet".
-
-### H6: Links and footer
-**Branch:** `homepage/h6-links`
-
-- [ ] LinkedIn, X and Instagram icons go to those sites' home pages, not your profiles.
-- [ ] Footer Telegram icon: keep with your link, or remove.
-- [ ] Footer text links to "Takeover-Labs.com", the template maker's site. Remove it.
-
-**Needed from you:** your profile links.
-
-### H7: Cleanup and final check
-**Branch:** `homepage/h7-cleanup`
-
-- [ ] Delete the hidden template text from the page source and scripts. It is hidden now but still readable in the source.
-- [ ] Fix the tool logos that try to load from a dead address (`logo.clearbit.com`) by serving copies locally.
-- [ ] Full check on desktop and phone: every button, link and image.
+### Launch
+Full desktop and phone check, then merge `homepage/rebuild` into `main` with your approval.
 
 ## Photos (Cloudflare)
 
-Photos for the homepage (founder, client logos, video cover) are stored on Cloudflare and linked from the page.
+Photos (founder, video cover, client logos) will be stored on Cloudflare R2 and linked from the page. Needs access to your Cloudflare account; required by S6 and S7.
 
-- [ ] Create a Cloudflare R2 bucket and connect a subdomain, for example `media.[yourdomain]`. Needs access to your Cloudflare account.
-- [ ] Upload photos there; the homepage links to their addresses.
+## Replaced
 
-Needed before H2 (cover image) and H4 (founder photo).
+- `homepage/h2-video`: the video section below the Framer hero. Replaced by S1, which puts the video in the hero. Not merged.
+- The old H3 to H7 steps (copy fixes, founder, proof, links, cleanup) are covered by the sections above. The rebuild also removes the leftover template content: the Framer promo video pop-up, the broken tool logos, the hidden carousel, and the "Takeover-Labs.com" credit.
 
 ## Status
 
-| Milestone | Branch | Status | Waiting on |
-|---|---|---|---|
-| Plan | `plan/homepage-refresh` | Awaiting your approval | Your review |
-| H1 Booking | `homepage/h1-booking` | Done, live 24 December 2026 | — |
-| H2 Video | `homepage/h2-video` | Not started | Video (cover can go in first) |
-| H3 Copy | `homepage/h3-copy` | Not started | Audience and claims |
-| H4 Founder | `homepage/h4-founder` | Not started | Bio and photo |
-| H5 Proof | `homepage/h5-proof` | Not started | Real results |
-| H6 Links | `homepage/h6-links` | Not started | Profile links |
-| H7 Cleanup | `homepage/h7-cleanup` | Not started | H1 to H6 |
+| Section | Branch | Status |
+|---|---|---|
+| S1 Navigation and hero | `homepage/s1-hero` | In progress |
+| S2 to S10 | one branch each | Not started |
+| Launch | `homepage/rebuild` into `main` | Not started |
