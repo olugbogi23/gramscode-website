@@ -243,6 +243,77 @@
   .js .play-on-view .pb-card:nth-child(3) { transition-delay: 1.6s; }
   .js .play-on-view .pb-card:nth-child(4) { transition-delay: 1.75s; }
 
+  /* ── S4: How it works (the live homepage's four-step System section) ── */
+  .system { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .sys-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, .8vw, 16px); margin-top: var(--head-gap); }
+  .sys-tab {
+    position: relative; overflow: hidden; padding: 3px; border: 0; border-radius: 6px; background: #e1e4ec; cursor: pointer; font: inherit; display: flex;
+  }
+  .sys-tab span {
+    flex: 1; display: flex; align-items: center; justify-content: center; padding: .7em 1em; border-radius: 4px; background: #f1f3f8;
+    font-size: clamp(14px, 1.1vw, 21px); color: #4b5563; transition: background .3s ease, color .3s ease;
+  }
+  .sys-tab:hover span { color: var(--ink); }
+  .sys-tab[aria-selected="true"] { background: var(--brand-gradient); }
+  .sys-tab[aria-selected="true"] span { background: #fff; color: var(--ink); font-weight: 500; }
+  /* progress line on the active tab while the steps play on their own */
+  .sys-tab i { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--navy); opacity: .55; }
+  .sys-auto .sys-tab[aria-selected="true"] i { animation: sys-progress var(--sys-time, 7s) linear forwards; }
+  @keyframes sys-progress { to { width: 100%; } }
+  .sys-panels { margin-top: clamp(12px, 1.1vw, 20px); }
+  .sys-panel {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 3vw, 64px);
+    background: #fff; border: 1px solid #e8ebf0; border-radius: 16px; padding: clamp(20px, 2.2vw, 40px);
+  }
+  .sys-panel[hidden] { display: none; }
+  .sys-panel.enter .sys-copy, .sys-panel.enter .sys-visual > * { animation: rise-in .8s cubic-bezier(.2, 1.15, .4, 1) both; }
+  .sys-panel.enter .sys-visual > * { animation-delay: .12s; }
+  .sys-copy { display: flex; flex-direction: column; padding: clamp(4px, .8vw, 16px) 0; }
+  .sys-step { margin: 0 0 .5em; font-size: clamp(13px, 1vw, 19px); color: #5b6cf9; letter-spacing: .04em; }
+  .sys-title { margin: 0; font-size: clamp(24px, 2.3vw, 46px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); max-width: 16em; }
+  .sys-points { list-style: none; margin: auto 0 0; padding: 2em 0 0; display: grid; gap: .9em; font-size: clamp(15px, 1.15vw, 22px); color: #4b5563; }
+  .sys-points li { display: flex; align-items: center; gap: .6em; }
+  .sys-points svg { flex: none; width: 1.15em; height: 1.15em; }
+  .sys-visual {
+    position: relative; border-radius: 12px; min-height: clamp(320px, 30vw, 560px);
+    display: flex; align-items: center; justify-content: center; padding: clamp(20px, 3vw, 56px);
+    background:
+      radial-gradient(70% 60% at 85% 0%, rgba(245, 194, 64, .75) 0%, rgba(245, 194, 64, 0) 70%),
+      radial-gradient(80% 70% at 0% 100%, rgba(19, 116, 255, .95) 0%, rgba(19, 116, 255, 0) 70%),
+      linear-gradient(180deg, #cbdcec 0%, #8fb6f5 100%);
+  }
+  .mock {
+    width: 100%; max-width: 30em; background: #fff; border-radius: 10px; padding: 1.4em;
+    box-shadow: 0 20px 40px rgba(8, 20, 57, .18); font-size: clamp(13px, .95vw, 18px); color: #4b5563;
+  }
+  .mock-tag { display: inline-block; margin-bottom: 1em; padding: .15em .55em; border-radius: 4px; background: #f1f3f8; font-size: .85em; color: #6b7280; }
+  .mock-person { display: flex; gap: .9em; align-items: center; padding-bottom: 1em; border-bottom: 1px solid #e8ebf0; }
+  .mock-avatar { flex: none; width: 3.4em; height: 3.4em; border-radius: 50%; background: #e1e7fa; display: flex; align-items: center; justify-content: center; }
+  .mock-person b, .mock-line b { display: block; font-weight: 500; color: var(--ink); font-size: 1.1em; }
+  .mock-chips { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .5em; }
+  .mock-chips span { padding: .1em .45em; border-radius: 3px; background: #f1f3f8; border: 1px solid #dde0e8; font-size: .85em; }
+  .mock-chips.good span { background: #dcfce7; border-color: #bbf7d0; color: #15803d; }
+  .mock-checks { list-style: none; margin: 1em 0; padding: 0; display: grid; gap: .7em; }
+  .mock-checks li { display: flex; justify-content: space-between; align-items: center; color: var(--ink); font-size: 1.05em; }
+  .mock-checks li::after { content: ""; width: 1.1em; height: 1.1em; border-radius: 3px; background: #16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
+  .mock-btn { display: inline-flex; align-items: center; gap: .5em; margin-top: 1.2em; padding: .6em 1em; border-radius: 4px; background: var(--navy); color: #fff; font-weight: 500; }
+  .mock-mail-head { padding-bottom: .8em; border-bottom: 1px solid #e8ebf0; }
+  .mock-mail-head b { color: var(--ink); font-weight: 500; }
+  .mock-mail-body { padding-top: .8em; line-height: 1.55; }
+  .mock-mail-body mark { background: #edefff; color: #4554e8; border-radius: 3px; padding: 0 .2em; }
+  .mock-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .8em; }
+  .mock-steps li { display: flex; align-items: center; gap: .8em; padding: .7em .8em; border-radius: 6px; border: 1px solid #e8ebf0; }
+  .mock-steps .ic { flex: none; width: 2.2em; height: 2.2em; border-radius: 6px; background: #edefff; display: flex; align-items: center; justify-content: center; }
+  .mock-steps em { margin-left: auto; font-style: normal; font-size: .85em; padding: .1em .5em; border-radius: 3px; background: #f1f3f8; }
+  .mock-steps em.ok { background: #dcfce7; color: #15803d; }
+  .mock-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; }
+  .mock-kpis div { background: #f1f3f8; border-radius: 6px; padding: .8em; }
+  .mock-kpis strong { display: block; font-size: 1.8em; font-weight: 500; color: #5b6cf9; }
+  .mock-bars { display: flex; align-items: flex-end; gap: .6em; height: 7em; margin-top: 1.2em; padding-top: .6em; border-top: 1px solid #e8ebf0; }
+  .mock-bars span { flex: 1; border-radius: 4px 4px 0 0; background: #c5cdf9; }
+  .mock-bars span.hi { background: #5b6cf9; }
+  .mock-note { display: flex; justify-content: space-between; margin-top: .5em; font-size: .85em; color: #6b7280; }
+
   @media (max-width: 1100px) {
     .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -274,12 +345,17 @@
     .ticker-track { gap: 16px; }
     .problems-glow { left: -80%; width: 260%; bottom: -10%; }
     .pb-cards { grid-template-columns: 1fr; }
+    .sys-tabs { grid-template-columns: 1fr 1fr; }
+    .sys-panel { grid-template-columns: 1fr; }
+    .sys-visual { min-height: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .btn svg, .play, .btn > span { transition: none; }
     .nav, .hero > div:first-child > *, .player-frame { animation: none; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
     .ticker-track.moving { animation: none; }
+    .sys-auto .sys-tab[aria-selected="true"] i { animation: none; }
+    .sys-panel.enter .sys-copy, .sys-panel.enter .sys-visual > * { animation: none; }
     .js .play-on-view .pb-old, .js .play-on-view .pb-new, .js .play-on-view .pb-sub, .js .play-on-view .pb-card, .js .play-on-view .pb-mark { transition: none; }
   }
 </style>
@@ -447,6 +523,102 @@
       </div>
     </div>
   </section>
+
+  <section class="system" id="how-it-works" aria-labelledby="system-heading">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="margin:0"><span>How It Works</span></p>
+      <h2 id="system-heading">We build the full-stack outbound system.</h2>
+    </div>
+    <div class="reveal">
+      <div class="sys-tabs" role="tablist" aria-label="The four steps">
+        <button class="sys-tab" type="button" role="tab" id="sys-tab-icp" aria-controls="sys-icp" aria-selected="true" tabindex="0"><span>ICP Definition</span><i aria-hidden="true"></i></button>
+        <button class="sys-tab" type="button" role="tab" id="sys-tab-message" aria-controls="sys-message" aria-selected="false" tabindex="-1"><span>Message Format</span><i aria-hidden="true"></i></button>
+        <button class="sys-tab" type="button" role="tab" id="sys-tab-infra" aria-controls="sys-infra" aria-selected="false" tabindex="-1"><span>Outbound Infrastructure</span><i aria-hidden="true"></i></button>
+        <button class="sys-tab" type="button" role="tab" id="sys-tab-report" aria-controls="sys-report" aria-selected="false" tabindex="-1"><span>Pipeline Reporting</span><i aria-hidden="true"></i></button>
+      </div>
+      <div class="sys-panels">
+        <div class="sys-panel" role="tabpanel" id="sys-icp" aria-labelledby="sys-tab-icp">
+          <div class="sys-copy">
+            <p class="sys-step">STEP 1</p>
+            <h3 class="sys-title">Know exactly who to reach before you reach anyone.</h3>
+            <ul class="sys-points">
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Built from closed-won data, not assumption</li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Buying trigger mapped before outreach starts</li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>ICP scorecard your team can use in 60 seconds</li>
+            </ul>
+          </div>
+          <div class="sys-visual" aria-hidden="true">
+              <div class="mock">
+                <span class="mock-tag">Example prospect</span>
+                <div class="mock-person"><span class="mock-avatar"><svg width="22" height="22" viewBox="0 0 18 18" fill="#5b6cf9" aria-hidden="true"><circle cx="9" cy="6" r="3.2"/><path d="M2.5 16c.6-3.4 3.3-5.3 6.5-5.3s5.9 1.9 6.5 5.3z"/></svg></span><div><b>VP of Sales</b>Series B SaaS<div class="mock-chips"><span>180 employees</span><span>Hiring SDRs</span></div></div></div>
+                <ul class="mock-checks"><li>Buying trigger</li><li>Budget authority</li><li>ICP match</li></ul>
+                <div class="mock-chips good"><span>Situation-specific</span><span>Budget match</span><span>Strong ICP</span></div>
+                <span class="mock-btn">Send an outreach <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </div>
+          </div>
+        </div>
+        <div class="sys-panel" role="tabpanel" id="sys-message" aria-labelledby="sys-tab-message" hidden>
+          <div class="sys-copy">
+            <p class="sys-step">STEP 2</p>
+            <h3 class="sys-title">Write outbound messages that feel relevant, timely, and hard to ignore.</h3>
+            <ul class="sys-points">
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Personalised to the role and the buying signal</li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Frameworks tested across outbound campaigns</li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Clear hooks, calls to action and objection-aware copy</li>
+            </ul>
+          </div>
+          <div class="sys-visual" aria-hidden="true">
+              <div class="mock">
+                <div class="mock-mail-head">To: <b>prospect@company.com</b><br>Subject: <b>Noticed you're scaling your SDR team</b></div>
+                <div class="mock-mail-body">Hi <mark>[First name]</mark>,<br>I noticed you're <mark>scaling your SDR team</mark>. Most teams at your stage hit the same wall: volume without a tested ICP…</div>
+                <div class="mock-chips"><span>Name</span><span>Trigger</span><span>Role</span></div>
+                <span class="mock-btn">Send message <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </div>
+          </div>
+        </div>
+        <div class="sys-panel" role="tabpanel" id="sys-infra" aria-labelledby="sys-tab-infra" hidden>
+          <div class="sys-copy">
+            <p class="sys-step">STEP 3</p>
+            <h3 class="sys-title">Build a reliable outbound engine your team can scale with confidence.</h3>
+            <ul class="sys-points">
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Domain setup and warm-up handled end to end</li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Deliverability first, so you stay out of spam folders</li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Lead routing and campaign workflows automated</li>
+            </ul>
+          </div>
+          <div class="sys-visual" aria-hidden="true">
+              <div class="mock">
+                <span class="mock-tag">Example sequence</span>
+                <ul class="mock-steps">
+                  <li><span class="ic"><svg width="16" height="16" viewBox="0 0 26 20" fill="none" aria-hidden="true"><rect x="1" y="1" width="24" height="18" rx="3" stroke="#5b6cf9" stroke-width="2"/><path d="M2 3l11 8 11-8" stroke="#5b6cf9" stroke-width="2" stroke-linejoin="round"/></svg></span><div class="mock-line"><b>Personalised opener</b>Day 1 · Email</div><em class="ok">Sent</em></li>
+                  <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M6.5 9.5h2.6V18H6.5zM7.8 5.3a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM10.8 9.5h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4c0-1 0-2.2-1.3-2.2s-1.6 1-1.6 2.1V18h-2.6z"/></svg></span><div class="mock-line"><b>Connection request</b>Day 3 · LinkedIn</div><em>Scheduled</em></li>
+                  <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2 1.3a10.5 10.5 0 005.4 5.4l1.3-2 4 1.6V17a2 2 0 01-2.2 2A15.5 15.5 0 013 5.7 2 2 0 015 3.5z" stroke="#16a34a" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div class="mock-line"><b>Call attempt</b>Day 7 · Phone</div><em>Voicemail</em></li>
+                </ul>
+              </div>
+          </div>
+        </div>
+        <div class="sys-panel" role="tabpanel" id="sys-report" aria-labelledby="sys-tab-report" hidden>
+          <div class="sys-copy">
+            <p class="sys-step">STEP 4</p>
+            <h3 class="sys-title">Track what drives revenue and improve outbound with clarity.</h3>
+            <ul class="sys-points">
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>One report across campaigns and channels</li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Meetings, replies and pipeline in one place</li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="#5b6cf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>See which messages and ICP segments perform best</li>
+            </ul>
+          </div>
+          <div class="sys-visual" aria-hidden="true">
+              <div class="mock">
+                <span class="mock-tag">Example dashboard</span>
+                <div class="mock-kpis"><div><strong>42</strong>Qualified meetings</div><div><strong>16</strong>Opportunities created</div></div>
+                <div class="mock-bars"><span style="height:30%"></span><span style="height:42%"></span><span style="height:38%"></span><span class="hi" style="height:70%"></span><span class="hi" style="height:92%"></span></div>
+                <div class="mock-note"><span>Meetings booked per week</span><span>After optimisation →</span></div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -529,6 +701,43 @@
     }, { threshold: 0.15 });
     reveals.forEach(function (el) { io.observe(el); });
   }
+
+  /* How it works: tabs, which also step forward on their own until a visitor picks one */
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.sys-tab'));
+    if (!tabs.length) return;
+    var wrap = document.querySelector('.system');
+    var TIME = 7000, timer = null, current = 0, inView = false;
+    function show(i, fromUser) {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, n) {
+        var on = n === current, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panel.hidden = !on;
+        panel.classList.toggle('enter', on);
+        var bar = t.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      });
+      if (fromUser) stop(); else plan();
+    }
+    function plan() { clearTimeout(timer); if (wrap.classList.contains('sys-auto') && inView) timer = setTimeout(function () { show(current + 1); }, TIME); }
+    function stop() { clearTimeout(timer); wrap.classList.remove('sys-auto'); }
+    tabs.forEach(function (t, n) {
+      t.addEventListener('click', function () { show(n, true); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (k) { e.preventDefault(); show(current + k, true); tabs[current].focus(); }
+      });
+    });
+    if (!still && 'IntersectionObserver' in window) {
+      wrap.classList.add('sys-auto');
+      wrap.style.setProperty('--sys-time', TIME / 1000 + 's');
+      new IntersectionObserver(function (es) {
+        inView = es[0].isIntersecting;
+        if (inView && wrap.classList.contains('sys-auto')) show(current); else clearTimeout(timer);
+      }, { threshold: 0.35 }).observe(wrap);
+    }
+  })();
 
   /* Phone menu */
   var btn = document.querySelector('.menu-btn');
