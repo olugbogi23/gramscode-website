@@ -53,8 +53,7 @@
         square grid, blue-to-gold glow and a faint texture ── */
   .hero-shell { background: #f1f2f6; padding: 16px 16px 24px; }
   .hero-card {
-    position: relative; overflow: hidden; border-radius: 16px; padding: 120px 0 64px;
-    min-height: calc(100vh - 40px); min-height: calc(100svh - 40px);
+    position: relative; overflow: hidden; border-radius: 16px; padding: calc(90px + 10vh) 0 10vh;  /* clear the navigation bar, then 10% of the screen above and below */
     display: flex; flex-direction: column; justify-content: center;
     background: #fff url("../framerusercontent.com/images/gc-hero-grid.webp") 0 0 / 1386px auto repeat;
   }
@@ -252,7 +251,7 @@
   @media (max-width: 960px) {
     .wrap { padding: 0 20px; }
     .hero-shell { padding: 8px; }
-    .hero-card { padding: 96px 0 24px; min-height: calc(100svh - 16px); }
+    .hero-card { padding: calc(80px + 3vh) 0 3vh; }
     .hero-card > .hero { padding: 0 20px; }
     .hero-glow { top: 45%; left: -60%; width: 220%; }
     .site-header { top: 24px; padding: 0 20px; }
