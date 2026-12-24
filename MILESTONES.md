@@ -1,143 +1,113 @@
-# gramscode Website Rebrand — Milestones
+# gramscode homepage plan
 
----
+## Scope
 
-## MILESTONE 1 — Logo Swap
-**Goal:** gramscode logo appears correctly in the navbar and as the favicon on every page.
+This plan changes **only the existing homepage**: `agencygtm.framer.website/index.html` and the Framer scripts it loads. There is no new website and no new design direction. Other pages are left alone.
 
-### What's needed from you
-- [ ] Provide the gramscode logo image file (share GitHub link or drop the file into the project folder)
+## How changes are made
 
-### What I do
-- [ ] Copy your logo file into `agencygtm.framer.website/framerusercontent.com/images/`
-- [ ] Replace the current logo icon (`Eobfhywuzq0ios9TwHDnirPcdok.png`) with your new file across all 17 pages
-- [ ] Update the favicon `<link>` tags on all 17 pages to point to the new file
-- [ ] Replace "AgencyGTM" nav text → "gramscode" in all 17 pages
+- Each milestone gets its own branch from `main`, created before any building starts.
+- All work, including changes you ask for, happens on that branch.
+- Nothing is merged into `main` until you approve it. Merging to `main` publishes the website.
+- The homepage is a Framer export: its scripts redraw the page after it loads, so each change is made in both the HTML and the matching script, then checked in a browser.
 
-### Done when
-Logo shows "gramscode" in the top navbar on every page (homepage, about, contact, blogs, case studies)
+## Already done (on `main`)
 
----
+- gramscode logo and name in place of AgencyGTM.
+- Template testimonials, team and founder ("Marcus Webb") hidden.
+- Publishing fixed so images load from the right addresses.
 
-## MILESTONE 2 — Brand Name & Page Titles (All Pages)
-**Goal:** No trace of "AgencyGTM" anywhere visible — every page says gramscode.
+## Milestones
 
-### What's needed from you
-- Nothing (can run immediately after Milestone 1)
+Listed in recommended order. Booking comes first because it is broken today.
 
-### What I do
-- [ ] Update `<title>` tags: "AgencyGTM — B2B Outbound Infrastructure for GTM Agencies" → "gramscode — AI-Powered GTM for B2B Agencies"
-- [ ] Update meta descriptions on all 17 pages
-- [ ] Update Open Graph + Twitter card titles and descriptions
-- [ ] Update footer copyright: "Copyright © 2026 AgencyGTM" → "Copyright © 2026 gramscode"
-- [ ] Update footer brand description paragraph on all pages
-- [ ] Update all inline "AgencyGTM" text in blog posts and case study pages → "gramscode"
+### H1: Make booking work
+**Branch:** `homepage/h1-booking`
 
-### Done when
-Every page title, meta tag, and footer shows gramscode. Search engines would index gramscode, not AgencyGTM.
+Every "Book a Call" and "Get Started" button leads to the calendar section, which shows Framer's placeholder calendar (`cal.com/framer-placeholder`). Visitors cannot book.
 
----
+- [ ] Replace the placeholder with your calendar.
+- [ ] Check every booking button on the page reaches it.
 
-## MILESTONE 3 — Homepage Content Refresh
-**Goal:** The homepage messaging reflects gramscode's AI-powered, UK-focused GTM positioning.
+**Needed from you:** your booking link (Cal.com, Calendly or similar).
 
-### What's needed from you
-- [ ] Confirm or correct these numbers (or say "keep as aspirational"):
-  - "500+ Qualified Meetings Booked" → what's your real number?
-  - "15+ Countries Impact" → what's your real number?
-  - "50+ brands have upgraded with us" → what's your real number?
+### H2: Add the VSL video section
+**Branch:** `homepage/h2-video`
 
-### What I do
-- [ ] Tag pill: "For B2B Brands" → "For UK Agencies"
-- [ ] Hero headline: "We map your B2B market and then own it." → "We build your AI-powered outbound machine."
-- [ ] Hero sub-copy: update to mention gramscode + AI-powered
-- [ ] Comparison table: "gramscode" column header (replacing AgencyGTM)
-- [ ] CTA headline: "Build a predictable outbound pipeline in 90 days." → "Build a predictable AI outbound pipeline in 90 days."
-- [ ] Update stats to your real numbers (or leave as-is)
+The hero's "Watch Process" button currently leads nowhere.
 
-### Done when
-Homepage hero, CTA, and stats all reflect gramscode's brand and real numbers.
+- [ ] Add a video section directly below the hero: heading, one line of text, a 16:9 player and a "Book a Call" button.
+- [ ] Point "Watch Process" at it (renamed "Watch how it works").
+- [ ] The video loads only when pressed, so the page stays fast. Works with YouTube, Vimeo, Loom or an MP4.
+- [ ] Until the video exists, show a "Video coming soon" cover. Do not merge with the cover still in place.
 
----
+Draft text: **See how we'd build your pipeline.** In about 3 minutes: why most outbound stalls, what we fix first, and what working with us looks like.
 
-## MILESTONE 4 — Founder & Team Section
-**Goal:** The "Built by someone who ran outbound at scale" section reflects gramscode's actual team, not placeholder personas.
+**Needed from you:** the video link or file, and optionally a cover image.
 
-### What's needed from you
-- [ ] Your name, role, and a 2–3 sentence bio for the founder section
-- [ ] Your headshot photo (or say "use a placeholder for now")
-- [ ] Names, roles, and photos for up to 4 team members (or say "leave blank for now")
-- [ ] Your real stats, e.g. "X years experience / £XM+ pipeline generated"
+### H3: Hero and copy fixes
+**Branch:** `homepage/h3-copy`
 
-### What I do
-- [ ] Replace "Marcus Webb, Founder AgencyGTM" with your name and bio
-- [ ] Swap founder photo with your headshot
-- [ ] Update team member names, roles, and photos
-- [ ] Update the experience/pipeline stats
-- [ ] Mirror these changes on the about.html page
+- [ ] Hero pill "For B2B Brands" and closing heading "For B2B SaaS Brands": align them to your audience.
+- [ ] The browser tab title switches to the old template wording ("B2B Outbound Infrastructure for GTM Agencies") after the page loads. Fix it to the gramscode title.
+- [ ] Confirm or change "Go live in under 3 weeks" in the process section.
+- [ ] Confirm the FAQ answers, especially "results within 30 to 45 days".
 
-### Done when
-The team section shows gramscode's real people, not the AgencyGTM template personas.
+**Needed from you:** your audience (UK agencies, or B2B companies generally), and whether the two claims above are accurate.
 
----
+### H4: Founder section
+**Branch:** `homepage/h4-founder`
 
-## MILESTONE 5 — Testimonial Slideshow
-**Goal:** The "50+ brands have upgraded with us" carousel shows real gramscode clients.
+The founder and team section is hidden because it showed template people.
 
-### What's needed from you
-- [ ] Up to 5 client headshot photos
-- [ ] For each client: name, job title, company name
-- [ ] A short testimonial quote from each client (1–3 sentences)
+- [ ] Bring it back with your real name, role, bio and photo.
+- [ ] Show only real team members, or none.
 
-### What I do
-- [ ] Replace all 5 placeholder photos (Randy Jackson, Sophia Liu, Carlos Gomez, Aisha Rahman, Raman Desai) with your real client photos
-- [ ] Update names, titles, and company labels
-- [ ] Update the featured testimonial quote
+**Needed from you:** name, role, 2 to 3 sentence bio, photo, and real figures for "years of experience" and "pipeline generated" (or remove them).
 
-### Done when
-Testimonial carousel shows real gramscode clients with their actual quotes.
+### H5: Proof (case studies and testimonials)
+**Branch:** `homepage/h5-proof`
 
----
+- [ ] The Case Studies section shows template results: "214% Qualified Pipeline Growth", "2.7x Increase in Reply Rates", "14 Days To First Qualified Meeting", "12 Qualified Conversations in Month 1". Hide it until there are real results.
+- [ ] Bring back the testimonial section only with real, approved quotes. One quote from a prospect is awaiting permission (kept off GitHub because this repository is public).
+- [ ] Never reuse the template portraits next to real names or companies.
 
-## MILESTONE 6 — Social Links & Contact Details
-**Goal:** All links in the footer and contact page point to gramscode's real accounts.
+**Needed from you:** real results and client permission, or "none yet".
 
-### What's needed from you
-- [ ] gramscode LinkedIn URL
-- [ ] Any other social links (X/Twitter, Instagram, etc.)
-- [ ] Email address or booking link for the "Book a Call" button (if different from current Cal.com link)
+### H6: Links and footer
+**Branch:** `homepage/h6-links`
 
-### What I do
-- [ ] Update LinkedIn icon link in footer across all pages
-- [ ] Update any other social icon links
-- [ ] Update the "Book a Call" CTA URL if needed
+- [ ] LinkedIn, X and Instagram icons go to those sites' home pages, not your profiles.
+- [ ] Footer Telegram icon: keep with your link, or remove.
+- [ ] Footer text links to "Takeover-Labs.com", the template maker's site. Remove it.
 
-### Done when
-Every social and contact link in the footer and navbar goes to gramscode's real accounts.
+**Needed from you:** your profile links.
 
----
+### H7: Cleanup and final check
+**Branch:** `homepage/h7-cleanup`
 
-## MILESTONE 7 — Final Review & Browser Check
-**Goal:** Full visual walkthrough of every page — no placeholder content left.
+- [ ] Delete the hidden template text from the page source and scripts. It is hidden now but still readable in the source.
+- [ ] Fix the tool logos that try to load from a dead address (`logo.clearbit.com`) by serving copies locally.
+- [ ] Full check on desktop and phone: every button, link and image.
 
-### What I do
-- [ ] Open each of the 17 pages in browser and screenshot
-- [ ] Flag any remaining placeholder text, broken images, or old AgencyGTM references
-- [ ] Fix any issues found
+## Photos (Cloudflare)
 
-### Done when
-All 17 pages reviewed and confirmed clean. Website is ready to share or deploy.
+Photos for the homepage (founder, client logos, video cover) are stored on Cloudflare and linked from the page.
 
----
+- [ ] Create a Cloudflare R2 bucket and connect a subdomain, for example `media.[yourdomain]`. Needs access to your Cloudflare account.
+- [ ] Upload photos there; the homepage links to their addresses.
 
-## Status Tracker
+Needed before H2 (cover image) and H4 (founder photo).
 
-| Milestone | Status | Blocker |
-|---|---|---|
-| M1 — Logo Swap | Waiting | Need logo file from you |
-| M2 — Brand Name & Titles | Ready to run | None (can start now) |
-| M3 — Homepage Content | Waiting | Need stats confirmation from you |
-| M4 — Founder & Team | Waiting | Need your bio, photo, team info |
-| M5 — Testimonial Slideshow | Waiting | Need client photos + quotes |
-| M6 — Social Links | Waiting | Need LinkedIn + social URLs |
-| M7 — Final Review | Waiting | Depends on M1–M6 |
+## Status
+
+| Milestone | Branch | Status | Waiting on |
+|---|---|---|---|
+| Plan | `plan/homepage-refresh` | Awaiting your approval | Your review |
+| H1 Booking | `homepage/h1-booking` | Not started | Booking link |
+| H2 Video | `homepage/h2-video` | Not started | Video (cover can go in first) |
+| H3 Copy | `homepage/h3-copy` | Not started | Audience and claims |
+| H4 Founder | `homepage/h4-founder` | Not started | Bio and photo |
+| H5 Proof | `homepage/h5-proof` | Not started | Real results |
+| H6 Links | `homepage/h6-links` | Not started | Profile links |
+| H7 Cleanup | `homepage/h7-cleanup` | Not started | H1 to H6 |
