@@ -357,23 +357,19 @@
 
   /* ── S6: Proof (one real, approved review) ── */
   .proof { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: clamp(16px, 2vw, 40px); margin: var(--head-gap) 0 0; }
   .quote-card {
-    position: relative; margin: var(--head-gap) 0 0; padding: 3px; border-radius: 18px; background: var(--brand-gradient);
+    margin: 0; background: #fff; border: 1px solid #e3e6ec; border-radius: 20px; box-shadow: 0 6px 12.6px rgba(196,200,212,.35);
+    padding: clamp(28px, 2.8vw, 56px); font-size: clamp(15px, 1.15vw, 22px);
   }
-  .quote-inner {
-    position: relative; overflow: hidden; background: #fff; border-radius: 15px;
-    padding: clamp(28px, 3.6vw, 72px) clamp(24px, 4vw, 80px);
-    display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 2.5vw, 48px); align-items: start;
-  }
-  .quote-mark { font-size: clamp(72px, 7vw, 140px); line-height: .8; font-weight: 600; background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .quote-card blockquote { margin: 0; }
-  .quote-card blockquote p { margin: 0; font-size: clamp(22px, 2.1vw, 42px); line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); font-weight: 500; }
-  .quote-by { display: flex; align-items: center; gap: 1em; margin-top: 1.6em; font-size: clamp(15px, 1.15vw, 22px); }
-  .quote-initials { flex: none; width: 3em; height: 3em; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--navy); color: #fff; font-weight: 600; letter-spacing: .03em; }
-  .quote-by b { display: block; color: var(--ink); font-weight: 500; }
-  .quote-by b + span { color: #6b7280; }
-  .quote-context { margin: 1.4em 0 0; padding-top: 1.2em; border-top: 1px solid #e8ebf0; font-size: clamp(14px, 1vw, 19px); line-height: 1.55; color: #6b7280; }
-  .quote-context strong { color: #4b5563; font-weight: 500; }
+  .quote-by { display: flex; align-items: center; gap: 1.1em; }
+  .quote-avatar { flex: none; width: 4.4em; height: 4.4em; border-radius: 50%; padding: 5px; border: 1px solid #e3e6ec; background: #f6f7fa; }
+  .quote-avatar span { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--navy); color: #fff; font-weight: 600; letter-spacing: .03em; }
+  .quote-by b { display: block; color: var(--ink); font-weight: 600; font-size: 1.2em; letter-spacing: -0.01em; }
+  .quote-by b + span { display: block; color: #6b7280; margin-top: .15em; }
+  .quote-card blockquote { margin: 1.6em 0 0; }
+  .quote-card blockquote p { margin: 0; font-style: italic; font-size: clamp(18px, 1.45vw, 30px); line-height: 1.6; color: var(--text); }
+  .quote-note { margin: 1.2em 0 0; color: var(--blue); font-weight: 500; }
 
   @media (max-width: 1100px) {
     .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -410,7 +406,6 @@
     .sys-panel { grid-template-columns: 1fr; }
     .sys-visual { min-height: 0; }
     .offer-inner { grid-template-columns: 1fr; }
-    .quote-inner { grid-template-columns: 1fr; gap: 8px; }
     .offer-facts div { grid-template-columns: 1fr; gap: .2em; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -730,21 +725,18 @@
       <p class="eyebrow" style="margin:0"><span>Proof</span></p>
       <h2 id="proof-heading">What teams say about our research.</h2>
     </div>
-    <figure class="quote-card reveal" style="margin-bottom:0">
-      <div class="quote-inner">
-        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-        <div>
-          <blockquote>
-            <p>[The research documents] gave us a much clearer picture of our target market and how signal-based lead sourcing works.</p>
-          </blockquote>
-          <figcaption class="quote-by">
-            <span class="quote-initials" aria-hidden="true">IR</span>
-            <span><b>Talia</b><span>Integrated Retail</span></span>
-          </figcaption>
-          <p class="quote-context"><strong>Market research.</strong> We took the Integrated Retail team through our process and shared research on their target market, including how signal-based lead sourcing works.</p>
-        </div>
-      </div>
-    </figure>
+    <div class="quote-grid">
+      <figure class="quote-card reveal">
+        <figcaption class="quote-by">
+          <span class="quote-avatar" aria-hidden="true"><span>IR</span></span>
+          <span><b>Talia</b><span>Integrated Retail</span></span>
+        </figcaption>
+        <blockquote>
+          <p>&ldquo;[Afeez&rsquo;s research documents] gave us a much clearer picture of our target market and how signal-based lead sourcing works.&rdquo;</p>
+        </blockquote>
+        <p class="quote-note">Target-market research prepared by Afeez</p>
+      </figure>
+    </div>
   </section>
 </main>
 
