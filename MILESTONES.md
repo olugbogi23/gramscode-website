@@ -26,8 +26,8 @@ Listed in recommended order. Booking comes first because it is broken today.
 
 Every "Book a Call" and "Get Started" button leads to the calendar section, which shows Framer's placeholder calendar (`cal.com/framer-placeholder`). Visitors cannot book.
 
-- [ ] Replace the placeholder with your calendar.
-- [ ] Check every booking button on the page reaches it.
+- [x] Replace the placeholder with your calendar.
+- [x] Check every booking button on the page reaches it.
 
 **Needed from you:** your booking link (Cal.com, Calendly or similar).
 
@@ -104,7 +104,7 @@ Needed before H2 (cover image) and H4 (founder photo).
 | Milestone | Branch | Status | Waiting on |
 |---|---|---|---|
 | Plan | `plan/homepage-refresh` | Awaiting your approval | Your review |
-| H1 Booking | `homepage/h1-booking` | Not started | Booking link |
+| H1 Booking | `homepage/h1-booking` | Done, live 24 December 2026 | — |
 | H2 Video | `homepage/h2-video` | Not started | Video (cover can go in first) |
 | H3 Copy | `homepage/h3-copy` | Not started | Audience and claims |
 | H4 Founder | `homepage/h4-founder` | Not started | Bio and photo |
