@@ -168,9 +168,9 @@
   h2 { margin: 0; font-size: clamp(28px, 3.1vw, 64px); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
 
   /* ── S2: Tech stack (two rows of tool logos sliding in opposite directions) ── */
-  .stack { background: #f1f2f6; padding: clamp(40px, 3.6vw, 72px) var(--edge); overflow: hidden; }
+  .stack { background: #f1f2f6; padding: clamp(16px, 1.6vw, 32px) var(--edge) clamp(40px, 3.6vw, 72px); overflow: hidden; }
   .ticker {
-    margin: clamp(24px, 2.4vw, 48px) calc(var(--edge) * -1) 0; display: flex; flex-direction: column; gap: 16px;
+    margin: clamp(24px, 2.4vw, 48px) calc(20vw - var(--edge)) 0; display: flex; flex-direction: column; gap: 16px;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
             mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
   }
@@ -269,7 +269,7 @@
     .assure { font-size: 15px; align-items: flex-start; }
     :root { --edge: 28px; --section-y: 56px; --head-gap: 32px; }
     .section-head { max-width: 100%; }
-    .ticker { gap: 12px; }
+    .ticker { gap: 12px; margin-left: 0; margin-right: 0; }
     .ticker-row { padding: 12px 0; }
     .ticker-track { gap: 16px; }
     .problems-glow { left: -80%; width: 260%; bottom: -10%; }
