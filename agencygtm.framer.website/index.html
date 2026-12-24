@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className += ' js';</script>
 <style>
   :root {
     --ink: #111111;
@@ -125,6 +126,47 @@
   .soon { position: relative; font-size: 15px; color: rgba(255, 255, 255, 0.85); }
   .player iframe, .player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
 
+  /* ── Entrance animations (same moves as the live Framer page:
+        navigation drops in, hero items rise 30px and fade in, one after another) ── */
+  @keyframes drop-in { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: none; } }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .nav { animation: drop-in 1s cubic-bezier(.2, 1.15, .4, 1) .1s both; }
+  .hero > div:first-child > *, .player { animation: rise-in 1s cubic-bezier(.2, 1.15, .4, 1) both; }
+  .hero > div:first-child > .tag { animation-delay: .25s; }
+  .hero > div:first-child > h1 { animation-delay: .4s; }
+  .hero > div:first-child > .lead { animation-delay: .55s; }
+  .hero > div:first-child > .btn-lg { animation-delay: .7s; }
+  .hero > div:first-child > .assure { animation-delay: .85s; }
+  .player { animation-delay: .6s; }
+  /* Sections further down rise in as they scroll into view */
+  .js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform 1s cubic-bezier(.2, 1.15, .4, 1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ── Section heading pieces (shared by the sections below the hero) ── */
+  .section-head { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 550px; margin: 0 auto; text-align: center; }
+  .eyebrow { display: inline-block; padding: 1px; border-radius: 4px; background: linear-gradient(255deg, #f5c240 0%, #4a7eff 100%); }
+  .eyebrow span { display: block; padding: 2px 6px; border-radius: 3px; background: #fff; font-size: 16px; line-height: 1.5; color: #4b5563; }
+  h2 { margin: 0; font-size: 44px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); }
+
+  /* ── S2: Tech stack (two rows of tool logos sliding in opposite directions) ── */
+  .stack { background: #f1f2f6; padding: 72px 40px; overflow: hidden; }
+  .ticker {
+    max-width: 1160px; margin: 56px auto 0; display: flex; flex-direction: column; gap: 16px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  }
+  .ticker-row { padding: 16px 0; overflow: hidden; background: linear-gradient(270deg, #f5c24000 0%, #f5c240 20%, #cbdcec 45%, #1374ff 75%, #1374ff00 100%); }
+  .ticker-row.alt { background: linear-gradient(90deg, #f5c24000 0%, #f5c240 20%, #cbdcec 45%, #1374ff 75%, #1374ff00 100%); }
+  .ticker-track { display: flex; gap: 24px; width: max-content; list-style: none; margin: 0 auto; padding: 0 12px; }
+  .ticker-track.moving { margin: 0; animation: slide-left 45s linear infinite; }
+  .ticker-row.alt .ticker-track.moving { animation-name: slide-right; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  @keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes slide-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  .tool { flex: none; width: 100px; height: 100px; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .tool img { max-width: 64px; max-height: 56px; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+  .tool.wide img { max-width: 80px; max-height: 40px; border-radius: 0; }
+
   /* ── Phones and small tablets ── */
   @media (max-width: 960px) {
     .wrap { padding: 0 20px; }
@@ -140,17 +182,27 @@
     .btn-lg > span { padding: 16px 24px; font-size: 17px; }
     .play { width: 96px; height: 64px; }
     .assure { font-size: 15px; align-items: flex-start; }
+    .stack { padding: 48px 16px; }
+    h2 { font-size: 28px; }
+    .ticker { margin-top: 40px; gap: 12px; }
+    .ticker-row { padding: 12px 0; }
+    .ticker-track { gap: 16px; }
+    .tool { width: 76px; height: 76px; }
+    .tool img { max-width: 48px; max-height: 44px; }
+    .tool.wide img { max-width: 62px; max-height: 32px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .btn svg, .play, .btn > span { transition: none; }
+    .nav, .hero > div:first-child > *, .player { animation: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .ticker-track.moving { animation: none; }
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="top">
-  <header class="wrap">
+<header class="wrap">
     <nav class="nav" aria-label="Main">
       <a class="logo" href="./" aria-label="gramscode home">
         <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#111" d="M 15.994 0 C 16.217 0 16.433 0.074 16.609 0.211 C 16.784 0.348 16.909 0.541 16.963 0.757 L 17.809 4.132 C 20.336 4.516 22.674 5.698 24.481 7.506 C 26.289 9.313 27.472 11.651 27.856 14.179 L 31.237 15.024 L 31.243 15.03 C 31.459 15.084 31.652 15.209 31.789 15.385 C 31.926 15.56 32 15.777 32 16 C 32 16.223 31.926 16.44 31.789 16.615 C 31.652 16.791 31.459 16.916 31.243 16.97 L 27.862 17.815 C 27.478 20.342 26.296 22.681 24.488 24.488 C 22.681 26.296 20.342 27.478 17.815 27.862 L 16.97 31.243 C 16.916 31.459 16.791 31.652 16.615 31.789 C 16.44 31.926 16.223 32 16 32 C 15.777 32 15.56 31.926 15.385 31.789 C 15.209 31.652 15.084 31.459 15.03 31.243 L 14.185 27.862 C 11.658 27.478 9.319 26.296 7.512 24.488 C 5.704 22.681 4.522 20.342 4.138 17.815 L 0.757 16.97 C 0.541 16.916 0.348 16.791 0.211 16.615 C 0.074 16.44 0 16.223 0 16 C 0 15.777 0.074 15.56 0.211 15.385 C 0.348 15.209 0.541 15.084 0.757 15.03 L 4.132 14.185 C 4.516 11.658 5.698 9.319 7.506 7.512 C 9.313 5.704 11.652 4.522 14.179 4.138 L 15.024 0.757 C 15.078 0.541 15.203 0.348 15.379 0.211 C 15.554 0.074 15.771 0 15.994 0 Z M 19.816 19.824 L 18.34 25.72 L 18.344 25.715 C 20.131 25.284 21.765 24.369 23.065 23.069 C 24.365 21.769 25.28 20.136 25.711 18.349 Z M 6.272 18.346 C 6.703 20.134 7.619 21.767 8.92 23.068 C 10.22 24.369 11.855 25.285 13.644 25.715 L 12.169 19.819 Z M 19.819 12.169 L 25.715 13.649 L 25.715 13.644 C 25.284 11.855 24.368 10.22 23.068 8.92 C 21.767 7.619 20.132 6.703 18.344 6.272 Z M 13.644 6.272 C 11.855 6.703 10.22 7.619 8.92 8.92 C 7.619 10.22 6.703 11.855 6.272 13.644 L 12.169 12.169 Z"/></svg>
@@ -185,9 +237,10 @@
       </ul>
       <a class="btn btn-lg" href="https://cal.com/olugbogi-afeez-xprnub/30min?overlayCalendar=true" target="_blank" rel="noopener" data-book><span>Book a Call</span></a>
     </div>
-  </header>
+</header>
 
-  <main id="main">
+<main id="main">
+  <div class="top">
     <section class="wrap hero" aria-labelledby="hero-heading">
       <div>
         <p class="tag">
@@ -209,8 +262,39 @@
 
       <div class="player" id="player" aria-label="Video: How gramscode builds your pipeline"></div>
     </section>
-  </main>
-</div>
+  </div>
+
+  <section class="stack" id="tech-stack" aria-labelledby="stack-heading">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="margin:0"><span>Tech Stack</span></p>
+      <h2 id="stack-heading">Built on the tools your buyers already respect.</h2>
+    </div>
+    <div class="ticker reveal">
+      <div class="ticker-row">
+        <ul class="ticker-track">
+          <li class="tool"><img src="../framerusercontent.com/images/tools/clay.png" alt="Clay"></li>
+          <li class="tool"><img src="../framerusercontent.com/images/tools/apollo.png" alt="Apollo"></li>
+          <li class="tool wide"><img src="../framerusercontent.com/images/tools/smartlead.webp" alt="Smartlead"></li>
+          <li class="tool wide"><img src="../framerusercontent.com/images/tools/instantly.svg" alt="Instantly"></li>
+          <li class="tool wide"><img src="../framerusercontent.com/images/tools/plusvibe.svg" alt="PlusVibe"></li>
+          <li class="tool"><img src="../framerusercontent.com/images/tools/hubspot.png" alt="HubSpot"></li>
+          <li class="tool wide"><img src="../framerusercontent.com/images/tools/lemlist.avif" alt="lemlist"></li>
+        </ul>
+      </div>
+      <div class="ticker-row alt">
+        <ul class="ticker-track">
+          <li class="tool"><img src="../framerusercontent.com/images/tools/openai.png" alt="OpenAI"></li>
+          <li class="tool"><img src="../framerusercontent.com/images/tools/anthropic.png" alt="Anthropic"></li>
+          <li class="tool"><img src="../framerusercontent.com/images/tools/xai.png" alt="xAI"></li>
+          <li class="tool"><img src="../framerusercontent.com/images/tools/zoominfo.png" alt="ZoomInfo"></li>
+          <li class="tool"><img src="../framerusercontent.com/images/tools/outreach.png" alt="Outreach"></li>
+          <li class="tool"><img src="../framerusercontent.com/images/tools/notion.svg" alt="Notion" width="48" height="48"></li>
+          <li class="tool"><img src="../framerusercontent.com/images/tools/overloop.png" alt="Overloop"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
 
 <script>
 (function () {
@@ -259,6 +343,38 @@
       this.replaceWith(el);
       el.focus();
     }, { once: true });
+  }
+
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Tech stack: repeat each row's logos so the slide loops with no gap.
+     The copies are hidden from screen readers. */
+  if (!still) {
+    document.querySelectorAll('.ticker-track').forEach(function (track) {
+      var items = Array.prototype.slice.call(track.children);
+      for (var i = 0; i < 3; i++) {
+        items.forEach(function (li) {
+          var c = li.cloneNode(true);
+          c.setAttribute('aria-hidden', 'true');
+          c.querySelector('img').alt = '';
+          track.appendChild(c);
+        });
+      }
+      track.classList.add('moving');
+    });
+  }
+
+  /* Sections rise into view the first time they appear on screen */
+  var reveals = document.querySelectorAll('.reveal');
+  if (still || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(function (el) { io.observe(el); });
   }
 
   /* Phone menu */
