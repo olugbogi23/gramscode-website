@@ -315,7 +315,7 @@
   .mock-note { display: flex; justify-content: space-between; margin-top: .5em; font-size: .85em; color: #6b7280; }
 
   /* ── S5: Services (one offer: the free test campaign) ── */
-  .offer { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .offer { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
   .offer-card {
     margin-top: var(--head-gap); padding: 3px; border-radius: 18px; background: var(--brand-gradient);
     box-shadow: 0 30px 70px rgba(8, 20, 57, .12);
@@ -356,7 +356,7 @@
   .offer.in .plan li:nth-child(5) .n { transition-delay: 1.7s; }
 
   /* ── S6: Proof (one real, approved review) ── */
-  .proof { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .proof { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
   .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: clamp(16px, 2vw, 40px); margin: var(--head-gap) 0 0; }
   .quote-card {
     margin: 0; background: #fff; border: 1px solid #e3e6ec; border-radius: 20px; box-shadow: 0 6px 12.6px rgba(196,200,212,.35);
@@ -372,7 +372,7 @@
   .quote-note { margin: 1.2em 0 0; color: var(--blue); font-weight: 500; }
 
   /* ── S7: Founder ── */
-  .founder { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .founder { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
   .founder-grid { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: clamp(28px, 4.5vw, 96px); align-items: center; margin-top: var(--head-gap); }
   .founder-photo { margin: 0; padding: 3px; border-radius: 20px; background: var(--brand-gradient); }
   .founder-photo > div { aspect-ratio: 1; border-radius: 17px; background: #fff url(../framerusercontent.com/images/gc-hero-grid.webp) center / 900px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
@@ -417,6 +417,35 @@
   .truth-grid.in .truth:nth-child(3) { animation-delay: .24s; }
   .js .truth-grid:not(.in) .truth { opacity: 0; }
 
+  /* ── Pipeline-gap calculator (template: "The Real Cost") ── */
+  .calc { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .calc-sub { margin: .9em 0 0; font-size: clamp(16px, 1.2vw, 23px); color: #4b5563; text-align: center; text-wrap: balance; }
+  .calc-card { margin-top: var(--head-gap); padding: 6px; border-radius: 16px; background: linear-gradient(80deg, #1374ff 0%, #cbdcec 50%, #f5c240 100%); }
+  .calc-inner { background: #fff; border-radius: 11px; padding: clamp(22px, 2.4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 72px); font-size: clamp(15px, 1.05vw, 20px); }
+  .calc-fields { display: grid; gap: 1.3em; align-content: start; }
+  .calc-field label { display: block; color: var(--ink); font-weight: 500; margin-bottom: .45em; }
+  .calc-input { display: flex; align-items: center; gap: .4em; border: 1px solid #dfe3ea; border-radius: 8px; padding: 0 .9em; background: #fff; transition: border-color .2s, box-shadow .2s; }
+  .calc-input:focus-within { border-color: #1374ff; box-shadow: 0 0 0 3px rgba(19, 116, 255, .15); }
+  .calc-input span, .calc-input select { color: #6b7280; }
+  .calc-input select { border: 0; background: transparent; font: inherit; padding: .7em 0; cursor: pointer; }
+  .calc-input input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; color: var(--ink); padding: .75em 0; background: transparent; }
+  .calc-field small { display: block; margin-top: .4em; color: #6b7280; font-size: .8em; line-height: 1.45; }
+  .calc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+  .calc-assume { margin: 0; padding-top: 1.1em; border-top: 1px dashed #dfe3ea; color: #6b7280; font-size: .85em; }
+  .calc-out { display: flex; flex-direction: column; }
+  .calc-row { padding: 1.1em 0; border-bottom: 1px solid #e8ebf0; }
+  .calc-row:first-child { padding-top: 0; }
+  .calc-row p { margin: 0; }
+  .calc-label { font-size: .8em; letter-spacing: .06em; text-transform: uppercase; color: #6b7280; font-weight: 500; }
+  .calc-num { margin: .25em 0 .15em !important; font-size: 1.6em; font-weight: 600; color: #374151; letter-spacing: -0.015em; }
+  .calc-row.target .calc-num { color: #5b6cf9; }
+  .calc-note { color: #6b7280; font-size: .9em; }
+  .calc-gap { margin-top: 1.4em; padding: 1.2em 1.4em; border-radius: 8px; background: #fee2e2; border-left: 3px solid #dc2626; }
+  .calc-gap .calc-num { color: #dc2626; font-size: 1.9em; }
+  .calc-gap.none { background: #dcfce7; border-left-color: #16a34a; }
+  .calc-gap.none .calc-num { color: #15803d; }
+  .calc-cta { margin-top: 1.6em; }
+
   @media (max-width: 1100px) {
     .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -424,6 +453,7 @@
   /* ── Phones and small tablets ── */
   @media (max-width: 960px) {
     .wrap { padding: 0 20px; }
+    .calc-inner { grid-template-columns: 1fr; }
     .truth-grid { grid-template-columns: 1fr; }
     .case-card { grid-template-columns: 1fr; }
     .case-card .sys-visual { min-height: 0; }
@@ -791,6 +821,63 @@
     </div>
   </section>
 
+  <section class="calc" id="pipeline-gap" aria-labelledby="calc-heading">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="margin:0"><span>The Real Cost</span></p>
+      <h2 id="calc-heading">Your pipeline gap, in plain numbers.</h2>
+      <p class="calc-sub">Enter your own numbers to see what the gap between your current reply rate and your target is worth each month.</p>
+    </div>
+    <div class="calc-card reveal">
+      <form class="calc-inner" id="calc-form" onsubmit="return false" novalidate>
+        <div class="calc-fields">
+          <div class="calc-field">
+            <label for="calc-contacts">Contacts reached per month</label>
+            <div class="calc-input"><input id="calc-contacts" type="number" inputmode="decimal" min="0" step="50" value="1000"></div>
+            <small>Total outbound touches across email, LinkedIn and calls.</small>
+          </div>
+          <div class="calc-pair">
+          <div class="calc-field">
+            <label for="calc-rate">Current positive reply rate</label>
+            <div class="calc-input"><input id="calc-rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="1.5"><span>%</span></div>
+            <small>Genuine interest only, not auto-replies.</small>
+          </div>
+          <div class="calc-field">
+            <label for="calc-target">Reply rate you are aiming for</label>
+            <div class="calc-input"><input id="calc-target" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="3"><span>%</span></div>
+            <small>Your own target.</small>
+          </div>
+          </div>
+          <div class="calc-field">
+            <label for="calc-deal">Average deal value</label>
+            <div class="calc-input"><select id="calc-currency" aria-label="Currency"><option value="GBP">&pound;</option><option value="USD">$</option><option value="EUR">&euro;</option></select><input id="calc-deal" type="number" inputmode="decimal" min="0" step="100" value="8000"></div>
+            <small>Average contract value, or monthly retainer, per new client.</small>
+          </div>
+          <div class="calc-pair">
+          <div class="calc-field">
+            <label for="calc-meet">Replies that become meetings</label>
+            <div class="calc-input"><input id="calc-meet" type="number" inputmode="decimal" min="0" max="100" step="1" value="40"><span>%</span></div>
+            <small>Change to match your numbers.</small>
+          </div>
+          <div class="calc-field">
+            <label for="calc-close">Meetings that become deals</label>
+            <div class="calc-input"><input id="calc-close" type="number" inputmode="decimal" min="0" max="100" step="1" value="25"><span>%</span></div>
+            <small>Change to match your numbers.</small>
+          </div>
+          </div>
+          <p class="calc-assume">Every number here is yours to change. Nothing is sent anywhere; the sums run in your browser.</p>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="calc-row"><p class="calc-label">Meetings you book now</p><p class="calc-num" id="calc-now">6 per month</p><p class="calc-note">At your current reply rate</p></div>
+          <div class="calc-row target"><p class="calc-label">Meetings at your target rate</p><p class="calc-num" id="calc-goal">12 per month</p><p class="calc-note" id="calc-goal-note">At a 3% reply rate</p></div>
+          <div class="calc-gap" id="calc-gap-box"><p class="calc-label">Pipeline you are missing</p><p class="calc-num" id="calc-gap">&pound;12,000 / month</p><p class="calc-note">Extra deals per month at your target rate, times your deal value</p></div>
+          <div class="offer-ctas calc-cta">
+            <a class="btn btn-lg" href="https://cal.com/olugbogi-afeez-xprnub/30min?overlayCalendar=true" target="_blank" rel="noopener" data-book><span>Talk through your numbers <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
 
   <section class="proof" id="proof" aria-labelledby="proof-heading">
     <div class="section-head reveal">
@@ -997,6 +1084,31 @@
       }, { threshold: 0.35 }).observe(wrap);
     }
   })();
+
+  /* Pipeline-gap calculator: visitor's own numbers only */
+  var cf = document.getElementById('calc-form');
+  if (cf) {
+    var num = function (id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; };
+    var pct = function (id) { return Math.min(num(id), 100) / 100; };
+    var out = function (id, t) { document.getElementById(id).textContent = t; };
+    var calc = function () {
+      var contacts = num('calc-contacts'), meet = pct('calc-meet'), close = pct('calc-close'), deal = num('calc-deal');
+      var rateNow = pct('calc-rate'), rateGoal = pct('calc-target');
+      var now = contacts * rateNow * meet, goal = contacts * rateGoal * meet;
+      var gap = Math.max(goal - now, 0) * close * deal;
+      var cur = document.getElementById('calc-currency').value;
+      var money = new Intl.NumberFormat(cur === 'GBP' ? 'en-GB' : cur === 'EUR' ? 'en-IE' : 'en-US', { style: 'currency', currency: cur, maximumFractionDigits: 0 });
+      var m = function (x) { var r = Math.round(x * 10) / 10; return (r % 1 ? r.toFixed(1) : r) + ' per month'; };
+      out('calc-now', m(now));
+      out('calc-goal', m(goal));
+      out('calc-goal-note', 'At a ' + (rateGoal * 100).toLocaleString('en-GB', { maximumFractionDigits: 2 }) + '% reply rate');
+      out('calc-gap', money.format(gap) + ' / month');
+      document.getElementById('calc-gap-box').classList.toggle('none', gap === 0);
+    };
+    cf.addEventListener('input', calc);
+    cf.addEventListener('change', calc);
+    calc();
+  }
 
   /* Phone menu */
   var btn = document.querySelector('.menu-btn');
