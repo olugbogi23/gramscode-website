@@ -377,8 +377,6 @@
   .founder-photo { margin: 0; padding: 3px; border-radius: 20px; background: var(--brand-gradient); }
   .founder-photo > div { aspect-ratio: 1; border-radius: 17px; background: #fff url(../framerusercontent.com/images/gc-hero-grid.webp) center / 900px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
   .founder-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .founder-initial { width: clamp(96px, 9vw, 180px); height: clamp(96px, 9vw, 180px); border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: clamp(40px, 3.6vw, 72px); font-weight: 600; }
-  .founder-photo small { color: #6b7280; font-size: clamp(13px, .95vw, 18px); }
   .founder-text { font-size: clamp(16px, 1.2vw, 24px); }
   .founder-name { margin: 0; font-size: clamp(26px, 2.4vw, 48px); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
   .founder-role { margin: .3em 0 0; color: #6b7280; }
@@ -762,10 +760,8 @@
     </div>
     <div class="founder-grid">
       <figure class="founder-photo reveal">
-        <!-- PLACEHOLDER: replace this div's contents with <img src="..." alt="Afeez, founder of gramscode"> once the photo is supplied -->
-        <div data-placeholder="founder-photo">
-          <span class="founder-initial" aria-hidden="true">A</span>
-          <small>Photo coming soon</small>
+        <div>
+          <img src="../framerusercontent.com/images/gc-founder-afeez.jpg" width="720" height="720" alt="Afeez, founder of gramscode" loading="lazy" decoding="async">
         </div>
       </figure>
       <div class="founder-text reveal">
