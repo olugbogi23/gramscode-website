@@ -103,9 +103,9 @@
   .cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 32px; }
   .watch {
     display: inline-flex; align-items: center; gap: 10px; padding: 0 0 8px; border: 0; background: none;
-    font: inherit; font-size: clamp(16px, 1.15vw, 22px); color: var(--ink); cursor: pointer;
+    font: inherit; font-size: clamp(16px, 1.15vw, 22px); color: var(--ink); cursor: pointer; text-decoration: none; text-underline-offset: 4px;
   }
-  .watch:hover { color: var(--blue); }
+  .watch:hover { color: var(--blue); text-decoration: underline; }
 
   /* ── Hero ── */
   .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4.5vw; align-items: center; }
@@ -167,7 +167,7 @@
   h2 { margin: 0; font-size: 44px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); }
 
   /* ── S2: Tech stack (two rows of tool logos sliding in opposite directions) ── */
-  .stack { background: #f1f2f6; padding: 72px 40px; overflow: hidden; }
+  .stack { background: #f1f2f6; padding: 120px 40px 72px; overflow: hidden; }
   .ticker {
     max-width: 1160px; margin: 56px auto 0; display: flex; flex-direction: column; gap: 16px;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
@@ -266,7 +266,7 @@
     .eyebrow span { font-size: 14px; }
     .play { width: 96px; height: 64px; }
     .assure { font-size: 15px; align-items: flex-start; }
-    .stack { padding: 48px 16px; }
+    .stack { padding: 80px 16px 48px; }
     h2 { font-size: 28px; }
     .ticker { margin-top: 40px; gap: 12px; }
     .ticker-row { padding: 12px 0; }
@@ -343,10 +343,10 @@
               <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </span>
           </a>
-          <button class="watch" type="button" data-watch>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>
-            Watch how it works
-          </button>
+          <a class="watch" href="https://cal.com/olugbogi-afeez-xprnub/30min?overlayCalendar=true" target="_blank" rel="noopener" data-book data-test-campaign>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.5h4M8 1.5v5L3.2 14.3A1.5 1.5 0 004.5 16.5h9a1.5 1.5 0 001.3-2.2L10 6.5v-5M5 11h8"/></svg>
+            Apply for a free test campaign
+          </a>
         </div>
         <p class="assure">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1374ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4M7 12.5l2 2 4-4"/></svg>
@@ -502,13 +502,6 @@
       el.focus();
     }, { once: true });
   }
-
-  /* "Watch how it works": plays the video, or brings the video box into view */
-  document.querySelector('[data-watch]').addEventListener('click', function () {
-    player.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    var cover = player.querySelector('button.cover');
-    if (cover) cover.click();
-  });
 
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
