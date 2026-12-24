@@ -31,6 +31,9 @@
     --line: rgba(17, 17, 17, 0.08);
     --brand-gradient: linear-gradient(255deg, #f5c240 0%, #cbdcec 64.8%, #1374ff 100%);
     --max: 1240px;
+    --edge: calc(16px + 5vw);              /* lines up with the hero text */
+    --section-y: clamp(64px, 6.5vw, 128px); /* top and bottom space of each section */
+    --head-gap: clamp(32px, 3.4vw, 64px);   /* heading to content */
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -110,7 +113,6 @@
   /* ── Hero ── */
   .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4.5vw; align-items: center; }
   .tag { margin: 0 0 20px; }
-  .hero .eyebrow span { font-size: clamp(14px, 1.1vw, 20px); }
   h1 {
     margin: 0 0 24px;
     font-size: clamp(40px, 3.7vw, 88px); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink);
@@ -161,69 +163,69 @@
   .js .reveal.in { opacity: 1; transform: none; }
 
   /* ── Section heading pieces (shared by the sections below the hero) ── */
-  .section-head { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 550px; margin: 0 auto; text-align: center; }
+  .section-head { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: min(100%, 62vw); margin: 0 auto; text-align: center; }
   .eyebrow { display: inline-block; padding: 1px; border-radius: 4px; background: linear-gradient(255deg, #f5c240 0%, #4a7eff 100%); }
-  .eyebrow span { display: block; padding: 2px 6px; border-radius: 3px; background: #fff; font-size: 16px; line-height: 1.5; color: #4b5563; }
-  h2 { margin: 0; font-size: 44px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); }
+  .eyebrow span { display: block; padding: 2px 6px; border-radius: 3px; background: #fff; font-size: clamp(14px, 1.1vw, 20px); line-height: 1.5; color: #4b5563; }
+  h2 { margin: 0; font-size: clamp(28px, 3.1vw, 64px); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
 
   /* ── S2: Tech stack (two rows of tool logos sliding in opposite directions) ── */
-  .stack { background: #f1f2f6; padding: 120px 40px 72px; overflow: hidden; }
+  .stack { background: #f1f2f6; padding: var(--section-y) var(--edge); overflow: hidden; }
   .ticker {
-    max-width: 1160px; margin: 56px auto 0; display: flex; flex-direction: column; gap: 16px;
+    margin: var(--head-gap) 0 0; display: flex; flex-direction: column; gap: 16px;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
             mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
   }
   .ticker-row { padding: 16px 0; overflow: hidden; background: linear-gradient(270deg, #f5c24000 0%, #f5c240 20%, #cbdcec 45%, #1374ff 75%, #1374ff00 100%); }
   .ticker-row.alt { background: linear-gradient(90deg, #f5c24000 0%, #f5c240 20%, #cbdcec 45%, #1374ff 75%, #1374ff00 100%); }
-  .ticker-track { display: flex; gap: 24px; width: max-content; list-style: none; margin: 0 auto; padding: 0 12px; }
+  .ticker-track { display: flex; gap: clamp(16px, 1.7vw, 32px); width: max-content; list-style: none; margin: 0 auto; padding: 0 12px; }
   .ticker-track.moving { margin: 0; animation: slide-left 45s linear infinite; }
   .ticker-row.alt .ticker-track.moving { animation-name: slide-right; }
   .ticker:hover .ticker-track { animation-play-state: paused; }
   @keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes slide-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-  .tool { flex: none; width: 100px; height: 100px; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; }
-  .tool img { max-width: 64px; max-height: 56px; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
-  .tool.wide img { max-width: 80px; max-height: 40px; border-radius: 0; }
+  .tool { flex: none; width: clamp(76px, 7vw, 136px); height: clamp(76px, 7vw, 136px); border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .tool img { max-width: 64%; max-height: 56%; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+  .tool.wide img { max-width: 80%; max-height: 40%; border-radius: 0; }
 
   /* ── S3: The problem (the live homepage's "clarity problem" section) ── */
-  .problems { position: relative; overflow: hidden; background: #e9ebf0; padding: 120px 40px 140px; }
+  .problems { position: relative; overflow: hidden; background: #e9ebf0; padding: var(--section-y) var(--edge); }
   .problems-glow { position: absolute; left: -15%; width: 130%; max-width: none; bottom: -38%; pointer-events: none; }
-  .problems-inner { position: relative; max-width: 1200px; margin: 0 auto; }
-  .pb-head { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 920px; margin: 0 auto; text-align: center; font-size: 48px; letter-spacing: -0.03em; }
+  .problems-inner { position: relative; }
+  .pb-head { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: none; margin: 0 auto; text-align: center; font-size: clamp(30px, 3.4vw, 72px); letter-spacing: -0.03em; }
   .pb-line { display: block; }
   .pb-old { color: #9ca3af; }
   .pb-mark { position: relative; display: inline-block; padding: 0 8px; margin: 0 2px; border-radius: 6px; color: var(--ink); background: var(--brand-gradient); }
-  .pb-sub { max-width: 600px; margin: 24px auto 0; text-align: center; font-size: 18px; line-height: 1.5; color: #4b5563; }
-  .pb-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 64px; }
-  .pb-card { background: #fff; border-radius: 10px; padding: 24px 20px; display: flex; flex-direction: column; }
-  .pb-label { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: #5b6cf9; }
-  .pb-title { margin: 0 0 20px; font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--ink); }
-  .pb-demo { margin-top: auto; font-size: 13px; color: #4b5563; }
+  .pb-sub { max-width: 44em; margin: 1em auto 0; text-align: center; font-size: clamp(16px, 1.3vw, 26px); line-height: 1.5; color: #4b5563; }
+  .pb-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 1.4vw, 28px); margin-top: var(--head-gap); }
+  .pb-card { background: #fff; border-radius: 10px; padding: clamp(20px, 1.7vw, 32px) clamp(18px, 1.4vw, 28px); display: flex; flex-direction: column; }
+  .pb-label { margin: 0 0 8px; font-size: clamp(14px, 1vw, 19px); font-weight: 500; color: #5b6cf9; }
+  .pb-title { margin: 0 0 1.1em; font-size: clamp(17px, 1.3vw, 26px); font-weight: 500; line-height: 1.35; color: var(--ink); }
+  .pb-demo { margin-top: auto; font-size: clamp(13px, .95vw, 18px); color: #4b5563; }
   /* ICP card: outreach going to the wrong people */
   .pb-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 10px; background: #fff; border-radius: 4px; box-shadow: 0 8px 13px rgba(0, 0, 0, 0.08); }
   .pb-row:last-child { margin-bottom: 0; }
-  .pb-avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e1e7fa; display: flex; align-items: center; justify-content: center; }
-  .pb-row b { display: block; font-size: 14px; font-weight: 500; color: var(--ink); }
-  .pb-row span { font-size: 12px; color: #6b7280; }
+  .pb-avatar { flex: none; width: 2.6em; height: 2.6em; border-radius: 50%; background: #e1e7fa; display: flex; align-items: center; justify-content: center; }
+  .pb-row b { display: block; font-size: 1.08em; font-weight: 500; color: var(--ink); }
+  .pb-row span { font-size: .92em; color: #6b7280; }
   /* Message card: a generic email */
   .pb-mail { border: 1px solid #e8ebf0; border-radius: 6px; overflow: hidden; }
   .pb-mail-head { background: #f1f3f8; padding: 10px 14px; }
-  .pb-mail-head div:last-child { margin-top: 4px; font-size: 14px; color: var(--ink); }
+  .pb-mail-head div:last-child { margin-top: 4px; font-size: 1.08em; color: var(--ink); }
   .pb-mail-body { padding: 12px 14px 14px; line-height: 1.55; }
-  .pb-chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 8px; border-radius: 4px; background: #fee2e2; color: #dc2626; font-size: 12px; font-weight: 500; }
+  .pb-chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 8px; border-radius: 4px; background: #fee2e2; color: #dc2626; font-size: .92em; font-weight: 500; }
   /* Reporting card: busy numbers, no meetings */
   .pb-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .pb-stat { background: #f1f3f8; border-radius: 4px; padding: 12px 8px; text-align: center; }
-  .pb-stat strong { display: block; font-size: 20px; font-weight: 500; color: #5b6cf9; }
+  .pb-stat strong { display: block; font-size: 1.55em; font-weight: 500; color: #5b6cf9; }
   .pb-stat.zero { grid-column: 1 / -1; width: 60%; margin: 0 auto; position: relative; }
   .pb-stat.zero strong { color: var(--ink); }
   .pb-stat.zero::before { content: ""; position: absolute; left: 18%; right: 18%; top: -13px; height: 13px; border: 1px solid #c5c9d4; border-bottom: 0; }
   /* Channel card: every channel, no results */
   .pb-channels { display: flex; gap: 10px; margin-bottom: 12px; }
-  .pb-channel { flex: 1; aspect-ratio: 1; max-width: 64px; border-radius: 6px; background: #fff; box-shadow: 0 8px 13px rgba(0, 0, 0, 0.08); display: flex; align-items: center; justify-content: center; }
+  .pb-channel { flex: 1; aspect-ratio: 1; max-width: 4.9em; border-radius: 6px; background: #fff; box-shadow: 0 8px 13px rgba(0, 0, 0, 0.08); display: flex; align-items: center; justify-content: center; }
   .pb-down { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .pb-down div { border: 1px solid #e8ebf0; border-radius: 6px; padding: 10px 12px; }
-  .pb-down strong { display: block; margin-top: 4px; font-size: 20px; font-weight: 500; color: var(--ink); }
+  .pb-down strong { display: block; margin-top: 4px; font-size: 1.55em; font-weight: 500; color: var(--ink); }
   /* Plays once when the section comes into view: the first line steps back,
      the second rises in, "clarity" sharpens from a blur, then the cards rise one by one */
   .js .play-on-view .pb-old { color: var(--ink); transition: color .8s ease .2s; }
@@ -266,19 +268,13 @@
     .eyebrow span { font-size: 14px; }
     .play { width: 96px; height: 64px; }
     .assure { font-size: 15px; align-items: flex-start; }
-    .stack { padding: 80px 16px 48px; }
-    h2 { font-size: 28px; }
-    .ticker { margin-top: 40px; gap: 12px; }
+    :root { --edge: 28px; --section-y: 56px; --head-gap: 32px; }
+    .section-head { max-width: 100%; }
+    .ticker { gap: 12px; margin-left: -28px; margin-right: -28px; }
     .ticker-row { padding: 12px 0; }
     .ticker-track { gap: 16px; }
-    .tool { width: 76px; height: 76px; }
-    .tool img { max-width: 48px; max-height: 44px; }
-    .tool.wide img { max-width: 62px; max-height: 32px; }
-    .problems { padding: 72px 16px 96px; }
     .problems-glow { left: -80%; width: 260%; bottom: -10%; }
-    .pb-head { font-size: 30px; }
-    .pb-sub { font-size: 16px; }
-    .pb-cards { grid-template-columns: 1fr; margin-top: 40px; gap: 16px; }
+    .pb-cards { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     .btn svg, .play, .btn > span { transition: none; }
@@ -383,7 +379,7 @@
           <li class="tool"><img src="../framerusercontent.com/images/tools/xai.png" alt="xAI"></li>
           <li class="tool"><img src="../framerusercontent.com/images/tools/zoominfo.png" alt="ZoomInfo"></li>
           <li class="tool"><img src="../framerusercontent.com/images/tools/outreach.png" alt="Outreach"></li>
-          <li class="tool"><img src="../framerusercontent.com/images/tools/notion.svg" alt="Notion" width="48" height="48"></li>
+          <li class="tool"><img src="../framerusercontent.com/images/tools/notion.svg" alt="Notion" width="48" height="48" style="width:48%;height:auto"></li>
           <li class="tool"><img src="../framerusercontent.com/images/tools/overloop.png" alt="Overloop"></li>
         </ul>
       </div>
