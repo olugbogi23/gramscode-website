@@ -314,6 +314,47 @@
   .mock-bars span.hi { background: #5b6cf9; }
   .mock-note { display: flex; justify-content: space-between; margin-top: .5em; font-size: .85em; color: #6b7280; }
 
+  /* ── S5: Services (one offer: the free test campaign) ── */
+  .offer { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .offer-card {
+    margin-top: var(--head-gap); padding: 3px; border-radius: 18px; background: var(--brand-gradient);
+    box-shadow: 0 30px 70px rgba(8, 20, 57, .12);
+  }
+  .offer-inner {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 64px);
+    background: #fff; border-radius: 15px; padding: clamp(24px, 3vw, 56px);
+  }
+  .offer-copy { display: flex; flex-direction: column; align-items: flex-start; }
+  .offer-label { display: inline-flex; align-items: center; gap: .5em; margin: 0 0 .8em; padding: .3em .7em; border-radius: 4px; background: #edefff; color: #4554e8; font-size: clamp(13px, 1vw, 19px); font-weight: 500; }
+  .offer-title { margin: 0 0 .6em; font-size: clamp(26px, 2.5vw, 50px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); max-width: 15em; }
+  .offer-text { margin: 0 0 1.4em; font-size: clamp(16px, 1.25vw, 24px); line-height: 1.55; color: #4b5563; max-width: 34em; }
+  .offer-facts { display: grid; gap: 1em; width: 100%; margin: 0 0 1.8em; padding: 1.2em 0 0; border-top: 1px solid #e8ebf0; font-size: clamp(15px, 1.1vw, 21px); }
+  .offer-facts div { display: grid; grid-template-columns: 7.5em 1fr; gap: 1em; color: #4b5563; line-height: 1.5; }
+  .offer-facts dt { color: var(--ink); font-weight: 500; }
+  .offer-facts dd { margin: 0; }
+  .offer-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: auto; }
+  .offer-link { font-size: clamp(16px, 1.15vw, 22px); color: var(--ink); text-underline-offset: 4px; padding-bottom: 8px; }
+  .offer-link:hover { color: var(--blue); }
+  .offer-visual {
+    border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: clamp(20px, 3vw, 56px);
+    background:
+      radial-gradient(70% 60% at 85% 0%, rgba(245, 194, 64, .75) 0%, rgba(245, 194, 64, 0) 70%),
+      radial-gradient(80% 70% at 0% 100%, rgba(19, 116, 255, .95) 0%, rgba(19, 116, 255, 0) 70%),
+      linear-gradient(180deg, #cbdcec 0%, #8fb6f5 100%);
+  }
+  .plan { list-style: none; margin: 0; padding: 0; display: grid; gap: .7em; }
+  .plan li { display: flex; align-items: center; gap: .9em; padding: .75em .9em; border-radius: 8px; border: 1px solid #e8ebf0; background: #fff; }
+  .plan .n { flex: none; width: 2em; height: 2em; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #edefff; color: #4554e8; font-weight: 500; font-size: .9em; transition: background .4s ease, color .4s ease; }
+  .plan b { display: block; color: var(--ink); font-weight: 500; font-size: 1.05em; }
+  .plan small { font-size: .88em; color: #6b7280; }
+  /* steps tick off one by one when the section comes into view */
+  .offer.in .plan .n { background: #16a34a; color: #fff; }
+  .offer.in .plan li:nth-child(1) .n { transition-delay: .5s; }
+  .offer.in .plan li:nth-child(2) .n { transition-delay: .8s; }
+  .offer.in .plan li:nth-child(3) .n { transition-delay: 1.1s; }
+  .offer.in .plan li:nth-child(4) .n { transition-delay: 1.4s; }
+  .offer.in .plan li:nth-child(5) .n { transition-delay: 1.7s; }
+
   @media (max-width: 1100px) {
     .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -348,6 +389,8 @@
     .sys-tabs { grid-template-columns: 1fr 1fr; }
     .sys-panel { grid-template-columns: 1fr; }
     .sys-visual { min-height: 0; }
+    .offer-inner { grid-template-columns: 1fr; }
+    .offer-facts div { grid-template-columns: 1fr; gap: .2em; }
   }
   @media (prefers-reduced-motion: reduce) {
     .btn svg, .play, .btn > span { transition: none; }
@@ -355,6 +398,7 @@
     .js .reveal { opacity: 1; transform: none; transition: none; }
     .ticker-track.moving { animation: none; }
     .sys-auto .sys-tab[aria-selected="true"] i { animation: none; }
+    .plan .n { transition: none; }
     .sys-panel.enter .sys-copy, .sys-panel.enter .sys-visual > * { animation: none; }
     .js .play-on-view .pb-old, .js .play-on-view .pb-new, .js .play-on-view .pb-sub, .js .play-on-view .pb-card, .js .play-on-view .pb-mark { transition: none; }
   }
@@ -619,6 +663,46 @@
       </div>
     </div>
   </section>
+
+  <section class="offer reveal-group" id="services" aria-labelledby="offer-heading">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="margin:0"><span>Services</span></p>
+      <h2 id="offer-heading">Try outbound before you commit.</h2>
+    </div>
+    <div class="offer-card reveal">
+      <div class="offer-inner">
+        <div class="offer-copy">
+          <p class="offer-label"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.5h4M8 1.5v5L3.2 14.3A1.5 1.5 0 004.5 16.5h9a1.5 1.5 0 001.3-2.2L10 6.5v-5M5 11h8"/></svg> Free test campaign</p>
+          <h3 class="offer-title">We run a focused outbound test for you, free.</h3>
+          <p class="offer-text">Before you sign anything, we test outbound on one segment of your market. You see real replies from real buyers, and we tell you honestly whether outbound is worth scaling for you.</p>
+          <dl class="offer-facts">
+            <div><dt>Who it's for</dt><dd>B2B companies with a clear offer and someone ready to take sales calls.</dd></div>
+            <div><dt>What it costs</dt><dd>The test is free. If you want to keep going, we share pricing on the strategy call, based on what the test shows.</dd></div>
+          </dl>
+          <div class="offer-ctas">
+            <a class="btn btn-lg" href="https://cal.com/olugbogi-afeez-xprnub/30min?overlayCalendar=true" target="_blank" rel="noopener" data-book>
+              <span>Apply for a free test campaign
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </span>
+            </a>
+            <a class="offer-link" href="https://cal.com/olugbogi-afeez-xprnub/30min?overlayCalendar=true" target="_blank" rel="noopener" data-book>Or book a strategy call</a>
+          </div>
+        </div>
+        <div class="offer-visual">
+          <div class="mock" style="max-width:32em">
+            <span class="mock-tag">How the test runs</span>
+            <ol class="plan">
+              <li><span class="n">1</span><div><b>Strategy call</b><small>We look at your offer and agree on one segment to test</small></div></li>
+              <li><span class="n">2</span><div><b>Target list</b><small>Researched accounts and buyers in that segment</small></div></li>
+              <li><span class="n">3</span><div><b>Messaging</b><small>Written for that segment and approved by you</small></div></li>
+              <li><span class="n">4</span><div><b>Launch</b><small>The campaign goes out and we monitor it closely</small></div></li>
+              <li><span class="n">5</span><div><b>Results</b><small>Replies, meetings and what we learned, shared honestly</small></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -690,7 +774,7 @@
   }
 
   /* Sections rise into view the first time they appear on screen */
-  var reveals = document.querySelectorAll('.reveal, .play-on-view');
+  var reveals = document.querySelectorAll('.reveal, .play-on-view, .reveal-group');
   if (still || !('IntersectionObserver' in window)) {
     reveals.forEach(function (el) { el.classList.add('in'); });
   } else {
