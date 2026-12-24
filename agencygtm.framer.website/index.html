@@ -383,6 +383,27 @@
   .founder-text p.founder-bio { margin: 1em 0 0; line-height: 1.65; color: var(--text); }
   .founder-text .offer-ctas { margin-top: 1.8em; }
 
+  /* ── Case Studies (template card: visual left, story right) ── */
+  .cases { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .case-wrap { margin-top: var(--head-gap); padding: clamp(8px, .8vw, 14px); border-radius: 20px; background: #dde1e8; }
+  .case-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); border-radius: 14px; overflow: hidden; background: #fff; }
+  .case-card .sys-visual { border-radius: 0; min-height: 100%; }
+  .case-body { display: flex; flex-direction: column; font-size: clamp(15px, 1.1vw, 21px); }
+  .case-main { padding: clamp(24px, 2.6vw, 52px); }
+  .case-logo { display: flex; align-items: center; gap: .6em; font-weight: 600; font-size: 1.15em; color: #4b5563; letter-spacing: -0.01em; }
+  .case-logo i { font-style: normal; width: 2em; height: 2em; border-radius: 6px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .8em; }
+  .case-main h3 { margin: .9em 0 .5em; font-size: clamp(24px, 2.2vw, 44px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+  .case-main p { margin: 0; line-height: 1.6; color: var(--text); max-width: 40em; }
+  .case-facts { display: flex; flex-wrap: wrap; gap: 1em 0; margin: 1.6em 0 0; }
+  .case-facts div { padding-right: 1.8em; }
+  .case-facts div + div { padding-left: 1.8em; border-left: 1px solid #dfe3ea; }
+  .case-facts dt { order: 2; color: #6b7280; font-size: .9em; margin-top: .2em; }
+  .case-facts dd { margin: 0; font-size: 1.3em; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; }
+  .case-facts div { display: flex; flex-direction: column; }
+  .case-foot { margin-top: auto; border-top: 1px solid #e8ebf0; background: #f6f7fa; padding: 1.1em clamp(24px, 2.6vw, 52px); }
+  .case-foot a { color: var(--ink); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: .5em; }
+  .case-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
   @media (max-width: 1100px) {
     .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -390,6 +411,9 @@
   /* ── Phones and small tablets ── */
   @media (max-width: 960px) {
     .wrap { padding: 0 20px; }
+    .case-card { grid-template-columns: 1fr; }
+    .case-card .sys-visual { min-height: 0; }
+    .case-facts div + div { padding-left: 0; border-left: 0; }
     .founder-grid { grid-template-columns: 1fr; }
     .founder-photo { max-width: 420px; }
     .hero-shell { padding: 8px; }
@@ -691,6 +715,41 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="cases" id="case-studies" aria-labelledby="cases-heading">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="margin:0"><span>Case Studies</span></p>
+      <h2 id="cases-heading">What the work looks like.</h2>
+    </div>
+    <div class="case-wrap reveal">
+      <article class="case-card">
+        <div class="sys-visual" aria-hidden="true">
+          <div class="mock">
+            <span class="mock-tag">Target-market research</span>
+            <ul class="mock-steps">
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#5b6cf9" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span>Target-market research<em class="ok">Shared</em></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#5b6cf9" stroke-width="1.5" aria-hidden="true"><path d="M2 12l4-4 3 3 5-6"/></svg></span>Signal-based lead sourcing<em class="ok">Explained</em></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#5b6cf9" stroke-width="1.5" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg></span>Our outbound process<em class="ok">Walked through</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="case-main">
+            <div class="case-logo"><i aria-hidden="true">IR</i>Integrated Retail</div>
+            <h3>A clearer view of the target market.</h3>
+            <p>We took the Integrated Retail team through our process and shared research on their target market, including how signal-based lead sourcing works. After discussing it internally, the team chose to build on their existing tools for now.</p>
+            <dl class="case-facts">
+              <div><dt>What we delivered</dt><dd>Market research</dd></div>
+              <div><dt>What we explained</dt><dd>Signal-based sourcing</dd></div>
+            </dl>
+          </div>
+          <div class="case-foot">
+            <a href="https://cal.com/olugbogi-afeez-xprnub/30min?overlayCalendar=true" target="_blank" rel="noopener" data-book>Get research on your market <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
