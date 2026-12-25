@@ -51,9 +51,9 @@
 
   /* ── Hero card: the live homepage's look — light grey frame, white rounded card,
         square grid, blue-to-gold glow and a faint texture ── */
-  .hero-shell { background: #f1f2f6; padding: 16px 16px 24px; }
+  .hero-shell { background: #f1f2f6; padding: 16px 10vw clamp(40px, 4.5vw, 80px); }
   .hero-card {
-    position: relative; overflow: hidden; border-radius: 16px; padding: calc(90px + 10vh) 0 10vh;  /* clear the navigation bar, then 10% of the screen above and below */
+    position: relative; overflow: hidden; border-radius: 16px; padding: calc(112px + 10vh) 0 10vh;  /* clear the navigation bar, then 10% of the screen above and below */
     display: flex; flex-direction: column; justify-content: center;
     background: #fff url("../framerusercontent.com/images/gc-hero-grid.webp") 0 0 / 1386px auto repeat;
   }
@@ -65,20 +65,22 @@
     -webkit-mask-image: linear-gradient(rgba(0,0,0,0) 22%, #000 87%, rgba(0,0,0,0) 100%);
             mask-image: linear-gradient(rgba(0,0,0,0) 22%, #000 87%, rgba(0,0,0,0) 100%);
   }
-  .hero-card > .hero { position: relative; width: 100%; max-width: none; padding: 0 5vw; }
+  .hero-card > .hero { position: relative; width: 100%; max-width: none; padding: 0 4vw; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
 
   /* ── Navigation ── */
-  .site-header { position: absolute; top: 32px; left: 0; right: 0; z-index: 10; padding: 0 32px; }
+  .site-header { position: absolute; top: 32px; left: 0; right: 0; z-index: 10; padding: 0 calc(10vw + 16px); }
   .nav {
-    max-width: 900px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
-    background: #fff; border-radius: 16px; box-shadow: 0 6px 12.6px rgba(196, 200, 212, 0.5);
+    margin: 0 auto; padding: 18px 20px 18px 28px; display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    background: #fff; border: 1px solid rgba(17, 17, 17, 0.08); border-radius: 14px; box-shadow: 0 1px 2px rgba(8, 20, 57, 0.06);
   }
-  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-  .logo span { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; }
+  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .logo span { font-size: clamp(22px, 1.6vw, 26px); font-weight: 500; letter-spacing: -0.025em; }
   .logo strong { font-weight: 700; }
-  .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
-  .nav-links a { text-decoration: none; font-size: 16px; color: #4b5563; }
+  .nav-links { display: flex; gap: clamp(28px, 2.6vw, 44px); list-style: none; margin: 0; padding: 0; }
+  .nav-links a { text-decoration: none; font-size: clamp(16px, 1.15vw, 18px); font-weight: 450; color: #4b5563; }
+  .nav-links a[aria-current="page"] { color: #111; font-weight: 500; }
+  .nav .btn-outline { padding: 13px 20px; font-size: 15px; border-radius: 6px; }
   .nav-links a:hover { color: var(--ink); }
   .nav-right { display: flex; align-items: center; gap: 12px; }
   .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; align-items: center; justify-content: center; }
@@ -112,7 +114,7 @@
   .watch:hover { color: var(--blue); text-decoration: underline; }
 
   /* ── Hero ── */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4.5vw; align-items: center; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.5vw; align-items: center; }
   .tag { margin: 0 0 20px; }
   h1 {
     margin: 0 0 24px;
@@ -596,7 +598,7 @@
 <header class="site-header">
     <nav class="nav" aria-label="Main">
       <a class="logo" href="./" aria-label="DemandGTM home">
-        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect fill="#081439" width="32" height="32" rx="8"/><path fill="#fff" d="M8.5 7H16a9 9 0 0 1 0 18H8.5z"/><path fill="none" stroke="#081439" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12.6 20.4l6.4-6.4M14.2 13.8h5v5"/></svg>
+        <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect fill="#081439" width="32" height="32" rx="8"/><path fill="#fff" d="M8.5 7H16a9 9 0 0 1 0 18H8.5z"/><path fill="none" stroke="#081439" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12.6 20.4l6.4-6.4M14.2 13.8h5v5"/></svg>
         <span>Demand<strong>GTM</strong></span>
       </a>
 

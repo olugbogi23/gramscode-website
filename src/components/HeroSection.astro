@@ -59,9 +59,9 @@ const {
 </div>
 
 <style is:global>
-.hero-shell { background: var(--color-section); padding: 16px 16px 24px; }
+.hero-shell { background: var(--color-section); padding: 16px 10vw clamp(40px, 4.5vw, 80px); }  /* 10% of the screen either side, then room before the body */
 .hero-card {
-  position: relative; overflow: hidden; border-radius: 16px; padding: calc(90px + 10vh) 0 10vh;  /* clear the navigation bar, then 10% of the screen above and below */
+  position: relative; overflow: hidden; border-radius: 16px; padding: calc(112px + 10vh) 0 10vh;  /* clear the navigation bar, then 10% of the screen above and below */
   display: flex; flex-direction: column; justify-content: center;
   background: var(--color-white) url("../assets/images/gc-hero-grid.webp") 0 0 / 1386px auto repeat;
 }
@@ -73,14 +73,14 @@ const {
   -webkit-mask-image: linear-gradient(rgba(0,0,0,0) 22%, black 87%, rgba(0,0,0,0) 100%);
           mask-image: linear-gradient(rgba(0,0,0,0) 22%, black 87%, rgba(0,0,0,0) 100%);
 }
-.hero-card > .hero { position: relative; width: 100%; max-width: none; padding: 0 5vw; }
+.hero-card > .hero { position: relative; width: 100%; max-width: none; padding: 0 4vw; }
 .cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 32px; }
 .watch {
   display: inline-flex; align-items: center; gap: 10px; padding: 0 0 8px; border: 0; background: none;
   font: inherit; font-size: clamp(16px, 1.15vw, 22px); color: var(--color-ink); cursor: pointer; text-decoration: none; text-underline-offset: 4px;
 }
 .watch:hover { color: var(--color-blue); text-decoration: underline; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4.5vw; align-items: center; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.5vw; align-items: center; }
 .tag { margin: 0 0 20px; }
 .lead { margin: 0 0 1.8em; font-size: clamp(17px, 1.3vw, 26px); line-height: 1.5; color: var(--color-subtle); max-width: 36em; }
 .lead strong { color: var(--color-ink); font-weight: 600; }
