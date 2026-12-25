@@ -507,7 +507,8 @@
 
 
   /* Speed: off-screen sections are not rendered until scrolled near; marquees pause off-screen */
-  #main > section:not(#tech-stack) { content-visibility: auto; contain-intrinsic-size: auto 650px; }
+  #main > section:not(#tech-stack):not(#case-studies):not(#founder):not(#faq) { content-visibility: auto; contain-intrinsic-size: auto 650px; }
+  .cv-all #main > section { content-visibility: visible; }  /* one frame before an in-page jump */
   .off .ticker-track, .off .chip-row { animation-play-state: paused; }
   .ticker-track.moving, .chip-row { will-change: transform; }
 
@@ -604,9 +605,9 @@
 
       <ul class="nav-links">
         <li><a href="./" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="case-studies.html">Case Studies</a></li>
-        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="#founder">About</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
 
       <div class="nav-right">
@@ -622,9 +623,9 @@
     <div class="mobile-menu" id="mobile-menu">
       <ul>
         <li><a href="./">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="case-studies.html">Case Studies</a></li>
-        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="#founder">About</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
       <a class="btn btn-lg" href="https://cal.com/olugbogi-afeez-xprnub/30min?overlayCalendar=true" target="_blank" rel="noopener" data-book><span>Book a Call</span></a>
     </div>
@@ -1335,6 +1336,39 @@
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
+})();
+</script>
+<script>
+/* In-page links (About, Case Studies, FAQ): draw every section once so the jump uses real heights */
+(function () {
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function jumpTo(id, smooth) {
+    var t = document.getElementById(id);
+    if (!t) return false;
+    var root = document.documentElement, done = false;
+    root.classList.add('cv-all');
+    t.scrollIntoView({ behavior: smooth && !still ? 'smooth' : 'auto' });
+    function settle() {
+      if (done) return;
+      done = true;
+      if (Math.abs(t.getBoundingClientRect().top) > 2) t.scrollIntoView();
+      requestAnimationFrame(function () { root.classList.remove('cv-all'); });
+    }
+    window.addEventListener('scrollend', settle, { once: true });
+    setTimeout(settle, smooth && !still ? 1200 : 50);
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.hash.length < 2) return;
+    if (jumpTo(decodeURIComponent(a.hash.slice(1)), true)) {
+      e.preventDefault();
+      history.pushState(null, '', a.hash);
+      var m = document.getElementById('mobile-menu'), b = document.querySelector('.menu-btn');
+      if (m && b && m.classList.contains('open')) b.click();
+    }
+  });
+  if (location.hash) jumpTo(decodeURIComponent(location.hash.slice(1)), false);
 })();
 </script>
 </body>

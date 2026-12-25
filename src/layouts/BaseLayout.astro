@@ -58,6 +58,37 @@ if ('IntersectionObserver' in window) {
   });
   document.querySelectorAll('.ticker, .proc-chips').forEach((el) => mq.observe(el));
 }
+
+/* In-page links (About, Case Studies, FAQ): draw every lazily rendered section once
+   so the jump uses real heights, then land exactly on the target. */
+const jumpTo = (id: string, smooth: boolean) => {
+  const target = document.getElementById(id);
+  if (!target) return false;
+  const root = document.documentElement;
+  root.classList.add('cv-all');
+  target.scrollIntoView({ behavior: smooth && !still ? 'smooth' : 'auto' });
+  // Once the scroll settles, correct any drift from late layout, then let sections lazy-render again.
+  let done = false;
+  const settle = () => {
+    if (done) return;
+    done = true;
+    if (Math.abs(target.getBoundingClientRect().top) > 2) target.scrollIntoView();
+    requestAnimationFrame(() => root.classList.remove('cv-all'));
+  };
+  window.addEventListener('scrollend', settle, { once: true });
+  setTimeout(settle, smooth && !still ? 1200 : 50);
+  return true;
+};
+document.addEventListener('click', (e) => {
+  const link = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+  if (!link || link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
+  if (jumpTo(decodeURIComponent(link.hash.slice(1)), true)) {
+    e.preventDefault();
+    history.pushState(null, '', link.hash);
+    if (document.getElementById('mobile-menu')?.classList.contains('open')) document.querySelector<HTMLButtonElement>('.menu-btn')?.click();
+  }
+});
+if (location.hash) jumpTo(decodeURIComponent(location.hash.slice(1)), false);
 </script>
 </body>
 </html>

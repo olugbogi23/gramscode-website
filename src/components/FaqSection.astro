@@ -18,7 +18,7 @@ const structuredData = {
   mainEntity: items.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
 };
 ---
-<section class="faq cv-auto" id="faq" aria-labelledby="faq-heading">
+<section class="faq" id="faq" aria-labelledby="faq-heading">
   <SectionHeading eyebrow={eyebrow} id="faq-heading" title={title} />
   <div class="faq-list reveal">
     {items.map((f) => <FaqItem question={f.question}>{f.answer}</FaqItem>)}
