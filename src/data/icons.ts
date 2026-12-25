@@ -15,6 +15,7 @@ export const icons = {
   filter: { vb: '0 0 24 24', line: 1.7, body: '<path d="M3 5h18l-7 8v5l-4 2v-7z"/>' },
   pulse: { vb: '0 0 24 24', line: 1.7, body: '<path d="M2 12h4l3-7 4 14 3-7h6"/>' },
   'person-check': { vb: '0 0 24 24', line: 1.7, body: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6.5 8-6.5s7 2.3 8 6.5"/><path d="M16.5 3.5l1.5 1.5 3-3"/>' },
+  'mic-off': { vb: '0 0 24 24', line: 2, body: '<path d="M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.8M19 11a7 7 0 0 1-1.1 3.8M5 11a7 7 0 0 0 11.5 5.4M12 18v3M3 3l18 18"/>' },
   menu: { vb: '0 0 20 14', line: 1.6, own: true, cap: true, body: '<path d="M1 1h18M1 7h18M1 13h18"/>' },
   mail: { vb: '0 0 26 20', brand: true, body: (w: number) => `<rect class="stroke-indigo" x="1" y="1" width="24" height="18" rx="3" stroke-width="${w}"/><path class="stroke-indigo" d="M2 3l11 8 11-8" stroke-width="${w}" stroke-linejoin="round"/>` },
   linkedin: { vb: '0 0 24 24', brand: true, solid: true, body: () => '<rect class="fill-linkedin" width="24" height="24" rx="4"/><path class="fill-white" d="M6.5 9.5h2.6V18H6.5zM7.8 5.3a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM10.8 9.5h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4c0-1 0-2.2-1.3-2.2s-1.6 1-1.6 2.1V18h-2.6z"/>' },
