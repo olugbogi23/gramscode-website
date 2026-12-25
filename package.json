@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "export:static": "astro build && node scripts/export-static.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "13.7.0",
