@@ -1,18 +1,27 @@
 ---
+/** FAQ accordion (all closed, one open at a time) plus matching FAQPage structured data. */
 import SectionHeading from './SectionHeading.astro';
 import FaqItem from './FaqItem.astro';
-import { faqs } from '../data/faq';
+import { faqs, type Faq } from '../data/faq';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  items?: Faq[];
+}
+
+const { eyebrow = 'Frequently Asked Questions', title = 'Common questions.', items = faqs } = Astro.props;
 
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
 };
 ---
 <section class="faq cv-auto" id="faq" aria-labelledby="faq-heading">
-  <SectionHeading eyebrow="Frequently Asked Questions" id="faq-heading" title="Common questions." />
+  <SectionHeading eyebrow={eyebrow} id="faq-heading" title={title} />
   <div class="faq-list reveal">
-    {faqs.map((f) => <FaqItem question={f.question}>{f.answer}</FaqItem>)}
+    {items.map((f) => <FaqItem question={f.question}>{f.answer}</FaqItem>)}
   </div>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 </section>

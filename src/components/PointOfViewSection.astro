@@ -1,22 +1,36 @@
 ---
+/** A row of PointCards stating the company's point of view. */
 import SectionHeading from './SectionHeading.astro';
 import PointCard from './PointCard.astro';
+import Icon from './Icon.astro';
+import type { IconName } from '../data/icons';
+
+interface Point { icon: IconName; title: string; text: string }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  points?: Point[];
+}
+
+const {
+  eyebrow = 'Our Point of View',
+  title = 'Three things most outbound agencies won’t tell you.',
+  points = [
+    { icon: 'filter', title: 'More emails won’t fix it', text: 'Sending more is the easy answer. A list built on the wrong companies just fails faster. We qualify every company before anyone on it gets an email.' },
+    { icon: 'pulse', title: 'A signal is not a reason', text: 'A company posting a job is not a reason to email them. We check that a signal is recent, relevant to your offer and backed by others before it earns a message.' },
+    { icon: 'person-check', title: 'AI shouldn’t press send', text: 'AI can research, score and draft. It should not decide what goes out under your name. A person approves every campaign before anything is sent.' },
+  ],
+} = Astro.props;
 ---
 <section class="truths cv-auto" id="point-of-view" aria-labelledby="truths-heading">
-  <SectionHeading eyebrow="Our Point of View" id="truths-heading" title="Three things most outbound agencies won’t tell you." />
+  <SectionHeading eyebrow={eyebrow} id="truths-heading" title={title} />
   <div class="truth-grid reveal-group">
-    <PointCard title="More emails won’t fix it">
-      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg>
-      Sending more is the easy answer. A list built on the wrong companies just fails faster. We qualify every company before anyone on it gets an email.
-    </PointCard>
-    <PointCard title="A signal is not a reason">
-      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
-      A company posting a job is not a reason to email them. We check that a signal is recent, relevant to your offer and backed by others before it earns a message.
-    </PointCard>
-    <PointCard title="AI shouldn’t press send">
-      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6.5 8-6.5s7 2.3 8 6.5"/><path d="M16.5 3.5l1.5 1.5 3-3"/></svg>
-      AI can research, score and draft. It should not decide what goes out under your name. A person approves every campaign before anything is sent.
-    </PointCard>
+    {points.map((p) => (
+      <PointCard title={p.title}>
+        <Icon slot="icon" name={p.icon} />
+        {p.text}
+      </PointCard>
+    ))}
   </div>
 </section>
 

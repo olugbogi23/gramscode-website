@@ -1,94 +1,97 @@
 ---
+/** Tabbed walkthrough: each step has a tab, a title, three points and an example card. Tabs advance on their own until clicked. */
 import SectionHeading from './SectionHeading.astro';
 import MockCard from './MockCard.astro';
 import GradientPanel from './GradientPanel.astro';
+import Icon from './Icon.astro';
+
+type Visual = 'prospect' | 'email' | 'sequence' | 'dashboard';
+interface Step { id: string; tab: string; title: string; points: string[]; visual: Visual }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  steps?: Step[];
+}
+
+const {
+  eyebrow = 'How It Works',
+  title = 'We build the full-stack outbound system.',
+  steps = [
+    {
+      id: 'icp', tab: 'ICP Definition', visual: 'prospect',
+      title: 'Know exactly who to reach before you reach anyone.',
+      points: ['Built from closed-won data, not assumption', 'Buying trigger mapped before outreach starts', 'ICP scorecard your team can use in 60 seconds'],
+    },
+    {
+      id: 'message', tab: 'Message Format', visual: 'email',
+      title: 'Write outbound messages that feel relevant, timely, and hard to ignore.',
+      points: ['Personalised to the role and the buying signal', 'Frameworks tested across outbound campaigns', 'Clear hooks, calls to action and objection-aware copy'],
+    },
+    {
+      id: 'infra', tab: 'Outbound Infrastructure', visual: 'sequence',
+      title: 'Build a reliable outbound engine your team can scale with confidence.',
+      points: ['Domain setup and warm-up handled end to end', 'Deliverability first, so you stay out of spam folders', 'Lead routing and campaign workflows automated'],
+    },
+    {
+      id: 'report', tab: 'Pipeline Reporting', visual: 'dashboard',
+      title: 'Track what drives revenue and improve outbound with clarity.',
+      points: ['One report across campaigns and channels', 'Meetings, replies and pipeline in one place', 'See which messages and ICP segments perform best'],
+    },
+  ],
+} = Astro.props;
+
+const tags: Record<Visual, string | undefined> = {
+  prospect: 'Example prospect', email: undefined, sequence: 'Example sequence', dashboard: 'Example dashboard',
+};
 ---
 <section class="system" id="how-it-works" aria-labelledby="system-heading">
-  <SectionHeading eyebrow="How It Works" id="system-heading" title="We build the full-stack outbound system." />
+  <SectionHeading eyebrow={eyebrow} id="system-heading" title={title} />
   <div class="reveal">
-    <div class="sys-tabs" role="tablist" aria-label="The four steps">
-      <button class="sys-tab" type="button" role="tab" id="sys-tab-icp" aria-controls="sys-icp" aria-selected="true" tabindex="0"><span>ICP Definition</span><i aria-hidden="true"></i></button>
-      <button class="sys-tab" type="button" role="tab" id="sys-tab-message" aria-controls="sys-message" aria-selected="false" tabindex="-1"><span>Message Format</span><i aria-hidden="true"></i></button>
-      <button class="sys-tab" type="button" role="tab" id="sys-tab-infra" aria-controls="sys-infra" aria-selected="false" tabindex="-1"><span>Outbound Infrastructure</span><i aria-hidden="true"></i></button>
-      <button class="sys-tab" type="button" role="tab" id="sys-tab-report" aria-controls="sys-report" aria-selected="false" tabindex="-1"><span>Pipeline Reporting</span><i aria-hidden="true"></i></button>
+    <div class="sys-tabs" role="tablist" aria-label={`The ${steps.length === 4 ? 'four' : steps.length} steps`}>
+      {steps.map((s, i) => (
+        <button class="sys-tab" type="button" role="tab" id={`sys-tab-${s.id}`} aria-controls={`sys-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'}><span>{s.tab}</span><i aria-hidden="true"></i></button>
+      ))}
     </div>
     <div class="sys-panels">
-      <div class="sys-panel" role="tabpanel" id="sys-icp" aria-labelledby="sys-tab-icp">
-        <div class="sys-copy">
-          <p class="sys-step">STEP 1</p>
-          <h3 class="sys-title">Know exactly who to reach before you reach anyone.</h3>
-          <ul class="sys-points">
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Built from closed-won data, not assumption</li>
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Buying trigger mapped before outreach starts</li>
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>ICP scorecard your team can use in 60 seconds</li>
-          </ul>
-        </div>
-        <GradientPanel>
-            <MockCard tag="Example prospect">
-              <div class="mock-person"><span class="mock-avatar"><svg class="fill-indigo" width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6" r="3.2"/><path d="M2.5 16c.6-3.4 3.3-5.3 6.5-5.3s5.9 1.9 6.5 5.3z"/></svg></span><div><b>VP of Sales</b>Series B SaaS<div class="mock-chips"><span>180 employees</span><span>Hiring SDRs</span></div></div></div>
-              <ul class="mock-checks"><li>Buying trigger</li><li>Budget authority</li><li>ICP match</li></ul>
-              <div class="mock-chips good"><span>Situation-specific</span><span>Budget match</span><span>Strong ICP</span></div>
-              <span class="mock-btn">Send an outreach <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      {steps.map((s, i) => (
+        <div class="sys-panel" role="tabpanel" id={`sys-${s.id}`} aria-labelledby={`sys-tab-${s.id}`} hidden={i !== 0}>
+          <div class="sys-copy">
+            <p class="sys-step">STEP {i + 1}</p>
+            <h3 class="sys-title">{s.title}</h3>
+            <ul class="sys-points">
+              {s.points.map((p) => <li><Icon name="check-circle" class="stroke-indigo" />{p}</li>)}
+            </ul>
+          </div>
+          <GradientPanel>
+            <MockCard tag={tags[s.visual]}>
+              {s.visual === 'prospect' && <>
+                <div class="mock-person"><span class="mock-avatar"><Icon name="person" class="fill-indigo" size={22} /></span><div><b>VP of Sales</b>Series B SaaS<div class="mock-chips"><span>180 employees</span><span>Hiring SDRs</span></div></div></div>
+                <ul class="mock-checks"><li>Buying trigger</li><li>Budget authority</li><li>ICP match</li></ul>
+                <div class="mock-chips good"><span>Situation-specific</span><span>Budget match</span><span>Strong ICP</span></div>
+                <span class="mock-btn">Send an outreach <Icon name="arrow" size={14} /></span>
+              </>}
+              {s.visual === 'email' && <>
+                <div class="mock-mail-head">To: <b>prospect@company.com</b><br>Subject: <b>Noticed you're scaling your SDR team</b></div>
+                <div class="mock-mail-body">Hi <mark>[First name]</mark>,<br>I noticed you're <mark>scaling your SDR team</mark>. Most teams at your stage hit the same wall: volume without a tested ICP…</div>
+                <div class="mock-chips"><span>Name</span><span>Trigger</span><span>Role</span></div>
+                <span class="mock-btn">Send message <Icon name="arrow" size={14} /></span>
+              </>}
+              {s.visual === 'sequence' && (
+                <ul class="mock-steps">
+                  <li><span class="ic"><Icon name="mail" size={16} strokeWidth={2} /></span><div class="mock-line"><b>Personalised opener</b>Day 1 · Email</div><em class="ok">Sent</em></li>
+                  <li><span class="ic"><Icon name="linkedin" size={16} /></span><div class="mock-line"><b>Connection request</b>Day 3 · LinkedIn</div><em>Scheduled</em></li>
+                  <li><span class="ic"><Icon name="phone" size={16} strokeWidth={1.8} /></span><div class="mock-line"><b>Call attempt</b>Day 7 · Phone</div><em>Voicemail</em></li>
+                </ul>
+              )}
+              {s.visual === 'dashboard' && <>
+                <div class="mock-kpis"><div><strong>42</strong>Qualified meetings</div><div><strong>16</strong>Opportunities created</div></div>
+                <div class="mock-bars"><span style="height:30%"></span><span style="height:42%"></span><span style="height:38%"></span><span class="hi" style="height:70%"></span><span class="hi" style="height:92%"></span></div>
+                <div class="mock-note"><span>Meetings booked per week</span><span>After optimisation →</span></div>
+              </>}
             </MockCard>
-        </GradientPanel>
-      </div>
-      <div class="sys-panel" role="tabpanel" id="sys-message" aria-labelledby="sys-tab-message" hidden>
-        <div class="sys-copy">
-          <p class="sys-step">STEP 2</p>
-          <h3 class="sys-title">Write outbound messages that feel relevant, timely, and hard to ignore.</h3>
-          <ul class="sys-points">
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Personalised to the role and the buying signal</li>
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Frameworks tested across outbound campaigns</li>
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Clear hooks, calls to action and objection-aware copy</li>
-          </ul>
+          </GradientPanel>
         </div>
-        <GradientPanel>
-            <MockCard>
-              <div class="mock-mail-head">To: <b>prospect@company.com</b><br>Subject: <b>Noticed you're scaling your SDR team</b></div>
-              <div class="mock-mail-body">Hi <mark>[First name]</mark>,<br>I noticed you're <mark>scaling your SDR team</mark>. Most teams at your stage hit the same wall: volume without a tested ICP…</div>
-              <div class="mock-chips"><span>Name</span><span>Trigger</span><span>Role</span></div>
-              <span class="mock-btn">Send message <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </MockCard>
-        </GradientPanel>
-      </div>
-      <div class="sys-panel" role="tabpanel" id="sys-infra" aria-labelledby="sys-tab-infra" hidden>
-        <div class="sys-copy">
-          <p class="sys-step">STEP 3</p>
-          <h3 class="sys-title">Build a reliable outbound engine your team can scale with confidence.</h3>
-          <ul class="sys-points">
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Domain setup and warm-up handled end to end</li>
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Deliverability first, so you stay out of spam folders</li>
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Lead routing and campaign workflows automated</li>
-          </ul>
-        </div>
-        <GradientPanel>
-            <MockCard tag="Example sequence">
-              <ul class="mock-steps">
-                <li><span class="ic"><svg width="16" height="16" viewBox="0 0 26 20" fill="none" aria-hidden="true"><rect class="stroke-indigo" x="1" y="1" width="24" height="18" rx="3" stroke-width="2"/><path class="stroke-indigo" d="M2 3l11 8 11-8" stroke-width="2" stroke-linejoin="round"/></svg></span><div class="mock-line"><b>Personalised opener</b>Day 1 · Email</div><em class="ok">Sent</em></li>
-                <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect class="fill-linkedin" width="24" height="24" rx="4"/><path class="fill-white" d="M6.5 9.5h2.6V18H6.5zM7.8 5.3a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM10.8 9.5h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4c0-1 0-2.2-1.3-2.2s-1.6 1-1.6 2.1V18h-2.6z"/></svg></span><div class="mock-line"><b>Connection request</b>Day 3 · LinkedIn</div><em>Scheduled</em></li>
-                <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="stroke-success" d="M5 3.5h3.2l1.6 4-2 1.3a10.5 10.5 0 005.4 5.4l1.3-2 4 1.6V17a2 2 0 01-2.2 2A15.5 15.5 0 013 5.7 2 2 0 015 3.5z" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div class="mock-line"><b>Call attempt</b>Day 7 · Phone</div><em>Voicemail</em></li>
-              </ul>
-            </MockCard>
-        </GradientPanel>
-      </div>
-      <div class="sys-panel" role="tabpanel" id="sys-report" aria-labelledby="sys-tab-report" hidden>
-        <div class="sys-copy">
-          <p class="sys-step">STEP 4</p>
-          <h3 class="sys-title">Track what drives revenue and improve outbound with clarity.</h3>
-          <ul class="sys-points">
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>One report across campaigns and channels</li>
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Meetings, replies and pipeline in one place</li>
-              <li><svg class="stroke-indigo" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>See which messages and ICP segments perform best</li>
-          </ul>
-        </div>
-        <GradientPanel>
-            <MockCard tag="Example dashboard">
-              <div class="mock-kpis"><div><strong>42</strong>Qualified meetings</div><div><strong>16</strong>Opportunities created</div></div>
-              <div class="mock-bars"><span style="height:30%"></span><span style="height:42%"></span><span style="height:38%"></span><span class="hi" style="height:70%"></span><span class="hi" style="height:92%"></span></div>
-              <div class="mock-note"><span>Meetings booked per week</span><span>After optimisation →</span></div>
-            </MockCard>
-        </GradientPanel>
-      </div>
+      ))}
     </div>
   </div>
 </section>

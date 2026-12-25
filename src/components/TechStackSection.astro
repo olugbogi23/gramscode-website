@@ -1,4 +1,6 @@
 ---
+/** Two scrolling rows of tool logos under a section heading. */
+import type { ImageMetadata } from 'astro';
 import clay from '../assets/images/tools/clay.png';
 import apollo from '../assets/images/tools/apollo.png';
 import smartlead from '../assets/images/tools/smartlead.webp';
@@ -15,32 +17,50 @@ import notion from '../assets/images/tools/notion.svg';
 import overloop from '../assets/images/tools/overloop.png';
 import SectionHeading from './SectionHeading.astro';
 import ToolTile from './ToolTile.astro';
+
+interface Tool { image: ImageMetadata; alt: string; wide?: boolean; scale?: number }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  /** Each inner array is one ticker row; the second row scrolls the other way. */
+  rows?: Tool[][];
+}
+
+const {
+  eyebrow = 'Tech Stack',
+  title = 'Built on the tools your buyers already respect.',
+  rows = [
+    [
+      { image: clay, alt: 'Clay' },
+      { image: apollo, alt: 'Apollo' },
+      { image: smartlead, alt: 'Smartlead', wide: true },
+      { image: instantly, alt: 'Instantly', wide: true },
+      { image: plusvibe, alt: 'PlusVibe', wide: true },
+      { image: hubspot, alt: 'HubSpot' },
+      { image: lemlist, alt: 'lemlist', wide: true },
+    ],
+    [
+      { image: openai, alt: 'OpenAI' },
+      { image: anthropic, alt: 'Anthropic' },
+      { image: xai, alt: 'xAI' },
+      { image: zoominfo, alt: 'ZoomInfo' },
+      { image: outreach, alt: 'Outreach' },
+      { image: notion, alt: 'Notion', scale: 0.48 },
+      { image: overloop, alt: 'Overloop' },
+    ],
+  ],
+} = Astro.props;
 ---
 <section class="stack" id="tech-stack" aria-labelledby="stack-heading">
-  <SectionHeading eyebrow="Tech Stack" id="stack-heading" title="Built on the tools your buyers already respect." />
+  <SectionHeading eyebrow={eyebrow} id="stack-heading" title={title} />
   <div class="ticker reveal">
-    <div class="ticker-row">
-      <ul class="ticker-track">
-        <ToolTile image={clay} alt="Clay" />
-        <ToolTile image={apollo} alt="Apollo" />
-        <ToolTile image={smartlead} alt="Smartlead" wide />
-        <ToolTile image={instantly} alt="Instantly" wide />
-        <ToolTile image={plusvibe} alt="PlusVibe" wide />
-        <ToolTile image={hubspot} alt="HubSpot" />
-        <ToolTile image={lemlist} alt="lemlist" wide />
-      </ul>
-    </div>
-    <div class="ticker-row alt">
-      <ul class="ticker-track">
-        <ToolTile image={openai} alt="OpenAI" />
-        <ToolTile image={anthropic} alt="Anthropic" />
-        <ToolTile image={xai} alt="xAI" />
-        <ToolTile image={zoominfo} alt="ZoomInfo" />
-        <ToolTile image={outreach} alt="Outreach" />
-        <ToolTile image={notion} alt="Notion" scale={0.48} />
-        <ToolTile image={overloop} alt="Overloop" />
-      </ul>
-    </div>
+    {rows.map((row, r) => (
+      <div class:list={['ticker-row', { alt: r % 2 === 1 }]}>
+        <ul class="ticker-track">
+          {row.map((t) => <ToolTile image={t.image} alt={t.alt} wide={t.wide} scale={t.scale} />)}
+        </ul>
+      </div>
+    ))}
   </div>
 </section>
 

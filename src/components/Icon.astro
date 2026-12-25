@@ -1,0 +1,30 @@
+---
+/**
+ * Inline SVG icons used across the site. Line icons draw in `currentColor`
+ * unless a token class (e.g. `stroke-indigo`) is passed. Brand marks
+ * (mail, linkedin, phone) carry their own token colours.
+ */
+import { icons, type IconName } from '../data/icons';
+
+interface Props {
+  name: IconName;
+  /** Square size in px. Omit to size the icon from CSS. */
+  size?: number;
+  width?: number;
+  height?: number;
+  /** Line width for the brand marks (mail, phone). */
+  strokeWidth?: number;
+  class?: string;
+}
+
+const { name, size, width = size, height = size, strokeWidth = 1.6, class: className } = Astro.props;
+const icon = icons[name] as {
+  vb: string; line?: number; own?: boolean; cap?: boolean; plain?: boolean; brand?: boolean; solid?: boolean;
+  body: string | ((w: number) => string);
+};
+const body = typeof icon.body === 'function' ? icon.body(strokeWidth) : icon.body;
+const fill = icon.solid ? undefined : icon.line || icon.brand ? 'none' : undefined;
+const stroke = icon.line && !icon.own ? 'currentColor' : undefined;
+const round = icon.line && !icon.plain ? 'round' : undefined;
+---
+<svg class={className} width={width} height={height} viewBox={icon.vb} fill={fill} stroke={stroke} stroke-width={icon.line} stroke-linecap={round} stroke-linejoin={icon.cap ? undefined : round} aria-hidden="true" set:html={body} />

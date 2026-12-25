@@ -1,36 +1,51 @@
 ---
+/** Sticky header: logo, nav links, call button and the mobile menu. */
 import Logo from './Logo.astro';
 import OutlineButton from './OutlineButton.astro';
 import Button from './Button.astro';
+import Icon from './Icon.astro';
 import { CAL_URL } from '../data/site';
+
+interface Link { label: string; href: string }
+interface Props {
+  links?: Link[];
+  cta?: Link;
+  /** href of the link marked as the current page. */
+  current?: string;
+}
+
+const {
+  links = [
+    { label: 'Home', href: '/' },
+    { label: 'About', href: 'about.html' },
+    { label: 'Case Studies', href: 'case-studies.html' },
+    { label: 'Blogs', href: 'blogs.html' },
+  ],
+  cta = { label: 'Book a Call', href: CAL_URL },
+  current = '/',
+} = Astro.props;
 ---
 <header class="site-header">
   <nav class="nav" aria-label="Main">
     <Logo />
 
     <ul class="nav-links">
-      <li><a href="/" aria-current="page">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="case-studies.html">Case Studies</a></li>
-      <li><a href="blogs.html">Blogs</a></li>
+      {links.map((l) => <li><a href={l.href} aria-current={l.href === current ? 'page' : undefined}>{l.label}</a></li>)}
     </ul>
 
     <div class="nav-right">
-      <OutlineButton href={CAL_URL}>Book a Call</OutlineButton>
+      <OutlineButton href={cta.href}>{cta.label}</OutlineButton>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-        <svg class="stroke-ink" width="20" height="14" viewBox="0 0 20 14" fill="none" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18"/></svg>
+        <Icon name="menu" class="stroke-ink" width={20} height={14} />
       </button>
     </div>
   </nav>
 
   <div class="mobile-menu" id="mobile-menu">
     <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="case-studies.html">Case Studies</a></li>
-      <li><a href="blogs.html">Blogs</a></li>
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
     </ul>
-    <Button href={CAL_URL} arrow={false}>Book a Call</Button>
+    <Button href={cta.href} arrow={false}>{cta.label}</Button>
   </div>
 </header>
 

@@ -1,34 +1,60 @@
 ---
+/** Two-column comparison: how most agencies work against how gramscode works, with a call to action below. */
 import SectionHeading from './SectionHeading.astro';
 import Button from './Button.astro';
+import Icon from './Icon.astro';
 import { CAL_URL } from '../data/site';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  themLabel?: string;
+  them?: string[];
+  usLabel?: string;
+  us?: string[];
+  cta?: { label: string; href: string };
+}
+
+const {
+  eyebrow = 'Why Us?',
+  title = 'The difference is in how the work is done.',
+  themLabel = 'Most agencies',
+  them = [
+    'Buy contact data before checking the company is a fit.',
+    'Treat any signal as a reason to send an email.',
+    'Let automation send messages nobody has reviewed.',
+    'Report on emails sent and open rates.',
+    'Ask you to sign up before you have seen it work.',
+  ],
+  usLabel = 'gramscode',
+  us = [
+    'Qualify every company before paying for contact data.',
+    'Check that a signal is recent and relevant before it earns a message.',
+    'A person approves every campaign before anything is sent.',
+    'Report on replies and meetings booked.',
+    'Start with a free test campaign, so you see it work first.',
+  ],
+  cta = { label: 'Apply for a free test campaign', href: CAL_URL },
+} = Astro.props;
 ---
 <section class="why cv-auto" id="why-us" aria-labelledby="why-heading">
-  <SectionHeading eyebrow="Why Us?" id="why-heading" title="The difference is in how the work is done." />
+  <SectionHeading eyebrow={eyebrow} id="why-heading" title={title} />
   <div class="why-grid reveal">
     <div class="why-col them">
-      <h3>Most agencies</h3>
-      <ul aria-label="Most agencies">
-        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Buy contact data before checking the company is a fit.</span></li>
-        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Treat any signal as a reason to send an email.</span></li>
-        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Let automation send messages nobody has reviewed.</span></li>
-        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Report on emails sent and open rates.</span></li>
-        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Ask you to sign up before you have seen it work.</span></li>
+      <h3>{themLabel}</h3>
+      <ul aria-label={themLabel}>
+        {them.map((t) => <li><Icon name="cross" /><span>{t}</span></li>)}
       </ul>
     </div>
     <div class="why-col us">
-      <h3><span>gramscode</span></h3>
-      <ul aria-label="gramscode">
-        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Qualify every company before paying for contact data.</span></li>
-        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Check that a signal is recent and relevant before it earns a message.</span></li>
-        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>A person approves every campaign before anything is sent.</span></li>
-        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Report on replies and meetings booked.</span></li>
-        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Start with a free test campaign, so you see it work first.</span></li>
+      <h3><span>{usLabel}</span></h3>
+      <ul aria-label={usLabel}>
+        {us.map((t) => <li><Icon name="tick" /><span>{t}</span></li>)}
       </ul>
     </div>
   </div>
   <div class="why-cta reveal">
-    <Button href={CAL_URL}>Apply for a free test campaign</Button>
+    <Button href={cta.href}>{cta.label}</Button>
   </div>
 </section>
 

@@ -1,66 +1,84 @@
 ---
+/** Two-line headline that swaps on scroll, a subline and four problem cards, each with a small illustration. */
 import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
 import heroGlow from '../assets/images/gc-hero-glow-700.webp';
+
+type Demo = 'contacts' | 'email' | 'metrics' | 'channels';
+interface Card { label: string; title: [string, string]; demo: Demo }
+interface Props {
+  /** The struck-through first line of the headline. */
+  oldLine?: string;
+  /** The second line, split around the highlighted word. */
+  newLine?: [string, string, string];
+  subtitle?: string;
+  cards?: Card[];
+}
+
+const {
+  oldLine = 'You do not have an outbound problem.',
+  newLine = ['You have a ', 'clarity', ' problem.'],
+  subtitle = 'Most outbound breaks before the first email goes out: the wrong list, a message that could be sent to anyone, numbers that look busy, and every channel at once.',
+  cards = [
+    { label: 'ICP Problem', title: ['Reaching everyone.', 'Converting no one.'], demo: 'contacts' },
+    { label: 'Message Problem', title: ['Just sending.', 'Not resonating.'], demo: 'email' },
+    { label: 'Reporting Problem', title: ['Busy metrics.', 'Empty pipeline.'], demo: 'metrics' },
+    { label: 'Channel Problem', title: ['Active on every channel.', 'Booked on none.'], demo: 'channels' },
+  ],
+} = Astro.props;
+
+const contacts = [
+  { role: 'Head of Marketing', status: 'Sent 5 days ago' },
+  { role: 'Operations Lead', status: 'Seen 10 days ago' },
+  { role: 'Office Manager', status: 'Sent 12 days ago' },
+];
 ---
 <section class="problems play-on-view cv-auto" id="problems" aria-labelledby="problems-heading">
   <Image class="problems-glow" src={heroGlow} width={700} height={337} quality={80} alt="Soft blue and gold glow behind the cards" aria-hidden="true" loading="lazy" decoding="async" />
   <div class="problems-inner">
     <h2 class="pb-head" id="problems-heading">
-      <span class="pb-line pb-old">You do not have an outbound problem.</span>
-      <span class="pb-line pb-new">You have a <span class="pb-mark">clarity</span> problem.</span>
+      <span class="pb-line pb-old">{oldLine}</span>
+      <span class="pb-line pb-new">{newLine[0]}<span class="pb-mark">{newLine[1]}</span>{newLine[2]}</span>
     </h2>
-    <p class="pb-sub">Most outbound breaks before the first email goes out: the wrong list, a message that could be sent to anyone, numbers that look busy, and every channel at once.</p>
+    <p class="pb-sub">{subtitle}</p>
 
     <div class="pb-cards">
-      <article class="pb-card">
-        <p class="pb-label">ICP Problem</p>
-        <h3 class="pb-title">Reaching everyone.<br>Converting no one.</h3>
-        <div class="pb-demo" aria-hidden="true">
-          <div class="pb-row"><span class="pb-avatar"><svg class="fill-indigo" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6" r="3.2"/><path d="M2.5 16c.6-3.4 3.3-5.3 6.5-5.3s5.9 1.9 6.5 5.3z"/></svg></span><div><b>Head of Marketing</b><span>Sent 5 days ago</span></div></div>
-          <div class="pb-row"><span class="pb-avatar"><svg class="fill-indigo" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6" r="3.2"/><path d="M2.5 16c.6-3.4 3.3-5.3 6.5-5.3s5.9 1.9 6.5 5.3z"/></svg></span><div><b>Operations Lead</b><span>Seen 10 days ago</span></div></div>
-          <div class="pb-row"><span class="pb-avatar"><svg class="fill-indigo" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6" r="3.2"/><path d="M2.5 16c.6-3.4 3.3-5.3 6.5-5.3s5.9 1.9 6.5 5.3z"/></svg></span><div><b>Office Manager</b><span>Sent 12 days ago</span></div></div>
-        </div>
-      </article>
-
-      <article class="pb-card">
-        <p class="pb-label">Message Problem</p>
-        <h3 class="pb-title">Just sending.<br>Not resonating.</h3>
-        <div class="pb-demo" aria-hidden="true">
-          <div class="pb-mail">
-            <div class="pb-mail-head"><div>To: name@company.com</div><div>Quick question about your…</div></div>
-            <div class="pb-mail-body">Hi [First Name],<br>I wanted to reach out about how we help companies like yours, we see…</div>
+      {cards.map((c) => (
+        <article class="pb-card">
+          <p class="pb-label">{c.label}</p>
+          <h3 class="pb-title">{c.title[0]}<br>{c.title[1]}</h3>
+          <div class="pb-demo" aria-hidden="true">
+            {c.demo === 'contacts' && contacts.map((p) => (
+              <div class="pb-row"><span class="pb-avatar"><Icon name="person" class="fill-indigo" size={18} /></span><div><b>{p.role}</b><span>{p.status}</span></div></div>
+            ))}
+            {c.demo === 'email' && <>
+              <div class="pb-mail">
+                <div class="pb-mail-head"><div>To: name@company.com</div><div>Quick question about your…</div></div>
+                <div class="pb-mail-body">Hi [First Name],<br>I wanted to reach out about how we help companies like yours, we see…</div>
+              </div>
+              <span class="pb-chip">Generic positioning</span>
+            </>}
+            {c.demo === 'metrics' && (
+              <div class="pb-stats">
+                <div class="pb-stat"><strong>44%</strong>Open rate</div>
+                <div class="pb-stat"><strong>80</strong>Emails sent</div>
+                <div class="pb-stat zero"><strong>0</strong>Meetings booked</div>
+              </div>
+            )}
+            {c.demo === 'channels' && <>
+              <div class="pb-channels">
+                <span class="pb-channel"><Icon name="mail" width={26} height={20} /></span>
+                <span class="pb-channel"><Icon name="linkedin" size={24} /></span>
+                <span class="pb-channel"><Icon name="phone" size={24} /></span>
+              </div>
+              <div class="pb-down">
+                <div><Icon name="trend-down" class="stroke-danger" width={18} height={12} /><strong>0.8%</strong>Reply rate</div>
+                <div><Icon name="trend-down" class="stroke-danger" width={18} height={12} /><strong>0</strong>Qualified leads</div>
+              </div>
+            </>}
           </div>
-          <span class="pb-chip">Generic positioning</span>
-        </div>
-      </article>
-
-      <article class="pb-card">
-        <p class="pb-label">Reporting Problem</p>
-        <h3 class="pb-title">Busy metrics.<br>Empty pipeline.</h3>
-        <div class="pb-demo" aria-hidden="true">
-          <div class="pb-stats">
-            <div class="pb-stat"><strong>44%</strong>Open rate</div>
-            <div class="pb-stat"><strong>80</strong>Emails sent</div>
-            <div class="pb-stat zero"><strong>0</strong>Meetings booked</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="pb-card">
-        <p class="pb-label">Channel Problem</p>
-        <h3 class="pb-title">Active on every channel.<br>Booked on none.</h3>
-        <div class="pb-demo" aria-hidden="true">
-          <div class="pb-channels">
-            <span class="pb-channel"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true"><rect class="stroke-indigo" x="1" y="1" width="24" height="18" rx="3" stroke-width="1.6"/><path class="stroke-indigo" d="M2 3l11 8 11-8" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-            <span class="pb-channel"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect class="fill-linkedin" width="24" height="24" rx="4"/><path class="fill-white" d="M6.5 9.5h2.6V18H6.5zM7.8 5.3a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM10.8 9.5h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4c0-1 0-2.2-1.3-2.2s-1.6 1-1.6 2.1V18h-2.6z"/></svg></span>
-            <span class="pb-channel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="stroke-success" d="M5 3.5h3.2l1.6 4-2 1.3a10.5 10.5 0 005.4 5.4l1.3-2 4 1.6V17a2 2 0 01-2.2 2A15.5 15.5 0 013 5.7 2 2 0 015 3.5z" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-          </div>
-          <div class="pb-down">
-            <div><svg class="stroke-danger" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l5.5 5.5 3.5-3.5L17 10M17 5v5h-5"/></svg><strong>0.8%</strong>Reply rate</div>
-            <div><svg class="stroke-danger" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l5.5 5.5 3.5-3.5L17 10M17 5v5h-5"/></svg><strong>0</strong>Qualified leads</div>
-          </div>
-        </div>
-      </article>
+        </article>
+      ))}
     </div>
   </div>
 </section>

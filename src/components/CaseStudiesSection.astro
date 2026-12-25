@@ -1,37 +1,77 @@
 ---
+/** Case-study cards: an example card on the left, the write-up, facts and a link on the right. Only publish write-ups the client has approved. */
 import { CAL_URL } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
 import MockCard from './MockCard.astro';
 import GradientPanel from './GradientPanel.astro';
+import Icon from './Icon.astro';
+import type { IconName } from '../data/icons';
+
+interface CaseStudy {
+  company: string;
+  initials: string;
+  mockTag: string;
+  mockSteps: { icon: IconName; label: string; status: string }[];
+  title: string;
+  text: string;
+  facts: { label: string; value: string }[];
+  link: { label: string; href: string };
+}
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  cases?: CaseStudy[];
+}
+
+const {
+  eyebrow = 'Case Studies',
+  title = 'What the work looks like.',
+  cases = [{
+    company: 'Integrated Retail',
+    initials: 'IR',
+    mockTag: 'Target-market research',
+    mockSteps: [
+      { icon: 'search', label: 'Target-market research', status: 'Shared' },
+      { icon: 'trend-up', label: 'Signal-based lead sourcing', status: 'Explained' },
+      { icon: 'lines', label: 'Our outbound process', status: 'Walked through' },
+    ],
+    title: 'A clearer view of the target market.',
+    text: 'We took the Integrated Retail team through our process and shared research on their target market, including how signal-based lead sourcing works. After discussing it internally, the team chose to build on their existing tools for now.',
+    facts: [
+      { label: 'What we delivered', value: 'Market research' },
+      { label: 'What we explained', value: 'Signal-based sourcing' },
+    ],
+    link: { label: 'Get research on your market', href: CAL_URL },
+  }],
+} = Astro.props;
 ---
 <section class="cases cv-auto" id="case-studies" aria-labelledby="cases-heading">
-  <SectionHeading eyebrow="Case Studies" id="cases-heading" title="What the work looks like." />
+  <SectionHeading eyebrow={eyebrow} id="cases-heading" title={title} />
   <div class="case-wrap reveal">
-    <article class="case-card">
-      <GradientPanel>
-        <MockCard tag="Target-market research">
-          <ul class="mock-steps">
-            <li><span class="ic"><svg class="stroke-indigo" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span>Target-market research<em class="ok">Shared</em></li>
-            <li><span class="ic"><svg class="stroke-indigo" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M2 12l4-4 3 3 5-6"/></svg></span>Signal-based lead sourcing<em class="ok">Explained</em></li>
-            <li><span class="ic"><svg class="stroke-indigo" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg></span>Our outbound process<em class="ok">Walked through</em></li>
-          </ul>
-        </MockCard>
-      </GradientPanel>
-      <div class="case-body">
-        <div class="case-main">
-          <div class="case-logo"><i aria-hidden="true">IR</i>Integrated Retail</div>
-          <h3>A clearer view of the target market.</h3>
-          <p>We took the Integrated Retail team through our process and shared research on their target market, including how signal-based lead sourcing works. After discussing it internally, the team chose to build on their existing tools for now.</p>
-          <dl class="case-facts">
-            <div><dt>What we delivered</dt><dd>Market research</dd></div>
-            <div><dt>What we explained</dt><dd>Signal-based sourcing</dd></div>
-          </dl>
+    {cases.map((c) => (
+      <article class="case-card">
+        <GradientPanel>
+          <MockCard tag={c.mockTag}>
+            <ul class="mock-steps">
+              {c.mockSteps.map((s) => <li><span class="ic"><Icon name={s.icon} class="stroke-indigo" size={16} /></span>{s.label}<em class="ok">{s.status}</em></li>)}
+            </ul>
+          </MockCard>
+        </GradientPanel>
+        <div class="case-body">
+          <div class="case-main">
+            <div class="case-logo"><i aria-hidden="true">{c.initials}</i>{c.company}</div>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <dl class="case-facts">
+              {c.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+            </dl>
+          </div>
+          <div class="case-foot">
+            <a href={c.link.href} target="_blank" rel="noopener">{c.link.label} <Icon name="arrow" size={16} /></a>
+          </div>
         </div>
-        <div class="case-foot">
-          <a href={CAL_URL} target="_blank" rel="noopener">Get research on your market <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        </div>
-      </div>
-    </article>
+      </article>
+    ))}
   </div>
 </section>
 

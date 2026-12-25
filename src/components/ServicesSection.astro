@@ -1,36 +1,69 @@
 ---
+/** The offer card: label, title, description, facts, two calls to action and a numbered plan beside it. */
 import SectionHeading from './SectionHeading.astro';
 import Button from './Button.astro';
 import TextLink from './TextLink.astro';
 import MockCard from './MockCard.astro';
 import GradientPanel from './GradientPanel.astro';
+import Icon from './Icon.astro';
 import { CAL_URL } from '../data/site';
+
+interface Link { label: string; href: string }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  offerLabel?: string;
+  offerTitle?: string;
+  offerText?: string;
+  facts?: { label: string; value: string }[];
+  primaryCta?: Link;
+  secondaryCta?: Link;
+  planTag?: string;
+  plan?: { title: string; text: string }[];
+}
+
+const {
+  eyebrow = 'Services',
+  title = 'Try outbound before you commit.',
+  offerLabel = 'Free test campaign',
+  offerTitle = 'We run a focused outbound test for you, free.',
+  offerText = 'Before you sign anything, we test outbound on one segment of your market. You see real replies from real buyers, and we tell you honestly whether outbound is worth scaling for you.',
+  facts = [
+    { label: "Who it's for", value: 'B2B companies with a clear offer and someone ready to take sales calls.' },
+    { label: 'What it costs', value: 'The test is free. If you want to keep going, we share pricing on the strategy call, based on what the test shows.' },
+  ],
+  primaryCta = { label: 'Apply for a free test campaign', href: CAL_URL },
+  secondaryCta = { label: 'Or book a strategy call', href: CAL_URL },
+  planTag = 'How the test runs',
+  plan = [
+    { title: 'Strategy call', text: 'We look at your offer and agree on one segment to test' },
+    { title: 'Target list', text: 'Researched accounts and buyers in that segment' },
+    { title: 'Messaging', text: 'Written for that segment and approved by you' },
+    { title: 'Launch', text: 'The campaign goes out and we monitor it closely' },
+    { title: 'Results', text: 'Replies, meetings and what we learned, shared honestly' },
+  ],
+} = Astro.props;
 ---
 <section class="offer reveal-group cv-auto" id="services" aria-labelledby="offer-heading">
-  <SectionHeading eyebrow="Services" id="offer-heading" title="Try outbound before you commit." />
+  <SectionHeading eyebrow={eyebrow} id="offer-heading" title={title} />
   <div class="offer-card reveal">
     <div class="offer-inner">
       <div class="offer-copy">
-        <p class="offer-label"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.5h4M8 1.5v5L3.2 14.3A1.5 1.5 0 004.5 16.5h9a1.5 1.5 0 001.3-2.2L10 6.5v-5M5 11h8"/></svg> Free test campaign</p>
-        <h3 class="offer-title">We run a focused outbound test for you, free.</h3>
-        <p class="offer-text">Before you sign anything, we test outbound on one segment of your market. You see real replies from real buyers, and we tell you honestly whether outbound is worth scaling for you.</p>
+        <p class="offer-label"><Icon name="flask" size={16} /> {offerLabel}</p>
+        <h3 class="offer-title">{offerTitle}</h3>
+        <p class="offer-text">{offerText}</p>
         <dl class="offer-facts">
-          <div><dt>Who it's for</dt><dd>B2B companies with a clear offer and someone ready to take sales calls.</dd></div>
-          <div><dt>What it costs</dt><dd>The test is free. If you want to keep going, we share pricing on the strategy call, based on what the test shows.</dd></div>
+          {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
         </dl>
         <div class="offer-ctas">
-          <Button href={CAL_URL}>Apply for a free test campaign</Button>
-          <TextLink href={CAL_URL}>Or book a strategy call</TextLink>
+          <Button href={primaryCta.href}>{primaryCta.label}</Button>
+          <TextLink href={secondaryCta.href}>{secondaryCta.label}</TextLink>
         </div>
       </div>
       <GradientPanel class="offer-visual" decorative={false}>
-        <MockCard tag="How the test runs" style="max-width:32em">
+        <MockCard tag={planTag} style="max-width:32em">
           <ol class="plan">
-            <li><span class="n">1</span><div><b>Strategy call</b><small>We look at your offer and agree on one segment to test</small></div></li>
-            <li><span class="n">2</span><div><b>Target list</b><small>Researched accounts and buyers in that segment</small></div></li>
-            <li><span class="n">3</span><div><b>Messaging</b><small>Written for that segment and approved by you</small></div></li>
-            <li><span class="n">4</span><div><b>Launch</b><small>The campaign goes out and we monitor it closely</small></div></li>
-            <li><span class="n">5</span><div><b>Results</b><small>Replies, meetings and what we learned, shared honestly</small></div></li>
+            {plan.map((p, i) => <li><span class="n">{i + 1}</span><div><b>{p.title}</b><small>{p.text}</small></div></li>)}
           </ol>
         </MockCard>
       </GradientPanel>

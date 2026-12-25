@@ -1,44 +1,70 @@
 ---
+/** Numbered steps from first call to launch, each with a small illustration above it. */
 import { Image } from 'astro:assets';
 import founderPhoto from '../assets/images/gc-founder-afeez.jpg';
 import SectionHeading from './SectionHeading.astro';
 import LogoMark from './LogoMark.astro';
+import Icon from './Icon.astro';
+
+type Visual = 'call' | 'chips' | 'live';
+interface Step { title: string; tag: string; text: string; visual: Visual }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  steps?: Step[];
+  /** The two scrolling rows of work items shown in the 'chips' illustration. */
+  chipRows?: [string[], string[]];
+}
+
+const {
+  eyebrow = 'Seamless Process',
+  title = 'From first call to live campaigns.',
+  steps = [
+    { visual: 'call', title: 'Strategy call', tag: '30 minutes', text: 'We look at your offer, your market and how you find clients today, and tell you honestly whether outbound is a fit.' },
+    { visual: 'chips', title: 'Setting the foundation', tag: 'Before launch', text: 'Market research, your ICP, a qualified list, the messaging and the sending setup. You approve everything before a single contact is reached.' },
+    { visual: 'live', title: 'Campaigns go live', tag: 'Launch', text: 'The first emails go out. We handle replies quickly, keep improving what works and report on replies and meetings booked.' },
+  ],
+  chipRows = [
+    ['Market analysis', 'ICP definition', 'Buying-signal mapping', 'Company qualification', 'Decision-maker search', 'Waterfall enrichment'],
+    ['Messaging', 'Email infrastructure', 'Domain warm-up', 'Reply handling', 'Pipeline reporting', 'Market analysis'],
+  ],
+} = Astro.props;
+
+const liveStats = [
+  { label: 'Replies', note: 'Answered quickly' },
+  { label: 'Meetings booked', note: 'Reported to you' },
+];
 ---
 <section class="process cv-auto" id="process" aria-labelledby="process-heading">
-  <SectionHeading eyebrow="Seamless Process" id="process-heading" title="From first call to live campaigns." />
+  <SectionHeading eyebrow={eyebrow} id="process-heading" title={title} />
   <ol class="proc-grid reveal-group" style="list-style:none;padding:0">
-    <li class="proc-step">
-      <div class="proc-visual" aria-hidden="true"><div>
-        <div class="proc-bar"><b><LogoMark size={20} />gramscode</b><span>Strategy call</span></div>
-        <div class="proc-call"><Image src={founderPhoto} width={360} height={360} widths={[180, 360]} sizes="(max-width: 960px) 45vw, 15vw" quality={80} alt="Afeez on a strategy call" loading="lazy" decoding="async" /><div class="proc-you"><span>You</span></div></div>
-      </div></div>
-      <div class="proc-num"><span>1</span></div>
-      <h3>Strategy call</h3>
-      <span class="proc-tag">30 minutes</span>
-      <p>We look at your offer, your market and how you find clients today, and tell you honestly whether outbound is a fit.</p>
-    </li>
-    <li class="proc-step">
-      <div class="proc-visual" aria-hidden="true"><div>
-        <div class="proc-chips"><div class="chip-row"><div style="display:contents"><span>Market analysis</span><span>ICP definition</span><span>Buying-signal mapping</span><span>Company qualification</span><span>Decision-maker search</span><span>Waterfall enrichment</span></div><div style="display:contents" aria-hidden="true"><span>Market analysis</span><span>ICP definition</span><span>Buying-signal mapping</span><span>Company qualification</span><span>Decision-maker search</span><span>Waterfall enrichment</span></div></div><div class="chip-row rev"><div style="display:contents"><span>Messaging</span><span>Email infrastructure</span><span>Domain warm-up</span><span>Reply handling</span><span>Pipeline reporting</span><span>Market analysis</span></div><div style="display:contents" aria-hidden="true"><span>Messaging</span><span>Email infrastructure</span><span>Domain warm-up</span><span>Reply handling</span><span>Pipeline reporting</span><span>Market analysis</span></div></div></div>
-      </div></div>
-      <div class="proc-num"><span>2</span></div>
-      <h3>Setting the foundation</h3>
-      <span class="proc-tag">Before launch</span>
-      <p>Market research, your ICP, a qualified list, the messaging and the sending setup. You approve everything before a single contact is reached.</p>
-    </li>
-    <li class="proc-step">
-      <div class="proc-visual" aria-hidden="true"><div>
-        <div class="proc-bar"><b><LogoMark size={20} />gramscode</b><span class="proc-live">Live campaign</span></div>
-        <div class="proc-stats">
-          <div><span><b>Replies</b><small>Answered quickly</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21h18M3 21V3"/><path d="M6 16l4-5 3 3 6-7"/></svg></div>
-          <div><span><b>Meetings booked</b><small>Reported to you</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21h18M3 21V3"/><path d="M6 16l4-5 3 3 6-7"/></svg></div>
-        </div>
-      </div></div>
-      <div class="proc-num"><span>3</span></div>
-      <h3>Campaigns go live</h3>
-      <span class="proc-tag">Launch</span>
-      <p>The first emails go out. We handle replies quickly, keep improving what works and report on replies and meetings booked.</p>
-    </li>
+    {steps.map((s, i) => (
+      <li class="proc-step">
+        <div class="proc-visual" aria-hidden="true"><div>
+          {s.visual === 'call' && <>
+            <div class="proc-bar"><b><LogoMark size={20} />gramscode</b><span>Strategy call</span></div>
+            <div class="proc-call"><Image src={founderPhoto} width={360} height={360} widths={[180, 360]} sizes="(max-width: 960px) 45vw, 15vw" quality={80} alt="Afeez on a strategy call" loading="lazy" decoding="async" /><div class="proc-you"><span>You</span></div></div>
+          </>}
+          {s.visual === 'chips' && (
+            <div class="proc-chips">
+              {chipRows.map((row, r) => (
+                <div class:list={['chip-row', { rev: r === 1 }]}><div style="display:contents">{row.map((c) => <span>{c}</span>)}</div><div style="display:contents" aria-hidden="true">{row.map((c) => <span>{c}</span>)}</div></div>
+              ))}
+            </div>
+          )}
+          {s.visual === 'live' && <>
+            <div class="proc-bar"><b><LogoMark size={20} />gramscode</b><span class="proc-live">Live campaign</span></div>
+            <div class="proc-stats">
+              {liveStats.map((st) => <div><span><b>{st.label}</b><small>{st.note}</small></span><Icon name="chart" /></div>)}
+            </div>
+          </>}
+        </div></div>
+        <div class="proc-num"><span>{i + 1}</span></div>
+        <h3>{s.title}</h3>
+        <span class="proc-tag">{s.tag}</span>
+        <p>{s.text}</p>
+      </li>
+    ))}
   </ol>
 </section>
 

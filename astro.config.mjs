@@ -11,5 +11,7 @@ export default defineConfig({
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
+    // Only scan the Astro source; the static mirror folders in the repo root are not part of the app.
+    optimizeDeps: { entries: ['src/**/*.astro'] },
   },
 });

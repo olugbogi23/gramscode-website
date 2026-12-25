@@ -20,7 +20,8 @@ const raster = image.format !== 'svg';
   {raster ? (
     <Image src={image} alt={alt} width={width} height={height} widths={[width, width * 2]} sizes={`${width}px`} quality={80} loading="lazy" decoding="async" style={scale ? `width:${scale * 100}%;height:auto` : undefined} />
   ) : (
-    <Image src={image} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={scale ? `width:${scale * 100}%;height:auto` : undefined} />
+    /* Vector logos need no resizing, and the dev image endpoint rejects SVG, so they go straight to the hashed asset. */
+    <img src={image.src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={scale ? `width:${scale * 100}%;height:auto` : undefined} />
   )}
 </li>
 

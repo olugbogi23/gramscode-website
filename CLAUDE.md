@@ -26,6 +26,8 @@ Work on a branch; nothing merges to `main` (which publishes the site) without th
 - If one matches, import and reuse it. Never rebuild it.
 - If none matches, build it in `src/components/`, add it to `src/pages/design-system.astro` with its name and file path, then use it.
 - The design system page must always show every reusable component.
+- Section components take their content as props, with the homepage copy as defaults. To reuse a section on another page, pass new props; don't copy the markup.
+- Icons come from `Icon.astro` (SVG bodies in `src/data/icons.ts`). Add new icons there, not inline.
 
 ## Styling rules
 

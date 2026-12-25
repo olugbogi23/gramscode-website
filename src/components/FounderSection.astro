@@ -1,28 +1,56 @@
 ---
+/** Portrait beside a name, role, short bio and two calls to action. */
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import founderPhoto from '../assets/images/gc-founder-afeez.jpg';
-import { LINKEDIN_URL } from '../data/site';
+import { CAL_URL, LINKEDIN_URL } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
 import Button from './Button.astro';
 import TextLink from './TextLink.astro';
-import { CAL_URL } from '../data/site';
+
+interface Link { label: string; href: string }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  photo?: ImageMetadata;
+  photoAlt?: string;
+  name?: string;
+  role?: string;
+  bio?: string[];
+  primaryCta?: Link;
+  secondaryCta?: Link;
+}
+
+const {
+  eyebrow = 'Founder',
+  title = 'Meet the person behind gramscode.',
+  photo = founderPhoto,
+  photoAlt = 'Afeez, founder of gramscode, smiling in a portrait photo',
+  name = 'Afeez',
+  role = 'Founder & GTM Engineer, gramscode · United Kingdom',
+  bio = [
+    'Afeez is a GTM engineer with an MSc in Cybersecurity. He builds the AI-powered outbound systems behind gramscode: finding the right companies, reading their buying signals, qualifying each account and personalising every message.',
+    'Before gramscode he worked as a cyber security analyst, helped develop SecGen, an open-source security testing tool, as a project intern at Teesside University, and spent more than three years teaching computer science. That background shapes how gramscode works: qualify the company before paying for contact data, and keep a person approving every campaign before anything is sent.',
+  ],
+  primaryCta = { label: 'Book a call with Afeez', href: CAL_URL },
+  secondaryCta = { label: 'Follow the build on LinkedIn', href: LINKEDIN_URL },
+} = Astro.props;
 ---
 <section class="founder cv-auto" id="founder" aria-labelledby="founder-heading">
-  <SectionHeading eyebrow="Founder" id="founder-heading" title="Meet the person behind gramscode." />
+  <SectionHeading eyebrow={eyebrow} id="founder-heading" title={title} />
   <div class="founder-grid">
     <figure class="founder-photo reveal">
       <div>
-        <Image src={founderPhoto} width={720} height={720} widths={[420, 720]} sizes="(max-width: 960px) min(420px, 100vw), 30vw" quality={80} alt="Afeez, founder of gramscode, smiling in a portrait photo" loading="lazy" decoding="async" />
+        <Image src={photo} width={720} height={720} widths={[420, 720]} sizes="(max-width: 960px) min(420px, 100vw), 30vw" quality={80} alt={photoAlt} loading="lazy" decoding="async" />
       </div>
     </figure>
     <div class="founder-text reveal">
-      <p class="founder-name">Afeez</p>
-      <p class="founder-role">Founder &amp; GTM Engineer, gramscode &middot; United Kingdom</p>
-      <p class="founder-bio">Afeez is a GTM engineer with an MSc in Cybersecurity. He builds the AI-powered outbound systems behind gramscode: finding the right companies, reading their buying signals, qualifying each account and personalising every message.</p>
-      <p class="founder-bio">Before gramscode he worked as a cyber security analyst, helped develop SecGen, an open-source security testing tool, as a project intern at Teesside University, and spent more than three years teaching computer science. That background shapes how gramscode works: qualify the company before paying for contact data, and keep a person approving every campaign before anything is sent.</p>
+      <p class="founder-name">{name}</p>
+      <p class="founder-role">{role}</p>
+      {bio.map((b) => <p class="founder-bio">{b}</p>)}
       <div class="offer-ctas">
-        <Button href={CAL_URL}>Book a call with Afeez</Button>
-        <TextLink href={LINKEDIN_URL}>Follow the build on LinkedIn</TextLink>
+        <Button href={primaryCta.href}>{primaryCta.label}</Button>
+        <TextLink href={secondaryCta.href}>{secondaryCta.label}</TextLink>
       </div>
     </div>
   </div>

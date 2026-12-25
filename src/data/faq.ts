@@ -1,5 +1,7 @@
 /** FAQ answers. Drives both the accordion and the FAQPage structured data. */
-export const faqs: { question: string; answer: string }[] = [
+export interface Faq { question: string; answer: string }
+
+export const faqs: Faq[] = [
   { question: 'Who do you work with?', answer: 'B2B companies with a clear offer and someone ready to take sales calls. If outbound isn’t a fit for you, we’ll say so on the first call.' },
   { question: 'What does the free test campaign include?', answer: 'On the strategy call we agree one segment to test. We research the accounts and buyers in it, write the messaging for you to approve, launch the campaign, then share the replies, meetings and what we learned.' },
   { question: 'How much does it cost?', answer: 'The test is free. If you want to keep going, we share pricing on the strategy call, based on what the test shows.' },

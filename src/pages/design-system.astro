@@ -20,6 +20,8 @@ import InitialsAvatar from '../components/InitialsAvatar.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
 import PointCard from '../components/PointCard.astro';
 import FaqItem from '../components/FaqItem.astro';
+import Icon from '../components/Icon.astro';
+import { icons, type IconName } from '../data/icons';
 
 import SiteHeader from '../components/SiteHeader.astro';
 import HeroSection from '../components/HeroSection.astro';
@@ -103,6 +105,13 @@ const path = (name: string) => `src/components/${name}.astro`;
       <ComponentEntry name="SectionHeading" path={path('SectionHeading')}><SectionHeading eyebrow="Section label" id="ds-heading-demo" title="A section heading goes here." /></ComponentEntry>
       <ComponentEntry name="Logo" path={path('Logo')} surface="white"><Logo /></ComponentEntry>
       <ComponentEntry name="LogoMark" path={path('LogoMark')} surface="white"><div class="flex items-end gap-4"><LogoMark size={20} /><LogoMark size={30} /><LogoMark size={48} /></div></ComponentEntry>
+      <ComponentEntry name="Icon" path={path('Icon')} surface="white">
+        <ul class="grid grid-cols-3 gap-4 text-small text-muted sm:grid-cols-6">
+          {(Object.keys(icons) as IconName[]).map((n) => (
+            <li class="flex flex-col items-center gap-2 text-ink"><Icon name={n} size={24} class={n === 'person' ? 'fill-indigo' : ['check-circle', 'search', 'trend-up', 'lines'].includes(n) ? 'stroke-indigo' : n === 'trend-down' ? 'stroke-danger' : n === 'calendar-check' ? 'stroke-blue' : n === 'menu' ? 'stroke-ink' : undefined} /><span class="text-muted">{n}</span></li>
+          ))}
+        </ul>
+      </ComponentEntry>
       <ComponentEntry name="GradientPanel + MockCard" path={`${path('GradientPanel')}, ${path('MockCard')}`} surface="white">
         <GradientPanel>
           <MockCard tag="Card label">
@@ -123,7 +132,7 @@ const path = (name: string) => `src/components/${name}.astro`;
       <ComponentEntry name="PointCard" path={path('PointCard')}>
         <div class="max-w-md">
           <PointCard title="A short point">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
+            <Icon slot="icon" name="pulse" />
             One or two sentences that explain the point.
           </PointCard>
         </div>

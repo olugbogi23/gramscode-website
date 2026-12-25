@@ -1,11 +1,33 @@
 ---
+/** Grid of client quotes. Only publish quotes the client has approved. */
 import SectionHeading from './SectionHeading.astro';
 import TestimonialCard from './TestimonialCard.astro';
+
+interface Testimonial { name: string; company: string; initials: string; note?: string; quote: string }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  testimonials?: Testimonial[];
+}
+
+const {
+  eyebrow = 'Proof',
+  title = 'What teams say about our research.',
+  testimonials = [{
+    name: 'Talia',
+    company: 'Integrated Retail',
+    initials: 'IR',
+    note: 'Target-market research prepared by Afeez',
+    quote: '“[Afeez’s research documents] gave us a much clearer picture of our target market and how signal-based lead sourcing works.”',
+  }],
+} = Astro.props;
 ---
 <section class="proof cv-auto" id="proof" aria-labelledby="proof-heading">
-  <SectionHeading eyebrow="Proof" id="proof-heading" title="What teams say about our research." />
+  <SectionHeading eyebrow={eyebrow} id="proof-heading" title={title} />
   <div class="quote-grid">
-    <TestimonialCard class="reveal" name="Talia" company="Integrated Retail" initials="IR" note="Target-market research prepared by Afeez">&ldquo;[Afeez&rsquo;s research documents] gave us a much clearer picture of our target market and how signal-based lead sourcing works.&rdquo;</TestimonialCard>
+    {testimonials.map((t) => (
+      <TestimonialCard class="reveal" name={t.name} company={t.company} initials={t.initials} note={t.note}>{t.quote}</TestimonialCard>
+    ))}
   </div>
 </section>
 
