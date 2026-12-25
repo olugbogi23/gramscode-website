@@ -7,8 +7,8 @@ interface Props {
   noindex?: boolean;
 }
 const {
-  title = 'gramscode — AI-Powered GTM for B2B Agencies',
-  description = 'gramscode builds the AI-powered outbound infrastructure that turns cold contacts into qualified pipeline. Email, LinkedIn, and calls.',
+  title = 'DemandGTM — AI-Powered GTM for B2B Agencies',
+  description = 'DemandGTM builds the AI-powered outbound infrastructure that turns cold contacts into qualified pipeline. Email, LinkedIn, and calls.',
   noindex = false,
 } = Astro.props;
 const ogImage = new URL('/og-image.png', Astro.site ?? Astro.url).href;
@@ -21,8 +21,7 @@ const ogImage = new URL('/og-image.png', Astro.site ?? Astro.url).href;
 <title>{title}</title>
 <meta name="description" content={description}>
 {noindex && <meta name="robots" content="noindex, nofollow">}
-<link href="/gramscode-mark-light.svg" rel="icon" media="(prefers-color-scheme: light)">
-<link href="/gramscode-mark-dark.svg" rel="icon" media="(prefers-color-scheme: dark)">
+<link href="/favicon.svg" rel="icon" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>

@@ -1,16 +1,26 @@
-# gramscode brand guide
+# DemandGTM brand guide
 
 Source of truth: the live homepage, `agencygtm.framer.website/index.html` (hand-built HTML and CSS). The site has no Tailwind `@theme` block yet. The tokens below come from the page's `:root` custom properties, plus the literal values the page repeats. Every value here is copied from that file. Pixel values convert to rem at a 16px base.
 
 ## Brand overview
 
-**What it is.** gramscode is an outbound and go-to-market (GTM) service run by its founder, Afeez. It builds AI-powered outbound systems: market research, ICP definition, qualified lead lists, messaging, sending setup, reply handling and reporting. The entry offer is a free test campaign. Pricing is shared on a strategy call, never on the page.
+**What it is.** DemandGTM is an outbound and go-to-market (GTM) service run by its founder, Afeez. It builds AI-powered outbound systems: market research, ICP definition, qualified lead lists, messaging, sending setup, reply handling and reporting. The entry offer is a free test campaign. Pricing is shared on a strategy call, never on the page.
 
 **Who it's for.** B2B companies and agencies with a clear offer and someone ready to take sales calls.
 
-**Personality.** Plain-spoken, careful and honest. Its claims come from what gramscode actually does: qualify companies before buying data, check signals before messaging, and have a person approve every campaign before anything is sent. It never borrows results it hasn't earned.
+**Personality.** Plain-spoken, careful and honest. Its claims come from what DemandGTM actually does: qualify companies before buying data, check signals before messaging, and have a person approve every campaign before anything is sent. It never borrows results it hasn't earned.
 
 **Mood.** Light, calm and technical. Cool greys and white surfaces, deep navy for weight, a blue-to-gold gradient for energy, and soft motion.
+
+## Name and logo
+
+**Name.** Write it as one word: **DemandGTM**. Capital D, lower-case "emand", capital GTM. Never "Demand GTM", "Demandgtm" or "DEMANDGTM", and never the old name, gramscode. The name says what the company does: it creates demand and takes offers to market (GTM, go-to-market).
+
+**Wordmark.** Geist, "Demand" in medium (500) and "GTM" in bold (700), tracked tight (-0.025em), set in ink. The weight change is the only thing that splits the word; both halves use the same colour.
+
+**Mark.** A white D on a navy tile with rounded corners (radius 8 on a 32 grid). The counter of the D is cut by an arrow pointing up and to the right, because demand goes up. The tile always stays navy, so the same mark works on light and dark backgrounds. Use `LogoMark.astro` and `Logo.astro`. The favicon is `public/favicon.svg`.
+
+**Spacing.** Keep the mark and wordmark 10px apart at header size (30px mark, 22px word). Don't recolour, rotate, outline or add effects to either.
 
 ## Color tokens
 
@@ -119,7 +129,7 @@ Sizes are fluid `clamp()` values that scale with the screen width.
 **Do**
 
 - Change only the existing homepage, section by section. Keep the live site's theme (Geist, navy, gold-to-blue gradients, gradient-outlined labels, the two greys) and its motion.
-- Follow the section order and card structures of the reference template, https://agencygtm.framer.website/, written in gramscode's own words.
+- Follow the section order and card structures of the reference template, https://agencygtm.framer.website/, written in DemandGTM’s own words.
 - Keep the hero as text on the left and video on the right, full width. Its height fits the content, with 10% of the screen height above and below.
 - Line content up with the hero edges (`--edge`) and let text scale with the screen width.
 - Fit each section's height to its content. Keep the Tech Stack label close under the hero.

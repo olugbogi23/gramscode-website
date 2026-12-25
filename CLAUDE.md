@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-This is the marketing site for gramscode, an AI-powered outbound (GTM) service that books qualified meetings for B2B teams; its one offer is a free test campaign, with pricing shared on a strategy call. The audience is B2B founders and sales leaders deciding whether outbound is worth running. Stack: Astro 6 + Tailwind CSS 4 + React, deployed on Cloudflare Workers. Until the switch is approved, the live site is still the static page in `agencygtm.framer.website/`, published by GitHub Pages from `main`.
+This is the marketing site for DemandGTM, an AI-powered outbound (GTM) service that books qualified meetings for B2B teams; its one offer is a free test campaign, with pricing shared on a strategy call. The audience is B2B founders and sales leaders deciding whether outbound is worth running. Stack: Astro 6 + Tailwind CSS 4 + React, deployed on Cloudflare Workers. Until the switch is approved, the live site is still the static page in `agencygtm.framer.website/`, published by GitHub Pages from `main`.
 
 ## Documentation
 

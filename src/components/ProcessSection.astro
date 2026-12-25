@@ -42,7 +42,7 @@ const liveStats = [
       <li class="proc-step">
         <div class="proc-visual" aria-hidden="true"><div>
           {s.visual === 'call' && <>
-            <div class="proc-bar"><b><LogoMark size={20} />gramscode</b><span>Strategy call</span></div>
+            <div class="proc-bar"><b><LogoMark size={20} />Demand<strong>GTM</strong></b><span>Strategy call</span></div>
             <div class="proc-call"><Image src={founderPhoto} width={360} height={360} widths={[180, 360]} sizes="(max-width: 960px) 45vw, 15vw" quality={80} alt="Afeez on a strategy call" loading="lazy" decoding="async" /><div class="proc-you"><span>You</span></div></div>
           </>}
           {s.visual === 'chips' && (
@@ -53,7 +53,7 @@ const liveStats = [
             </div>
           )}
           {s.visual === 'live' && <>
-            <div class="proc-bar"><b><LogoMark size={20} />gramscode</b><span class="proc-live">Live campaign</span></div>
+            <div class="proc-bar"><b><LogoMark size={20} />Demand<strong>GTM</strong></b><span class="proc-live">Live campaign</span></div>
             <div class="proc-stats">
               {liveStats.map((st) => <div><span><b>{st.label}</b><small>{st.note}</small></span><Icon name="chart" /></div>)}
             </div>

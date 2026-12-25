@@ -1,5 +1,5 @@
 /*
-  gramscode global styles.
+  DemandGTM global styles.
   Tailwind's theme and utilities are imported without its preflight reset, so the
   homepage keeps the browser defaults it was designed on. Every color, font and type
   size is a token in the @theme block below; read docs/brand-guide.md before changing one.
