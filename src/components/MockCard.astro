@@ -60,7 +60,15 @@ const { kind = 'card', style } = Astro.props;
 .mock-plot { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; justify-items: center; height: 168px; margin-top: 8px; padding: 0 8px; border: solid var(--color-chip-border); border-width: 0 0 1px 1px; }
 .mock-plot i { width: 20px; height: var(--h); border-radius: 2px 2px 0 0; background: var(--color-faded); }
 .mock-plot i.hi { background: var(--color-indigo); }
-.mock-plot::before { content: ""; position: absolute; left: 70%; right: 10%; top: 20px; height: 12px; border: dashed var(--color-connector); border-width: 1px 1px 0; }
+/* Dashed bracket from the note down to the tops of bars 04 and 05, as on the template.
+   Its legs end at each bar: 168px plot, bars 96px and 128px tall, bracket starts 20px down. */
+.mock-plot::before {
+  content: ""; position: absolute; left: 70%; right: 10%; top: 20px; height: 52px;
+  border-top: 1px dashed var(--color-connector);
+  background:
+    repeating-linear-gradient(to bottom, var(--color-connector) 0 3px, transparent 3px 6px) left top / 1px 52px no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-connector) 0 3px, transparent 3px 6px) right top / 1px 20px no-repeat;
+}
 .mock-plot::after { content: attr(data-note); position: absolute; right: 0; top: 2px; width: 40%; text-align: center; font-size: 10px; color: var(--color-indigo); }
 .mock-axis { display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; margin-top: 8px; padding: 0 8px; }
 .mock-axis b { font-weight: 500; color: var(--color-indigo); }

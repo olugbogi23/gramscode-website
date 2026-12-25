@@ -1,5 +1,9 @@
 ---
-/** Tabbed walkthrough: each step has a tab, a title, three points and an example card. */
+/**
+ * Walkthrough of the four steps: a title, three points and an example card each.
+ * Desktop (1200px and up) shows them as tabs. Narrower screens drop the tabs and stack every step
+ * as its own card, each rising in as it arrives, as the template does.
+ */
 import SectionHeading from './SectionHeading.astro';
 import MockCard from './MockCard.astro';
 import GradientPanel from './GradientPanel.astro';
@@ -56,7 +60,7 @@ const bars = [31, 53, 26, 96, 128];
     </div>
     <div class="sys-panels">
       {steps.map((s, i) => (
-        <div class="sys-panel" role="tabpanel" id={`sys-${s.id}`} aria-labelledby={`sys-tab-${s.id}`} hidden={i !== 0}>
+        <div class="sys-panel sys-rise" role="tabpanel" id={`sys-${s.id}`} aria-labelledby={`sys-tab-${s.id}`} hidden={i !== 0}>
           <div class="sys-copy">
             <p class="sys-step">STEP {i + 1}</p>
             <h3 class="sys-title">{s.title}</h3>
@@ -132,19 +136,33 @@ const bars = [31, 53, 26, 96, 128];
 .sys-points { list-style: none; margin: auto 0 0; padding: 24px 0 0; display: grid; gap: 12px; font-size: var(--text-body); line-height: 1.5; color: var(--color-subtle); }
 .sys-points li { display: flex; align-items: flex-start; gap: 8px; }
 .sys-points svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
-@media (max-width: 960px) {
-  .sys-tabs { grid-template-columns: 1fr 1fr; }
-  .sys-panel { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .sys-panel .sys-visual { min-height: 330px; }
+/* Below 1200px: no tabs, all four steps stacked 24 apart, picture under the text */
+@media (max-width: 1199.98px) {
+  .sys-tabs { display: none; }
+  .sys-panels { display: grid; gap: 24px; margin-top: var(--head-gap); }
+  .sys-panel, .sys-panel[hidden] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .sys-copy { padding: 0; }
-  .sys-points { padding-top: 16px; gap: 8px; }
+  .sys-title { max-width: none; }
+  .js .sys-rise {
+    opacity: 0; transform: translateY(50px);
+    transition: opacity .8s var(--spring-card) .1s, transform .8s var(--spring-card) .1s;
+  }
+  .js .sys-rise.in { opacity: 1; transform: none; }
 }
 @media (max-width: 809.98px) {
-  .sys-panel { padding: 24px 16px; }
-  .sys-tab span { padding: 8px 6px; font-size: var(--text-small); }
+  .sys-panel, .sys-panel[hidden] { padding: 24px 16px; gap: 24px; }
+  .sys-points { padding-top: 16px; gap: 8px; }
+  /* As on the template: the example card keeps its desktop layout at about 72% size,
+     centred in a 330px picture (a little taller only when a card needs the room) */
+  .sys-panel .sys-visual { min-height: 330px; padding: 40px 16px 16px; }
+  .system .mock { zoom: .72; }
+  .system .mock-card { padding: 24px; }
+  .system .mock-row { padding: 16px; }
+  .system .mock-person b, .system .mock-checks li, .system .mock-mail-body p, .system .mock-row b { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sys-panel.enter .mock { animation: none; }
+  .js .sys-rise { opacity: 1; transform: none; transition: none; }
 }
 </style>
 
@@ -169,4 +187,31 @@ tabs.forEach((tab, n) => {
     if (step) { e.preventDefault(); show(n + step, true); }
   });
 });
+
+/* Below 1200px the tabs are hidden and every step shows as its own card. */
+const stacked = window.matchMedia('(max-width: 1199.98px)');
+const panels = Array.from(document.querySelectorAll<HTMLElement>('.sys-panel'));
+const setLayout = () => {
+  if (stacked.matches) {
+    panels.forEach((p) => { p.hidden = false; p.removeAttribute('role'); p.classList.remove('enter'); });
+  } else {
+    // Back to tabs: only the selected step's panel shows.
+    panels.forEach((p, n) => {
+      p.setAttribute('role', 'tabpanel');
+      p.hidden = tabs[n]?.getAttribute('aria-selected') !== 'true';
+    });
+  }
+};
+stacked.addEventListener('change', setLayout);
+setLayout();
+
+/* Stacked cards rise in the first time each one scrolls into view. */
+if ('IntersectionObserver' in window) {
+  const rise = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  panels.forEach((p) => rise.observe(p));
+} else {
+  panels.forEach((p) => p.classList.add('in'));
+}
 </script>
