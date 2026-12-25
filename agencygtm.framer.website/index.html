@@ -315,7 +315,7 @@
   .mock-note { display: flex; justify-content: space-between; margin-top: .5em; font-size: .85em; color: #6b7280; }
 
   /* ── S5: Services (one offer: the free test campaign) ── */
-  .offer { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .offer { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
   .offer-card {
     margin-top: var(--head-gap); padding: 3px; border-radius: 18px; background: var(--brand-gradient);
     box-shadow: 0 30px 70px rgba(8, 20, 57, .12);
@@ -372,7 +372,7 @@
   .quote-note { margin: 1.2em 0 0; color: var(--blue); font-weight: 500; }
 
   /* ── S7: Founder ── */
-  .founder { background: #f1f2f6; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .founder { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
   .founder-grid { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: clamp(28px, 4.5vw, 96px); align-items: center; margin-top: var(--head-gap); }
   .founder-photo { margin: 0; padding: 3px; border-radius: 20px; background: var(--brand-gradient); }
   .founder-photo > div { aspect-ratio: 1; border-radius: 17px; background: #fff url(../framerusercontent.com/images/gc-hero-grid.webp) center / 900px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
@@ -446,6 +446,24 @@
   .calc-gap.none .calc-num { color: #15803d; }
   .calc-cta { margin-top: 1.6em; }
 
+  /* ── Why Us (template: "The Difference Is in What Gets Built") ── */
+  .why { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 32px); margin-top: var(--head-gap); font-size: clamp(15px, 1.15vw, 22px); }
+  .why-col { padding: 6px; border-radius: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .why-col.them { background: #f6f7fa; border: 1px solid #dfe3ea; }
+  .why-col.us { background: linear-gradient(20deg, #1374ff 0%, #cbdcec 50%, #f5c240 100%); }
+  .why-col > * { background: #fff; border-radius: 9px; }
+  .why-col h3 { margin: 0; padding: .8em 1em; text-align: center; font-size: 1.15em; font-weight: 500; color: var(--ink); }
+  .why-col.us h3 span { background: linear-gradient(90deg, #b8a46a 0%, #1374ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+  .why-col ul { flex: 1; list-style: none; margin: 0; padding: 1.5em clamp(18px, 2vw, 40px); display: grid; gap: 1.05em; align-content: start; }
+  .why-col li { display: flex; gap: .7em; line-height: 1.45; }
+  .why-col li svg { flex: none; width: 1.05em; height: 1.05em; margin-top: .2em; }
+  .why-col.them li { color: #4b5563; }
+  .why-col.them li svg { color: #dc2626; }
+  .why-col.us li { color: var(--ink); }
+  .why-col.us li svg { color: #5b6cf9; }
+  .why-cta { display: flex; justify-content: center; margin-top: clamp(28px, 2.6vw, 52px); }
+
   @media (max-width: 1100px) {
     .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -453,6 +471,7 @@
   /* ── Phones and small tablets ── */
   @media (max-width: 960px) {
     .wrap { padding: 0 20px; }
+    .why-grid { grid-template-columns: 1fr; }
     .calc-inner { grid-template-columns: 1fr; }
     .truth-grid { grid-template-columns: 1fr; }
     .case-card { grid-template-columns: 1fr; }
@@ -895,6 +914,38 @@
         </blockquote>
         <p class="quote-note">Target-market research prepared by Afeez</p>
       </figure>
+    </div>
+  </section>
+
+  <section class="why" id="why-us" aria-labelledby="why-heading">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="margin:0"><span>Why Us?</span></p>
+      <h2 id="why-heading">The difference is in how the work is done.</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-col them">
+        <h3>Most agencies</h3>
+        <ul aria-label="Most agencies">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Buy contact data before checking the company is a fit.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Treat any signal as a reason to send an email.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Let automation send messages nobody has reviewed.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Report on emails sent and open rates.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Ask you to sign up before you have seen it work.</span></li>
+        </ul>
+      </div>
+      <div class="why-col us">
+        <h3><span>gramscode</span></h3>
+        <ul aria-label="gramscode">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Qualify every company before paying for contact data.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Check that a signal is recent and relevant before it earns a message.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>A person approves every campaign before anything is sent.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Report on replies and meetings booked.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Start with a free test campaign, so you see it work first.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="why-cta reveal">
+      <a class="btn btn-lg" href="https://cal.com/olugbogi-afeez-xprnub/30min?overlayCalendar=true" target="_blank" rel="noopener" data-book><span>Apply for a free test campaign <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
     </div>
   </section>
 
