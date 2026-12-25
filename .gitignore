@@ -3,3 +3,9 @@ my-app/node_modules/
 my-app/.next/
 *.log
 .env
+
+# Astro
+dist/
+.astro/
+.wrangler/
+node_modules/

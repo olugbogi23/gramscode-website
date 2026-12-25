@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import heroGlow from '../assets/images/gc-hero-glow-700.webp';
+---
+<section class="problems play-on-view cv-auto" id="problems" aria-labelledby="problems-heading">
+  <Image class="problems-glow" src={heroGlow} width={700} height={337} quality={80} alt="Soft blue and gold glow behind the cards" aria-hidden="true" loading="lazy" decoding="async" />
+  <div class="problems-inner">
+    <h2 class="pb-head" id="problems-heading">
+      <span class="pb-line pb-old">You do not have an outbound problem.</span>
+      <span class="pb-line pb-new">You have a <span class="pb-mark">clarity</span> problem.</span>
+    </h2>
+    <p class="pb-sub">Most outbound breaks before the first email goes out: the wrong list, a message that could be sent to anyone, numbers that look busy, and every channel at once.</p>
+
+    <div class="pb-cards">
+      <article class="pb-card">
+        <p class="pb-label">ICP Problem</p>
+        <h3 class="pb-title">Reaching everyone.<br>Converting no one.</h3>
+        <div class="pb-demo" aria-hidden="true">
+          <div class="pb-row"><span class="pb-avatar"><svg class="fill-indigo" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6" r="3.2"/><path d="M2.5 16c.6-3.4 3.3-5.3 6.5-5.3s5.9 1.9 6.5 5.3z"/></svg></span><div><b>Head of Marketing</b><span>Sent 5 days ago</span></div></div>
+          <div class="pb-row"><span class="pb-avatar"><svg class="fill-indigo" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6" r="3.2"/><path d="M2.5 16c.6-3.4 3.3-5.3 6.5-5.3s5.9 1.9 6.5 5.3z"/></svg></span><div><b>Operations Lead</b><span>Seen 10 days ago</span></div></div>
+          <div class="pb-row"><span class="pb-avatar"><svg class="fill-indigo" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6" r="3.2"/><path d="M2.5 16c.6-3.4 3.3-5.3 6.5-5.3s5.9 1.9 6.5 5.3z"/></svg></span><div><b>Office Manager</b><span>Sent 12 days ago</span></div></div>
+        </div>
+      </article>
+
+      <article class="pb-card">
+        <p class="pb-label">Message Problem</p>
+        <h3 class="pb-title">Just sending.<br>Not resonating.</h3>
+        <div class="pb-demo" aria-hidden="true">
+          <div class="pb-mail">
+            <div class="pb-mail-head"><div>To: name@company.com</div><div>Quick question about your…</div></div>
+            <div class="pb-mail-body">Hi [First Name],<br>I wanted to reach out about how we help companies like yours, we see…</div>
+          </div>
+          <span class="pb-chip">Generic positioning</span>
+        </div>
+      </article>
+
+      <article class="pb-card">
+        <p class="pb-label">Reporting Problem</p>
+        <h3 class="pb-title">Busy metrics.<br>Empty pipeline.</h3>
+        <div class="pb-demo" aria-hidden="true">
+          <div class="pb-stats">
+            <div class="pb-stat"><strong>44%</strong>Open rate</div>
+            <div class="pb-stat"><strong>80</strong>Emails sent</div>
+            <div class="pb-stat zero"><strong>0</strong>Meetings booked</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pb-card">
+        <p class="pb-label">Channel Problem</p>
+        <h3 class="pb-title">Active on every channel.<br>Booked on none.</h3>
+        <div class="pb-demo" aria-hidden="true">
+          <div class="pb-channels">
+            <span class="pb-channel"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true"><rect class="stroke-indigo" x="1" y="1" width="24" height="18" rx="3" stroke-width="1.6"/><path class="stroke-indigo" d="M2 3l11 8 11-8" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <span class="pb-channel"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect class="fill-linkedin" width="24" height="24" rx="4"/><path class="fill-white" d="M6.5 9.5h2.6V18H6.5zM7.8 5.3a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM10.8 9.5h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4c0-1 0-2.2-1.3-2.2s-1.6 1-1.6 2.1V18h-2.6z"/></svg></span>
+            <span class="pb-channel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="stroke-success" d="M5 3.5h3.2l1.6 4-2 1.3a10.5 10.5 0 005.4 5.4l1.3-2 4 1.6V17a2 2 0 01-2.2 2A15.5 15.5 0 013 5.7 2 2 0 015 3.5z" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="pb-down">
+            <div><svg class="stroke-danger" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l5.5 5.5 3.5-3.5L17 10M17 5v5h-5"/></svg><strong>0.8%</strong>Reply rate</div>
+            <div><svg class="stroke-danger" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l5.5 5.5 3.5-3.5L17 10M17 5v5h-5"/></svg><strong>0</strong>Qualified leads</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.problems { position: relative; overflow: hidden; background: var(--color-section-alt); padding: var(--section-y) var(--edge); }
+.problems-glow { position: absolute; left: -15%; width: 130%; max-width: none; bottom: -38%; pointer-events: none; }
+.problems-inner { position: relative; }
+.pb-head { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: none; margin: 0 auto; text-align: center; font-size: clamp(30px, 3.4vw, 72px); letter-spacing: -0.03em; }
+.pb-line { display: block; }
+.pb-old { color: var(--color-faded); }
+.pb-mark { position: relative; display: inline-block; padding: 0 8px; margin: 0 2px; border-radius: 6px; color: var(--color-ink); background: var(--brand-gradient); }
+.pb-sub { max-width: 44em; margin: 1em auto 0; text-align: center; font-size: clamp(16px, 1.3vw, 26px); line-height: 1.5; color: var(--color-subtle); }
+.pb-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 1.4vw, 28px); margin-top: var(--head-gap); }
+.pb-card { background: var(--color-white); border-radius: 10px; padding: clamp(20px, 1.7vw, 32px) clamp(18px, 1.4vw, 28px); display: flex; flex-direction: column; }
+.pb-label { margin: 0 0 8px; font-size: clamp(14px, 1vw, 19px); font-weight: 500; color: var(--color-indigo); }
+.pb-title { margin: 0 0 1.1em; font-size: clamp(17px, 1.3vw, 26px); font-weight: 500; line-height: 1.35; color: var(--color-ink); }
+.pb-demo { margin-top: auto; font-size: clamp(13px, .95vw, 18px); color: var(--color-subtle); }
+/* ICP card: outreach going to the wrong people */
+.pb-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 10px; background: var(--color-white); border-radius: 4px; box-shadow: 0 8px 13px rgba(0, 0, 0, 0.08); }
+.pb-row:last-child { margin-bottom: 0; }
+.pb-avatar { flex: none; width: 2.6em; height: 2.6em; border-radius: 50%; background: var(--color-indigo-tint); display: flex; align-items: center; justify-content: center; }
+.pb-row b { display: block; font-size: 1.08em; font-weight: 500; color: var(--color-ink); }
+.pb-row span { font-size: .92em; color: var(--color-muted); }
+/* Message card: a generic email */
+.pb-mail { border: 1px solid var(--color-line-soft); border-radius: 6px; overflow: hidden; }
+.pb-mail-head { background: var(--color-fill); padding: 10px 14px; }
+.pb-mail-head div:last-child { margin-top: 4px; font-size: 1.08em; color: var(--color-ink); }
+.pb-mail-body { padding: 12px 14px 14px; line-height: 1.55; }
+.pb-chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 8px; border-radius: 4px; background: var(--color-danger-soft); color: var(--color-danger); font-size: .92em; font-weight: 500; }
+/* Reporting card: busy numbers, no meetings */
+.pb-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pb-stat { background: var(--color-fill); border-radius: 4px; padding: 12px 8px; text-align: center; }
+.pb-stat strong { display: block; font-size: 1.55em; font-weight: 500; color: var(--color-indigo); }
+.pb-stat.zero { grid-column: 1 / -1; width: 60%; margin: 0 auto; position: relative; }
+.pb-stat.zero strong { color: var(--color-ink); }
+.pb-stat.zero::before { content: ""; position: absolute; left: 18%; right: 18%; top: -13px; height: 13px; border: 1px solid var(--color-connector); border-bottom: 0; }
+/* Channel card: every channel, no results */
+.pb-channels { display: flex; gap: 10px; margin-bottom: 12px; }
+.pb-channel { flex: 1; aspect-ratio: 1; max-width: 4.9em; border-radius: 6px; background: var(--color-white); box-shadow: 0 8px 13px rgba(0, 0, 0, 0.08); display: flex; align-items: center; justify-content: center; }
+.pb-down { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pb-down div { border: 1px solid var(--color-line-soft); border-radius: 6px; padding: 10px 12px; }
+.pb-down strong { display: block; margin-top: 4px; font-size: 1.55em; font-weight: 500; color: var(--color-ink); }
+/* Plays once when the section comes into view: the first line steps back,
+   the second rises in, "clarity" sharpens from a blur, then the cards rise one by one */
+.js .play-on-view .pb-old { color: var(--color-ink); transition: color .6s ease .1s; }
+.js .play-on-view.in .pb-old { color: var(--color-faded); }
+.js .play-on-view .pb-new, .js .play-on-view .pb-sub, .js .play-on-view .pb-card {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.2, 1.15, .4, 1);
+}
+.js .play-on-view .pb-mark { filter: blur(8px); opacity: 0; transition: filter .6s ease .55s, opacity .6s ease .55s; }
+.js .play-on-view.in .pb-mark { filter: none; opacity: 1; }
+.js .play-on-view.in .pb-new, .js .play-on-view.in .pb-sub, .js .play-on-view.in .pb-card { opacity: 1; transform: none; }
+.js .play-on-view .pb-new { transition-delay: .3s; }
+.js .play-on-view .pb-sub { transition-delay: .45s; }
+.js .play-on-view .pb-card:nth-child(1) { transition-delay: .55s; }
+.js .play-on-view .pb-card:nth-child(2) { transition-delay: .63s; }
+.js .play-on-view .pb-card:nth-child(3) { transition-delay: .71s; }
+.js .play-on-view .pb-card:nth-child(4) { transition-delay: .79s; }
+@media (max-width: 1100px) {
+  .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .problems-glow { left: -80%; width: 260%; bottom: -10%; }
+  .pb-cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .play-on-view .pb-old, .js .play-on-view .pb-new, .js .play-on-view .pb-sub, .js .play-on-view .pb-card, .js .play-on-view .pb-mark { transition: none; }
+}
+</style>

@@ -1,0 +1,17 @@
+---
+/** Small label with a gradient hairline border, shown above section headings. */
+interface Props {
+  text: string;
+  class?: string;
+}
+const { text, class: className } = Astro.props;
+---
+<p class:list={['eyebrow', className]}><span>{text}</span></p>
+
+<style is:global>
+.eyebrow { display: inline-block; padding: 1px; border-radius: 4px; background: linear-gradient(255deg, var(--color-gold) 0%, var(--color-blue-mid) 100%); }
+.eyebrow span { display: block; padding: 2px 6px; border-radius: 3px; background: var(--color-white); font-size: clamp(14px, 1.1vw, 20px); line-height: 1.5; color: var(--color-subtle); }
+@media (max-width: 960px) {
+  .eyebrow span { font-size: 14px; }
+}
+</style>

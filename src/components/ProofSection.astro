@@ -1,0 +1,15 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import TestimonialCard from './TestimonialCard.astro';
+---
+<section class="proof cv-auto" id="proof" aria-labelledby="proof-heading">
+  <SectionHeading eyebrow="Proof" id="proof-heading" title="What teams say about our research." />
+  <div class="quote-grid">
+    <TestimonialCard class="reveal" name="Talia" company="Integrated Retail" initials="IR" note="Target-market research prepared by Afeez">&ldquo;[Afeez&rsquo;s research documents] gave us a much clearer picture of our target market and how signal-based lead sourcing works.&rdquo;</TestimonialCard>
+  </div>
+</section>
+
+<style is:global>
+.proof { background: var(--color-section); padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+.quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: clamp(16px, 2vw, 40px); margin: var(--head-gap) 0 0; }
+</style>

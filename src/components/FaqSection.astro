@@ -1,0 +1,33 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import FaqItem from './FaqItem.astro';
+import { faqs } from '../data/faq';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+<section class="faq cv-auto" id="faq" aria-labelledby="faq-heading">
+  <SectionHeading eyebrow="Frequently Asked Questions" id="faq-heading" title="Common questions." />
+  <div class="faq-list reveal">
+    {faqs.map((f, i) => <FaqItem question={f.question} open={i === 0}>{f.answer}</FaqItem>)}
+  </div>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+</section>
+
+<style is:global>
+.faq { background: var(--color-section-alt); padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+.faq-list { margin-top: var(--head-gap); display: grid; gap: 6px; font-size: clamp(16px, 1.2vw, 23px); }
+</style>
+
+<script>
+/* One answer open at a time, for browsers without <details name> */
+const items = document.querySelectorAll<HTMLDetailsElement>('.faq-item');
+items.forEach((d) => {
+  d.addEventListener('toggle', () => {
+    if (d.open) items.forEach((o) => { if (o !== d) o.open = false; });
+  });
+});
+</script>

@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const {
+  title = 'gramscode — AI-Powered GTM for B2B Agencies',
+  description = 'gramscode builds the AI-powered outbound infrastructure that turns cold contacts into qualified pipeline. Email, LinkedIn, and calls.',
+  noindex = false,
+} = Astro.props;
+const ogImage = new URL('/og-image.png', Astro.site ?? Astro.url).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex, nofollow">}
+<link href="/gramscode-mark-light.svg" rel="icon" media="(prefers-color-scheme: light)">
+<link href="/gramscode-mark-dark.svg" rel="icon" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+<script is:inline>document.documentElement.className += ' js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<slot />
+
+<script>
+/* Sections rise into view the first time they appear on screen */
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reveals = document.querySelectorAll('.reveal, .play-on-view, .reveal-group');
+if (still || !('IntersectionObserver' in window)) {
+  reveals.forEach((el) => el.classList.add('in'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+  reveals.forEach((el) => io.observe(el));
+}
+
+/* Pause the logo and tag marquees while they are off-screen */
+if ('IntersectionObserver' in window) {
+  const mq = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting));
+  });
+  document.querySelectorAll('.ticker, .proc-chips').forEach((el) => mq.observe(el));
+}
+</script>
+</body>
+</html>

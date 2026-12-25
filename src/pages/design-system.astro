@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import globalCss from '../styles/global.css?raw';
+import ColorSwatch from '../components/design-system/ColorSwatch.astro';
+import TypeSpecimen from '../components/design-system/TypeSpecimen.astro';
+import ComponentEntry from '../components/design-system/ComponentEntry.astro';
+import { CAL_URL } from '../data/site';
+
+import Button from '../components/Button.astro';
+import OutlineButton from '../components/OutlineButton.astro';
+import TextLink from '../components/TextLink.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Logo from '../components/Logo.astro';
+import LogoMark from '../components/LogoMark.astro';
+import GradientPanel from '../components/GradientPanel.astro';
+import MockCard from '../components/MockCard.astro';
+import ToolTile from '../components/ToolTile.astro';
+import InitialsAvatar from '../components/InitialsAvatar.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import PointCard from '../components/PointCard.astro';
+import FaqItem from '../components/FaqItem.astro';
+
+import SiteHeader from '../components/SiteHeader.astro';
+import HeroSection from '../components/HeroSection.astro';
+import TechStackSection from '../components/TechStackSection.astro';
+import ProblemSection from '../components/ProblemSection.astro';
+import HowItWorksSection from '../components/HowItWorksSection.astro';
+import CaseStudiesSection from '../components/CaseStudiesSection.astro';
+import PointOfViewSection from '../components/PointOfViewSection.astro';
+import PipelineCalculatorSection from '../components/PipelineCalculatorSection.astro';
+import ProofSection from '../components/ProofSection.astro';
+import WhyUsSection from '../components/WhyUsSection.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import FounderSection from '../components/FounderSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+
+import clayLogo from '../assets/images/tools/clay.png';
+import smartleadLogo from '../assets/images/tools/smartlead.webp';
+
+// Colors come straight from the @theme block, so this page can never drift from it.
+const themeBlock = globalCss.match(/@theme[^{]*\{([\s\S]*?)\n\}/)?.[1] ?? '';
+const colors = [...themeBlock.matchAll(/--color-([a-z-]+):\s*([^;]+);/g)].map(([, token, value]) => ({ token, value: value.trim() }));
+
+const sections = [
+  { name: 'SiteHeader', C: SiteHeader },
+  { name: 'HeroSection', C: HeroSection },
+  { name: 'TechStackSection', C: TechStackSection },
+  { name: 'ProblemSection', C: ProblemSection },
+  { name: 'HowItWorksSection', C: HowItWorksSection },
+  { name: 'CaseStudiesSection', C: CaseStudiesSection },
+  { name: 'PointOfViewSection', C: PointOfViewSection },
+  { name: 'PipelineCalculatorSection', C: PipelineCalculatorSection },
+  { name: 'ProofSection', C: ProofSection },
+  { name: 'WhyUsSection', C: WhyUsSection },
+  { name: 'ProcessSection', C: ProcessSection },
+  { name: 'ServicesSection', C: ServicesSection },
+  { name: 'FounderSection', C: FounderSection },
+  { name: 'FaqSection', C: FaqSection },
+];
+const path = (name: string) => `src/components/${name}.astro`;
+---
+<BaseLayout title="Design System · gramscode" description="Component inventory and brand reference." noindex>
+  <main id="main" class="px-[var(--edge)] py-16 text-ink">
+    <header class="mb-16">
+      <h1>Design System</h1>
+      <p class="m-0 text-h4 text-subtle">Component inventory and brand reference</p>
+    </header>
+
+    <section class="mb-20" aria-labelledby="ds-colors">
+      <div class="mb-8"><h2 id="ds-colors">Colors</h2></div>
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-4">
+        {colors.map((c) => <ColorSwatch token={c.token} value={c.value} />)}
+      </div>
+    </section>
+
+    <section class="mb-20" aria-labelledby="ds-type">
+      <div class="mb-8"><h2 id="ds-type">Typography</h2></div>
+      <p class="mt-0 mb-4 text-subtle">Geist (self-hosted, variable), weights 400, 500 and 600. Sizes scale with the screen width.</p>
+      <TypeSpecimen label="h1" spec="text-h1 · 500 · −0.03em"><p class="m-0 text-h1 font-medium tracking-[-0.03em]">Fill your B2B pipeline with qualified meetings.</p></TypeSpecimen>
+      <TypeSpecimen label="h2" spec="text-h2 · 500 · −0.03em"><p class="m-0 text-h2 font-medium tracking-[-0.03em]">Built on the tools your buyers already respect.</p></TypeSpecimen>
+      <TypeSpecimen label="h3" spec="text-h3 · 500 · −0.02em"><p class="m-0 text-h3 font-medium tracking-[-0.02em]">Know exactly who to reach before you reach anyone.</p></TypeSpecimen>
+      <TypeSpecimen label="h4" spec="text-h4 · 500"><p class="m-0 text-h4 font-medium">Reaching everyone. Converting no one.</p></TypeSpecimen>
+      <TypeSpecimen label="Body" spec="text-body · 400 · text-text"><p class="m-0 max-w-[68ch] text-body text-text">Before you sign anything, we test outbound on one segment of your market. You see real replies from real buyers.</p></TypeSpecimen>
+      <TypeSpecimen label="Small / caption" spec="text-small · 400 · text-muted"><p class="m-0 text-small text-muted">Total outbound touches across email, LinkedIn and calls.</p></TypeSpecimen>
+    </section>
+
+    <section class="mb-20" aria-labelledby="ds-components">
+      <div class="mb-8"><h2 id="ds-components">Components</h2></div>
+
+      <h3 class="mt-0 mb-6 text-h3 font-medium">Atoms</h3>
+      <ComponentEntry name="Button" path={path('Button')}>
+        <div class="flex flex-wrap items-center gap-6">
+          <Button href={CAL_URL}>Book a strategy call</Button>
+          <Button href={CAL_URL} size="sm">Small button</Button>
+          <Button href={CAL_URL} arrow={false}>No arrow</Button>
+        </div>
+      </ComponentEntry>
+      <ComponentEntry name="OutlineButton" path={path('OutlineButton')} surface="white"><OutlineButton href={CAL_URL}>Book a Call</OutlineButton></ComponentEntry>
+      <ComponentEntry name="TextLink" path={path('TextLink')}><TextLink href={CAL_URL}>Or book a strategy call</TextLink></ComponentEntry>
+      <ComponentEntry name="Eyebrow" path={path('Eyebrow')}><Eyebrow text="Section label" class="m-0" /></ComponentEntry>
+      <ComponentEntry name="SectionHeading" path={path('SectionHeading')}><SectionHeading eyebrow="Section label" id="ds-heading-demo" title="A section heading goes here." /></ComponentEntry>
+      <ComponentEntry name="Logo" path={path('Logo')} surface="white"><Logo /></ComponentEntry>
+      <ComponentEntry name="LogoMark" path={path('LogoMark')} surface="white"><div class="flex items-end gap-4"><LogoMark size={20} /><LogoMark size={30} /><LogoMark size={48} /></div></ComponentEntry>
+      <ComponentEntry name="GradientPanel + MockCard" path={`${path('GradientPanel')}, ${path('MockCard')}`} surface="white">
+        <GradientPanel>
+          <MockCard tag="Card label">
+            <div class="mock-kpis"><div><strong>00</strong>First metric</div><div><strong>00</strong>Second metric</div></div>
+          </MockCard>
+        </GradientPanel>
+      </ComponentEntry>
+      <ComponentEntry name="ToolTile" path={path('ToolTile')}>
+        <ul class="m-0 flex list-none gap-4 p-0">
+          <ToolTile image={clayLogo} alt="Clay" />
+          <ToolTile image={smartleadLogo} alt="Smartlead" wide />
+        </ul>
+      </ComponentEntry>
+      <ComponentEntry name="InitialsAvatar" path={path('InitialsAvatar')}><div class="text-body"><InitialsAvatar initials="AB" /></div></ComponentEntry>
+      <ComponentEntry name="TestimonialCard" path={path('TestimonialCard')}>
+        <TestimonialCard name="First name" company="Company" initials="AB" note="Optional note under the quote">Placeholder quote. Only publish quotes the client has approved.</TestimonialCard>
+      </ComponentEntry>
+      <ComponentEntry name="PointCard" path={path('PointCard')}>
+        <div class="max-w-md">
+          <PointCard title="A short point">
+            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
+            One or two sentences that explain the point.
+          </PointCard>
+        </div>
+      </ComponentEntry>
+      <ComponentEntry name="FaqItem" path={path('FaqItem')}>
+        <div class="text-body">
+          <FaqItem question="A question visitors ask?" open>The answer, in a sentence or two.</FaqItem>
+          <FaqItem question="Another question?">Another answer.</FaqItem>
+        </div>
+      </ComponentEntry>
+
+      <h3 class="mt-16 mb-6 text-h3 font-medium">Sections</h3>
+      {sections.map(({ name, C }) => (
+        <ComponentEntry name={name} path={path(name)} surface="none">
+          {name === 'SiteHeader' ? <div class="relative h-36 bg-section"><C /></div> : <C />}
+        </ComponentEntry>
+      ))}
+    </section>
+  </main>
+</BaseLayout>

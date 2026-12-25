@@ -1,0 +1,16 @@
+---
+/* Internal to /design-system: one color token. */
+interface Props {
+  token: string;
+  value: string;
+}
+const { token, value } = Astro.props;
+---
+<div class="overflow-hidden rounded-xl border border-line bg-white">
+  <div class="h-20 border-b border-line-soft" style={`background: var(--color-${token})`}></div>
+  <div class="p-3 text-sm leading-snug">
+    <p class="m-0 font-medium text-ink">{token}</p>
+    <p class="m-0 text-muted"><code>bg-{token}</code> · <code>text-{token}</code></p>
+    <p class="m-0 text-muted"><code>{value}</code></p>
+  </div>
+</div>

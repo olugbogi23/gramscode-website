@@ -1,0 +1,24 @@
+---
+/** Centred eyebrow + h2 used at the top of every section. Extra content (a subtitle) goes in the slot. */
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  id: string;
+}
+const { eyebrow, title, id } = Astro.props;
+---
+<div class="section-head reveal">
+  <Eyebrow text={eyebrow} />
+  <h2 id={id}>{title}</h2>
+  <slot />
+</div>
+
+<style is:global>
+.section-head .eyebrow { margin: 0; }
+.section-head { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: min(100%, 80vw); margin: 0 auto; text-align: center; }
+@media (max-width: 960px) {
+  .section-head { max-width: 100%; }
+}
+</style>

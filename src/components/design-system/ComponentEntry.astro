@@ -1,0 +1,15 @@
+---
+/* Internal to /design-system: frames one component with its name and file path. */
+interface Props {
+  name: string;
+  path: string;
+  surface?: 'section' | 'white' | 'none';
+}
+const { name, path, surface = 'section' } = Astro.props;
+---
+<div class="mb-10">
+  <div class:list={['rounded-2xl', { 'bg-section p-8': surface === 'section', 'border border-line bg-white p-8': surface === 'white', 'overflow-hidden rounded-2xl border border-line': surface === 'none' }]}>
+    <slot />
+  </div>
+  <p class="mt-3 mb-0 text-sm text-muted"><code class="font-medium text-ink">{name}</code> · <code>{path}</code></p>
+</div>

@@ -1,0 +1,18 @@
+---
+/** Mark + wordmark, linking home. */
+import LogoMark from './LogoMark.astro';
+
+interface Props {
+  href?: string;
+}
+const { href = '/' } = Astro.props;
+---
+<a class="logo" href={href} aria-label="gramscode home">
+  <LogoMark size={30} />
+  <span>gramscode</span>
+</a>
+
+<style is:global>
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--color-ink); }
+.logo span { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+</style>

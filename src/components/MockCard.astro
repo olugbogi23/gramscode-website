@@ -1,0 +1,46 @@
+---
+/** White product-style card that sits on a GradientPanel. Its child classes (mock-person, mock-steps, mock-kpis …) are styled here. */
+interface Props {
+  tag?: string;
+  style?: string;
+}
+const { tag, style } = Astro.props;
+---
+<div class="mock" style={style}>
+  {tag && <span class="mock-tag">{tag}</span>}
+  <slot />
+</div>
+
+<style is:global>
+.mock {
+  width: 100%; max-width: 30em; background: var(--color-white); border-radius: 10px; padding: 1.4em;
+  box-shadow: 0 20px 40px rgba(8, 20, 57, .18); font-size: clamp(13px, .95vw, 18px); color: var(--color-subtle);
+}
+.mock-tag { display: inline-block; margin-bottom: 1em; padding: .15em .55em; border-radius: 4px; background: var(--color-fill); font-size: .85em; color: var(--color-muted); }
+.mock-person { display: flex; gap: .9em; align-items: center; padding-bottom: 1em; border-bottom: 1px solid var(--color-line-soft); }
+.mock-avatar { flex: none; width: 3.4em; height: 3.4em; border-radius: 50%; background: var(--color-indigo-tint); display: flex; align-items: center; justify-content: center; }
+.mock-person b, .mock-line b { display: block; font-weight: 500; color: var(--color-ink); font-size: 1.1em; }
+.mock-chips { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .5em; }
+.mock-chips span { padding: .1em .45em; border-radius: 3px; background: var(--color-fill); border: 1px solid var(--color-chip-border); font-size: .85em; }
+.mock-chips.good span { background: var(--color-success-soft); border-color: var(--color-success-line); color: var(--color-success-deep); }
+.mock-checks { list-style: none; margin: 1em 0; padding: 0; display: grid; gap: .7em; }
+.mock-checks li { display: flex; justify-content: space-between; align-items: center; color: var(--color-ink); font-size: 1.05em; }
+.mock-checks li::after { content: ""; width: 1.1em; height: 1.1em; border-radius: 3px; background: var(--color-success) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
+.mock-btn { display: inline-flex; align-items: center; gap: .5em; margin-top: 1.2em; padding: .6em 1em; border-radius: 4px; background: var(--color-navy); color: var(--color-white); font-weight: 500; }
+.mock-mail-head { padding-bottom: .8em; border-bottom: 1px solid var(--color-line-soft); }
+.mock-mail-head b { color: var(--color-ink); font-weight: 500; }
+.mock-mail-body { padding-top: .8em; line-height: 1.55; }
+.mock-mail-body mark { background: var(--color-indigo-soft); color: var(--color-indigo-deep); border-radius: 3px; padding: 0 .2em; }
+.mock-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .8em; }
+.mock-steps li { display: flex; align-items: center; gap: .8em; padding: .7em .8em; border-radius: 6px; border: 1px solid var(--color-line-soft); }
+.mock-steps .ic { flex: none; width: 2.2em; height: 2.2em; border-radius: 6px; background: var(--color-indigo-soft); display: flex; align-items: center; justify-content: center; }
+.mock-steps em { margin-left: auto; font-style: normal; font-size: .85em; padding: .1em .5em; border-radius: 3px; background: var(--color-fill); }
+.mock-steps em.ok { background: var(--color-success-soft); color: var(--color-success-deep); }
+.mock-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; }
+.mock-kpis div { background: var(--color-fill); border-radius: 6px; padding: .8em; }
+.mock-kpis strong { display: block; font-size: 1.8em; font-weight: 500; color: var(--color-indigo); }
+.mock-bars { display: flex; align-items: flex-end; gap: .6em; height: 7em; margin-top: 1.2em; padding-top: .6em; border-top: 1px solid var(--color-line-soft); }
+.mock-bars span { flex: 1; border-radius: 4px 4px 0 0; background: var(--color-indigo-bar); }
+.mock-bars span.hi { background: var(--color-indigo); }
+.mock-note { display: flex; justify-content: space-between; margin-top: .5em; font-size: .85em; color: var(--color-muted); }
+</style>

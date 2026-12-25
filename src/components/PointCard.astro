@@ -1,0 +1,20 @@
+---
+/** Gradient-framed card with an icon, a short title and one paragraph. */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<article class="truth"><div>
+  <slot name="icon" />
+  <h3>{title}</h3>
+  <p><slot /></p>
+</div></article>
+
+<style is:global>
+.truth { padding: 3px; border-radius: 14px; background: linear-gradient(20deg, var(--color-blue) 0%, var(--color-mist) 45%, var(--color-gold) 100%); }
+.truth > div { height: 100%; background: var(--color-white); border-radius: 11px; padding: clamp(24px, 2.3vw, 44px); font-size: clamp(15px, 1.1vw, 21px); }
+.truth svg { width: 2.4em; height: 2.4em; color: var(--color-indigo); }
+.truth h3 { margin: 1.3em 0 .45em; font-size: 1.4em; font-weight: 500; letter-spacing: -0.015em; color: var(--color-ink); line-height: 1.25; }
+.truth p { margin: 0; line-height: 1.6; color: var(--color-text); }
+</style>

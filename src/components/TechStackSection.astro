@@ -1,0 +1,89 @@
+---
+import clay from '../assets/images/tools/clay.png';
+import apollo from '../assets/images/tools/apollo.png';
+import smartlead from '../assets/images/tools/smartlead.webp';
+import instantly from '../assets/images/tools/instantly.svg';
+import plusvibe from '../assets/images/tools/plusvibe.svg';
+import hubspot from '../assets/images/tools/hubspot.png';
+import lemlist from '../assets/images/tools/lemlist.avif';
+import openai from '../assets/images/tools/openai.png';
+import anthropic from '../assets/images/tools/anthropic.png';
+import xai from '../assets/images/tools/xai.png';
+import zoominfo from '../assets/images/tools/zoominfo.png';
+import outreach from '../assets/images/tools/outreach.png';
+import notion from '../assets/images/tools/notion.svg';
+import overloop from '../assets/images/tools/overloop.png';
+import SectionHeading from './SectionHeading.astro';
+import ToolTile from './ToolTile.astro';
+---
+<section class="stack" id="tech-stack" aria-labelledby="stack-heading">
+  <SectionHeading eyebrow="Tech Stack" id="stack-heading" title="Built on the tools your buyers already respect." />
+  <div class="ticker reveal">
+    <div class="ticker-row">
+      <ul class="ticker-track">
+        <ToolTile image={clay} alt="Clay" />
+        <ToolTile image={apollo} alt="Apollo" />
+        <ToolTile image={smartlead} alt="Smartlead" wide />
+        <ToolTile image={instantly} alt="Instantly" wide />
+        <ToolTile image={plusvibe} alt="PlusVibe" wide />
+        <ToolTile image={hubspot} alt="HubSpot" />
+        <ToolTile image={lemlist} alt="lemlist" wide />
+      </ul>
+    </div>
+    <div class="ticker-row alt">
+      <ul class="ticker-track">
+        <ToolTile image={openai} alt="OpenAI" />
+        <ToolTile image={anthropic} alt="Anthropic" />
+        <ToolTile image={xai} alt="xAI" />
+        <ToolTile image={zoominfo} alt="ZoomInfo" />
+        <ToolTile image={outreach} alt="Outreach" />
+        <ToolTile image={notion} alt="Notion" scale={0.48} />
+        <ToolTile image={overloop} alt="Overloop" />
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.stack { background: var(--color-section); padding: clamp(16px, 1.6vw, 32px) var(--edge) clamp(40px, 3.6vw, 72px); overflow: hidden; }
+.ticker {
+  margin: clamp(24px, 2.4vw, 48px) calc(10vw - var(--edge)) 0; display: flex; flex-direction: column; gap: 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+.ticker-row { padding: 16px 0; overflow: hidden; background: linear-gradient(270deg, transparent 0%, var(--color-gold) 20%, var(--color-mist) 45%, var(--color-blue) 75%, transparent 100%); }
+.ticker-row.alt { background: linear-gradient(90deg, transparent 0%, var(--color-gold) 20%, var(--color-mist) 45%, var(--color-blue) 75%, transparent 100%); }
+.ticker-track { display: flex; gap: clamp(16px, 1.7vw, 32px); width: max-content; list-style: none; margin: 0 auto; padding: 0 12px; }
+.ticker-track.moving { margin: 0; animation: slide-left 45s linear infinite; }
+.ticker-row.alt .ticker-track.moving { animation-name: slide-right; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@media (max-width: 960px) {
+  .ticker { gap: 12px; margin-left: 0; margin-right: 0; }
+  .ticker-row { padding: 12px 0; }
+  .ticker-track { gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track.moving { animation: none; }
+}
+.off .ticker-track { animation-play-state: paused; }
+</style>
+
+<script>
+/* Repeat each row's logos so the slide loops with no gap. The copies are hidden from screen readers. */
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!still) {
+  document.querySelectorAll<HTMLElement>('.ticker-track').forEach((track) => {
+    const items = Array.from(track.children);
+    for (let i = 0; i < 3; i++) {
+      items.forEach((li) => {
+        const copy = li.cloneNode(true) as HTMLElement;
+        copy.setAttribute('aria-hidden', 'true');
+        const img = copy.querySelector('img');
+        if (img) img.alt = '';
+        track.appendChild(copy);
+      });
+    }
+    track.classList.add('moving');
+  });
+}
+</script>

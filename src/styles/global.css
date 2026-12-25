@@ -1,0 +1,149 @@
+/*
+  gramscode global styles.
+  Tailwind's theme and utilities are imported without its preflight reset, so the
+  homepage keeps the browser defaults it was designed on. Every color, font and type
+  size is a token in the @theme block below; read docs/brand-guide.md before changing one.
+*/
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("../");
+@import "@fontsource-variable/geist";
+
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
+
+  /* Text */
+  --color-ink: #111111;
+  --color-text: #374151;
+  --color-subtle: #4b5563;
+  --color-muted: #6b7280;
+  --color-faded: #9ca3af;
+
+  /* Navy and blue */
+  --color-navy: #081439;
+  --color-navy-hover: #0d1f57;
+  --color-blue: #1374ff;
+  --color-blue-mid: #4a7eff;
+
+  /* Brand accents (the gradient stops) */
+  --color-gold: #f5c240;
+  --color-mist: #cbdcec;
+  --color-sky: #8fb6f5;
+
+  /* Indigo: step labels, icons, highlights */
+  --color-indigo: #5b6cf9;
+  --color-indigo-deep: #4554e8;
+  --color-indigo-soft: #edefff;
+  --color-indigo-tint: #e1e7fa;
+  --color-indigo-bar: #c5cdf9;
+  --color-indigo-muted: #8fa2f5;
+
+  /* Surfaces */
+  --color-white: #ffffff;
+  --color-section: #f1f2f6;
+  --color-section-alt: #e9ebf0;
+  --color-fill: #f1f3f8;
+  --color-fill-soft: #f6f7fa;
+
+  /* Lines and borders */
+  --color-hairline: rgb(17 17 17 / 0.08);
+  --color-line-soft: #e8ebf0;
+  --color-line: #dfe3ea;
+  --color-line-card: #e3e6ec;
+  --color-chip-border: #dde0e8;
+  --color-tab: #e1e4ec;
+  --color-case-wrap: #dde1e8;
+  --color-connector: #c5c9d4;
+
+  /* Status */
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+  --color-success: #16a34a;
+  --color-success-deep: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-success-line: #bbf7d0;
+
+  /* One-off accents */
+  --color-linkedin: #0a66c2;
+  --color-tag-gold: #f5d27a;
+  --color-tag-blue: #b9cff5;
+  --color-wordmark-gold: #b8a46a;
+
+  /* Font: Geist, self-hosted through @fontsource-variable */
+  --font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Type scale: fluid between phone and large desktop */
+  --text-h1: clamp(2.5rem, 3.7vw, 5.5rem);
+  --text-h1--line-height: 1.15;
+  --text-h2: clamp(1.75rem, 3.1vw, 4rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.5rem, 2.3vw, 2.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h4: clamp(1.0625rem, 1.3vw, 1.625rem);
+  --text-h4--line-height: 1.35;
+  --text-body: clamp(1rem, 1.2vw, 1.5rem);
+  --text-body--line-height: 1.6;
+  --text-small: clamp(0.875rem, 1vw, 1.1875rem);
+  --text-small--line-height: 1.5;
+
+  --shadow-nav: 0 6px 12.6px rgb(196 200 212 / 0.5);
+  --shadow-card: 0 20px 40px rgb(8 20 57 / 0.18);
+}
+
+:root {
+  --brand-gradient: linear-gradient(255deg, var(--color-gold) 0%, var(--color-mist) 64.8%, var(--color-blue) 100%);
+  --max: 1240px;
+  --edge: calc(16px + 5vw);               /* lines up with the hero text */
+  --section-y: clamp(64px, 6.5vw, 128px); /* top and bottom space of each section */
+  --head-gap: clamp(32px, 3.4vw, 64px);   /* heading to content */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img, svg { display: block; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 100; background: var(--color-white); padding: 8px 12px; border-radius: 6px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+
+h1 {
+  margin: 0 0 24px;
+  font-size: var(--text-h1); font-weight: 500; line-height: var(--text-h1--line-height); letter-spacing: -0.03em; color: var(--color-ink);
+}
+h2 { margin: 0; font-size: var(--text-h2); font-weight: 500; line-height: var(--text-h2--line-height); letter-spacing: -0.03em; color: var(--color-ink); text-wrap: balance; }
+
+/* Button row shared by Services, Founder and the calculator */
+.offer-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: auto; }
+
+/* Motion shared across sections */
+@keyframes drop-in { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes slide-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, 1.15, .4, 1); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* Speed: heavy below-fold sections are not rendered until scrolled near */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+
+/* Polish */
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; border-radius: 4px; }
+p, li { text-wrap: pretty; }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 960px) {
+  :root { --edge: 28px; --section-y: 56px; --head-gap: 32px; }
+  .wrap { padding: 0 20px; }
+  h1 { font-size: 2.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}

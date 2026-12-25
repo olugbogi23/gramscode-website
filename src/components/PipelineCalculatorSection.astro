@@ -1,0 +1,122 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import { CAL_URL } from '../data/site';
+---
+<section class="calc" id="pipeline-gap" aria-labelledby="calc-heading">
+  <SectionHeading eyebrow="The Real Cost" id="calc-heading" title="Your pipeline gap, in plain numbers.">
+    <p class="calc-sub">Enter your own numbers to see what the gap between your current reply rate and your target is worth each month.</p>
+  </SectionHeading>
+  <div class="calc-card reveal">
+    <form class="calc-inner" id="calc-form" novalidate>
+      <div class="calc-fields">
+        <div class="calc-field">
+          <label for="calc-contacts">Contacts reached per month</label>
+          <div class="calc-input"><input id="calc-contacts" type="number" inputmode="decimal" min="0" step="50" value="1000"></div>
+          <small>Total outbound touches across email, LinkedIn and calls.</small>
+        </div>
+        <div class="calc-pair">
+        <div class="calc-field">
+          <label for="calc-rate">Current positive reply rate</label>
+          <div class="calc-input"><input id="calc-rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="1.5"><span>%</span></div>
+          <small>Genuine interest only, not auto-replies.</small>
+        </div>
+        <div class="calc-field">
+          <label for="calc-target">Reply rate you are aiming for</label>
+          <div class="calc-input"><input id="calc-target" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="3"><span>%</span></div>
+          <small>Your own target.</small>
+        </div>
+        </div>
+        <div class="calc-field">
+          <label for="calc-deal">Average deal value</label>
+          <div class="calc-input"><select id="calc-currency" aria-label="Currency"><option value="GBP">&pound;</option><option value="USD">$</option><option value="EUR">&euro;</option></select><input id="calc-deal" type="number" inputmode="decimal" min="0" step="100" value="8000"></div>
+          <small>Average contract value, or monthly retainer, per new client.</small>
+        </div>
+        <div class="calc-pair">
+        <div class="calc-field">
+          <label for="calc-meet">Replies that become meetings</label>
+          <div class="calc-input"><input id="calc-meet" type="number" inputmode="decimal" min="0" max="100" step="1" value="40"><span>%</span></div>
+          <small>Change to match your numbers.</small>
+        </div>
+        <div class="calc-field">
+          <label for="calc-close">Meetings that become deals</label>
+          <div class="calc-input"><input id="calc-close" type="number" inputmode="decimal" min="0" max="100" step="1" value="25"><span>%</span></div>
+          <small>Change to match your numbers.</small>
+        </div>
+        </div>
+        <p class="calc-assume">Every number here is yours to change. Nothing is sent anywhere; the sums run in your browser.</p>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="calc-row"><p class="calc-label">Meetings you book now</p><p class="calc-num" id="calc-now">6 per month</p><p class="calc-note">At your current reply rate</p></div>
+        <div class="calc-row target"><p class="calc-label">Meetings at your target rate</p><p class="calc-num" id="calc-goal">12 per month</p><p class="calc-note" id="calc-goal-note">At a 3% reply rate</p></div>
+        <div class="calc-gap" id="calc-gap-box"><p class="calc-label">Pipeline you are missing</p><p class="calc-num" id="calc-gap">&pound;12,000 / month</p><p class="calc-note">Extra deals per month at your target rate, times your deal value</p></div>
+        <div class="offer-ctas calc-cta">
+          <Button href={CAL_URL}>Talk through your numbers</Button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style is:global>
+.calc { background: var(--color-section-alt); padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+.calc-sub { margin: .9em 0 0; font-size: clamp(16px, 1.2vw, 23px); color: var(--color-subtle); text-align: center; text-wrap: balance; }
+.calc-card { margin-top: var(--head-gap); padding: 6px; border-radius: 16px; background: linear-gradient(80deg, var(--color-blue) 0%, var(--color-mist) 50%, var(--color-gold) 100%); }
+.calc-inner { background: var(--color-white); border-radius: 11px; padding: clamp(22px, 2.4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 72px); font-size: clamp(15px, 1.05vw, 20px); }
+.calc-fields { display: grid; gap: 1.3em; align-content: start; }
+.calc-field label { display: block; color: var(--color-ink); font-weight: 500; margin-bottom: .45em; }
+.calc-input { display: flex; align-items: center; gap: .4em; border: 1px solid var(--color-line); border-radius: 8px; padding: 0 .9em; background: var(--color-white); transition: border-color .2s, box-shadow .2s; }
+.calc-input:focus-within { border-color: var(--color-blue); box-shadow: 0 0 0 3px rgba(19, 116, 255, .15); }
+.calc-input span, .calc-input select { color: var(--color-muted); }
+.calc-input select { border: 0; background: transparent; font: inherit; padding: .7em 0; cursor: pointer; }
+.calc-input input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; color: var(--color-ink); padding: .75em 0; background: transparent; }
+.calc-field small { display: block; margin-top: .4em; color: var(--color-muted); font-size: .8em; line-height: 1.45; }
+.calc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.calc-assume { margin: 0; padding-top: 1.1em; border-top: 1px dashed var(--color-line); color: var(--color-muted); font-size: .85em; }
+.calc-out { display: flex; flex-direction: column; }
+.calc-row { padding: 1.1em 0; border-bottom: 1px solid var(--color-line-soft); }
+.calc-row:first-child { padding-top: 0; }
+.calc-row p { margin: 0; }
+.calc-label { font-size: .95em; color: var(--color-subtle); font-weight: 500; }
+.calc-num { margin: .25em 0 .15em !important; font-size: 1.6em; font-weight: 600; color: var(--color-text); letter-spacing: -0.015em; }
+.calc-row.target .calc-num { color: var(--color-indigo); }
+.calc-note { color: var(--color-muted); font-size: .9em; }
+.calc-gap { margin-top: 1.4em; padding: 1.2em 1.4em; border-radius: 8px; background: var(--color-danger-soft); border-left: 3px solid var(--color-danger); }
+.calc-gap .calc-num { color: var(--color-danger); font-size: 1.9em; }
+.calc-gap.none { background: var(--color-success-soft); border-left-color: var(--color-success); }
+.calc-gap.none .calc-num { color: var(--color-success-deep); }
+.calc-cta { margin-top: 1.6em; }
+.calc-input input:focus-visible, .calc-input select:focus-visible { outline: 0; }
+@media (max-width: 960px) {
+  .calc-inner { grid-template-columns: 1fr; }
+}
+</style>
+
+<script>
+/* Pipeline-gap calculator: the visitor's own numbers only, nothing leaves the browser */
+const form = document.getElementById('calc-form');
+if (form) {
+  const field = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement;
+  const num = (id: string) => { const v = parseFloat(field(id).value); return isFinite(v) && v > 0 ? v : 0; };
+  const pct = (id: string) => Math.min(num(id), 100) / 100;
+  const out = (id: string, text: string) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  const calc = () => {
+    const contacts = num('calc-contacts'), meet = pct('calc-meet'), close = pct('calc-close'), deal = num('calc-deal');
+    const rateNow = pct('calc-rate'), rateGoal = pct('calc-target');
+    const now = contacts * rateNow * meet, goal = contacts * rateGoal * meet;
+    const gap = Math.max(goal - now, 0) * close * deal;
+    const cur = field('calc-currency').value;
+    const money = new Intl.NumberFormat(cur === 'GBP' ? 'en-GB' : cur === 'EUR' ? 'en-IE' : 'en-US', { style: 'currency', currency: cur, maximumFractionDigits: 0 });
+    const perMonth = (x: number) => { const r = Math.round(x * 10) / 10; return (r % 1 ? r.toFixed(1) : r) + ' per month'; };
+    out('calc-now', perMonth(now));
+    out('calc-goal', perMonth(goal));
+    out('calc-goal-note', 'At a ' + (rateGoal * 100).toLocaleString('en-GB', { maximumFractionDigits: 2 }) + '% reply rate');
+    out('calc-gap', money.format(gap) + ' / month');
+    document.getElementById('calc-gap-box')?.classList.toggle('none', gap === 0);
+  };
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('input', calc);
+  form.addEventListener('change', calc);
+  calc();
+}
+</script>

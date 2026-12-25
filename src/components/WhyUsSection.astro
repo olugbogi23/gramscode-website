@@ -1,0 +1,55 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import { CAL_URL } from '../data/site';
+---
+<section class="why cv-auto" id="why-us" aria-labelledby="why-heading">
+  <SectionHeading eyebrow="Why Us?" id="why-heading" title="The difference is in how the work is done." />
+  <div class="why-grid reveal">
+    <div class="why-col them">
+      <h3>Most agencies</h3>
+      <ul aria-label="Most agencies">
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Buy contact data before checking the company is a fit.</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Treat any signal as a reason to send an email.</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Let automation send messages nobody has reviewed.</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Report on emails sent and open rates.</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Ask you to sign up before you have seen it work.</span></li>
+      </ul>
+    </div>
+    <div class="why-col us">
+      <h3><span>gramscode</span></h3>
+      <ul aria-label="gramscode">
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Qualify every company before paying for contact data.</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Check that a signal is recent and relevant before it earns a message.</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>A person approves every campaign before anything is sent.</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Report on replies and meetings booked.</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg><span>Start with a free test campaign, so you see it work first.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="why-cta reveal">
+    <Button href={CAL_URL}>Apply for a free test campaign</Button>
+  </div>
+</section>
+
+<style is:global>
+.why { background: var(--color-section-alt); padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 32px); margin-top: var(--head-gap); font-size: clamp(15px, 1.15vw, 22px); }
+.why-col { padding: 6px; border-radius: 14px; display: flex; flex-direction: column; gap: 6px; }
+.why-col.them { background: var(--color-fill-soft); border: 1px solid var(--color-line); }
+.why-col.us { background: linear-gradient(20deg, var(--color-blue) 0%, var(--color-mist) 50%, var(--color-gold) 100%); }
+.why-col > * { background: var(--color-white); border-radius: 9px; }
+.why-col h3 { margin: 0; padding: .8em 1em; text-align: center; font-size: 1.15em; font-weight: 500; color: var(--color-ink); }
+.why-col.us h3 span { background: linear-gradient(90deg, var(--color-wordmark-gold) 0%, var(--color-blue) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+.why-col ul { flex: 1; list-style: none; margin: 0; padding: 1.5em clamp(18px, 2vw, 40px); display: grid; gap: 1.05em; align-content: start; }
+.why-col li { display: flex; gap: .7em; line-height: 1.45; }
+.why-col li svg { flex: none; width: 1.05em; height: 1.05em; margin-top: .2em; }
+.why-col.them li { color: var(--color-subtle); }
+.why-col.them li svg { color: var(--color-danger); }
+.why-col.us li { color: var(--color-ink); }
+.why-col.us li svg { color: var(--color-indigo); }
+.why-cta { display: flex; justify-content: center; margin-top: clamp(28px, 2.6vw, 52px); }
+@media (max-width: 960px) {
+  .why-grid { grid-template-columns: 1fr; }
+}
+</style>

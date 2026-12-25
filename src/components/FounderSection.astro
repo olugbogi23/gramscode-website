@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import founderPhoto from '../assets/images/gc-founder-afeez.jpg';
+import { LINKEDIN_URL } from '../data/site';
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import TextLink from './TextLink.astro';
+import { CAL_URL } from '../data/site';
+---
+<section class="founder cv-auto" id="founder" aria-labelledby="founder-heading">
+  <SectionHeading eyebrow="Founder" id="founder-heading" title="Meet the person behind gramscode." />
+  <div class="founder-grid">
+    <figure class="founder-photo reveal">
+      <div>
+        <Image src={founderPhoto} width={720} height={720} widths={[420, 720]} sizes="(max-width: 960px) min(420px, 100vw), 30vw" quality={80} alt="Afeez, founder of gramscode, smiling in a portrait photo" loading="lazy" decoding="async" />
+      </div>
+    </figure>
+    <div class="founder-text reveal">
+      <p class="founder-name">Afeez</p>
+      <p class="founder-role">Founder &amp; GTM Engineer, gramscode &middot; United Kingdom</p>
+      <p class="founder-bio">Afeez is a GTM engineer with an MSc in Cybersecurity. He builds the AI-powered outbound systems behind gramscode: finding the right companies, reading their buying signals, qualifying each account and personalising every message.</p>
+      <p class="founder-bio">Before gramscode he worked as a cyber security analyst, helped develop SecGen, an open-source security testing tool, as a project intern at Teesside University, and spent more than three years teaching computer science. That background shapes how gramscode works: qualify the company before paying for contact data, and keep a person approving every campaign before anything is sent.</p>
+      <div class="offer-ctas">
+        <Button href={CAL_URL}>Book a call with Afeez</Button>
+        <TextLink href={LINKEDIN_URL}>Follow the build on LinkedIn</TextLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.founder { background: var(--color-section); padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+.founder-grid { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: clamp(28px, 4.5vw, 96px); align-items: center; margin-top: var(--head-gap); }
+.founder-photo { margin: 0; padding: 3px; border-radius: 20px; background: var(--brand-gradient); }
+.founder-photo > div { aspect-ratio: 1; border-radius: 17px; background: var(--color-white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
+.founder-photo img { width: 100%; height: 100%; object-fit: cover; }
+.founder-text { font-size: clamp(16px, 1.2vw, 24px); }
+.founder-name { margin: 0; font-size: clamp(26px, 2.4vw, 48px); font-weight: 600; letter-spacing: -0.02em; color: var(--color-ink); line-height: 1.15; }
+.founder-role { margin: .3em 0 0; color: var(--color-muted); }
+.founder-text p.founder-bio { max-width: 68ch; margin: 1em 0 0; line-height: 1.65; color: var(--color-text); }
+.founder-text .offer-ctas { margin-top: 1.8em; }
+@media (max-width: 960px) {
+  .founder-grid { grid-template-columns: 1fr; }
+  .founder-photo { max-width: 420px; }
+}
+</style>
