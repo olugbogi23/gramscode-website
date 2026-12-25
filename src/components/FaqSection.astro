@@ -12,7 +12,7 @@ const structuredData = {
 <section class="faq cv-auto" id="faq" aria-labelledby="faq-heading">
   <SectionHeading eyebrow="Frequently Asked Questions" id="faq-heading" title="Common questions." />
   <div class="faq-list reveal">
-    {faqs.map((f, i) => <FaqItem question={f.question} open={i === 0}>{f.answer}</FaqItem>)}
+    {faqs.map((f) => <FaqItem question={f.question}>{f.answer}</FaqItem>)}
   </div>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 </section>
