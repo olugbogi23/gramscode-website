@@ -1,5 +1,5 @@
 ---
-/** FAQ accordion (all closed, one open at a time) plus matching FAQPage structured data. */
+/** FAQ accordion (the first answer open, one open at a time) plus matching FAQPage structured data. */
 import SectionHeading from './SectionHeading.astro';
 import FaqItem from './FaqItem.astro';
 import { faqs, type Faq } from '../data/faq';
@@ -20,15 +20,15 @@ const structuredData = {
 ---
 <section class="faq" id="faq" aria-labelledby="faq-heading">
   <SectionHeading eyebrow={eyebrow} id="faq-heading" title={title} />
-  <div class="faq-list reveal">
-    {items.map((f) => <FaqItem question={f.question}>{f.answer}</FaqItem>)}
+  <div class="faq-list">
+    {items.map((f, i) => <div class="reveal"><FaqItem question={f.question} open={i === 0}>{f.answer}</FaqItem></div>)}
   </div>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 </section>
 
 <style is:global>
-.faq { background: var(--color-section-alt); padding: clamp(48px, 4.5vw, 96px) var(--edge); }
-.faq-list { margin-top: var(--head-gap); display: grid; gap: 6px; font-size: clamp(16px, 1.2vw, 23px); }
+.faq { background: var(--color-section); padding: var(--section-y) var(--edge); }
+.faq-list { max-width: 900px; margin: var(--head-gap) auto 0; display: grid; gap: 4px; }
 </style>
 
 <script>

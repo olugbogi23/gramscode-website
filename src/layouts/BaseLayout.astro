@@ -39,7 +39,7 @@ const ogImage = new URL('/og-image.png', Astro.site ?? Astro.url).href;
 <script>
 /* Sections rise into view the first time they appear on screen */
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const reveals = document.querySelectorAll('.reveal, .play-on-view, .reveal-group');
+const reveals = document.querySelectorAll('.reveal, .reveal-card, .reveal-group, .play-on-view');
 if (still || !('IntersectionObserver' in window)) {
   reveals.forEach((el) => el.classList.add('in'));
 } else {
@@ -47,7 +47,7 @@ if (still || !('IntersectionObserver' in window)) {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     });
-  }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0 });
   reveals.forEach((el) => io.observe(el));
 }
 
@@ -76,7 +76,9 @@ const jumpTo = (id: string, smooth: boolean) => {
     requestAnimationFrame(() => root.classList.remove('cv-all'));
   };
   window.addEventListener('scrollend', settle, { once: true });
-  setTimeout(settle, smooth && !still ? 1200 : 50);
+  // Browsers without scrollend get a timer; the rest wait for the scroll itself, however long it runs.
+  if (!smooth || still) setTimeout(settle, 50);
+  else if (!('onscrollend' in window)) setTimeout(settle, 1200);
   return true;
 };
 document.addEventListener('click', (e) => {

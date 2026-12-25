@@ -1,10 +1,10 @@
 ---
-/** Primary call to action: navy button sitting on the brand-gradient bar. */
+/** Primary call to action: navy button sitting on the brand-gradient bar. lg is for the hero, md for body sections. */
 import Icon from './Icon.astro';
 
 interface Props {
   href: string;
-  size?: 'sm' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
   arrow?: boolean;
   class?: string;
 }
@@ -16,19 +16,25 @@ const external = /^https?:/.test(href);
 </a>
 
 <style is:global>
-.btn { position: relative; display: inline-block; padding-bottom: 8px; text-decoration: none; }
+.btn { position: relative; isolation: isolate; display: inline-block; padding-bottom: 8px; text-decoration: none; }
 .btn::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 25px; border-radius: 8px; background: var(--brand-gradient); }
 .btn > span {
   position: relative; display: inline-flex; align-items: center; gap: 10px;
   background: var(--color-navy); color: var(--color-white); border-radius: 8px;
-  font-weight: 500; white-space: nowrap; transition: background .2s ease;
+  font-weight: 500; white-space: nowrap; transition: background .4s var(--spring);
 }
 .btn:hover > span { background: var(--color-navy-hover); }
-.btn svg { transition: transform .2s ease; }
-.btn:hover svg { transform: translateX(3px); }
+/* Blue-to-gold glow that comes up behind the button on hover */
+.btn::after {
+  content: ""; position: absolute; z-index: -1; inset: -12px -10px -8px; border-radius: 16px;
+  background: var(--brand-gradient); filter: blur(12px); opacity: 0; transform: scale(.91);
+  transition: opacity .4s var(--spring), transform .4s var(--spring);
+}
+.btn:hover::after, .btn:focus-visible::after { opacity: .5; transform: none; }
 .btn-sm > span { padding: 11px 18px; font-size: 15px; }
+.btn-md > span { padding: 12px 16px; gap: 8px; font-size: var(--text-label); line-height: 18px; }
 .btn-lg > span { padding: .75em 1.25em; font-size: clamp(16px, 1.15vw, 22px); }
 @media (prefers-reduced-motion: reduce) {
-  .btn svg, .play, .btn > span { transition: none; }
+  .btn::after, .play, .btn > span { transition: none; }
 }
 </style>

@@ -82,6 +82,7 @@ const {
 .watch:hover { color: var(--color-blue); text-decoration: underline; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.5vw; align-items: center; }
 .tag { margin: 0 0 20px; }
+.hero .tag span { padding: 2px 6px; font-size: clamp(14px, 1.1vw, 20px); }
 .lead { margin: 0 0 1.8em; font-size: clamp(17px, 1.3vw, 26px); line-height: 1.5; color: var(--color-subtle); max-width: 36em; }
 .lead strong { color: var(--color-ink); font-weight: 600; }
 .assure { display: flex; align-items: center; gap: 10px; margin: 1.6em 0 0; font-size: clamp(15px, 1.05vw, 20px); color: var(--color-subtle); }
@@ -122,6 +123,7 @@ button.cover:hover .play, button.cover:focus-visible .play { transform: scale(1.
   .hero-glow { top: 45%; left: -60%; width: 220%; }
   .hero { grid-template-columns: 1fr; gap: 28px; }
   .lead { font-size: 17px; margin-bottom: 28px; }
+  .hero .tag span { font-size: 14px; }
   .play { width: 96px; height: 64px; }
   .assure { font-size: 15px; align-items: flex-start; }
 }

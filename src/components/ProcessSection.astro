@@ -52,10 +52,10 @@ const tiles = [
 ---
 <section class="process" id="process" aria-labelledby="process-heading">
   <div class="proc-stage">
-    <SectionHeading eyebrow={eyebrow} id="process-heading" title={title} />
-    <ol class="proc-grid reveal-group" style="list-style:none;padding:0">
+    <SectionHeading eyebrow={eyebrow} id="process-heading" title={title} width="lg" />
+    <ol class="proc-grid" style="list-style:none;padding:0">
       {steps.map((s, i) => (
-        <li class="proc-step">
+        <li class="proc-step reveal-card">
           <div class="proc-visual" aria-hidden="true"><div>
             {s.visual === 'call' && <>
               <div class="proc-bar"><b><LogoMark size={20} /><span>Ingest<strong>Lead</strong></span></b><span>Strategy call</span></div>
@@ -95,16 +95,15 @@ const tiles = [
 </section>
 
 <style is:global>
-.process { background: var(--color-section); padding: clamp(48px, 4.5vw, 96px) var(--edge); }
-.proc-chips { gap: .65em; }
-.proc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 40px); margin-top: var(--head-gap); font-size: clamp(14px, 1vw, 19px); }
+.process { background: var(--color-section); padding: var(--section-y) var(--edge); }
+.proc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; font-size: var(--text-small); line-height: 1.2; }
 .proc-step { position: relative; }
-.proc-visual { padding: 5px; border-radius: 12px; background: linear-gradient(80deg, var(--color-blue) 0%, var(--color-mist) 50%, var(--color-gold) 100%); }
-.proc-visual > div { height: clamp(190px, 15vw, 290px); background: var(--color-white); border-radius: 8px; padding: 1em; display: flex; flex-direction: column; overflow: hidden; }
-.proc-bar { display: flex; align-items: center; justify-content: space-between; gap: .6em; color: var(--color-muted); font-size: .9em; }
-.proc-bar b { display: flex; align-items: center; gap: .45em; color: var(--color-ink); font-weight: 600; font-size: 1.1em; }
+.proc-visual { padding: var(--frame); border-radius: 8px; background: var(--brand-gradient); }
+.proc-visual > div { height: 215px; background: var(--color-fill); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; overflow: hidden; }
+.proc-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 25px; color: var(--color-muted); font-size: 12.8px; font-weight: 500; }
+.proc-bar b { display: flex; align-items: center; gap: 8px; color: var(--color-ink); font-weight: 500; font-size: 1.13rem; }
 .proc-live::before { content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%; background: var(--color-success); margin-right: .45em; vertical-align: middle; }
-.proc-call { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: .7em; margin-top: .8em; min-height: 0; }
+.proc-call { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; min-height: 0; }
 .proc-tile { position: relative; border-radius: 6px; overflow: hidden; min-height: 0; background: var(--color-mist); }
 .proc-tile video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .proc-mic { position: absolute; left: .55em; bottom: .5em; color: var(--color-white); filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5)); }
@@ -114,40 +113,36 @@ const tiles = [
 .proc-wave i:nth-child(3) { animation-delay: -.6s; }
 .proc-wave i:nth-child(4) { animation-delay: -.15s; }
 @keyframes proc-talk { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
-.proc-chips { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .8em; margin: 0 -1em; -webkit-mask: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); mask: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); }
-.chip-row { display: flex; width: max-content; gap: .7em; animation: slide-left 32s linear infinite; }
+.proc-chips { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; margin: 0 -2px; -webkit-mask: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); mask: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); }
+.chip-row { display: flex; width: max-content; gap: 10px; animation: slide-left 32s linear infinite; }
 .chip-row.rev { animation-name: slide-right; }
-.chip-row span { display: inline-flex; align-items: center; gap: .45em; white-space: nowrap; padding: .5em .8em; border-radius: 7px; border: 1.5px solid var(--color-sky); background: var(--color-white); color: var(--color-ink); }
-.chip-row span:nth-child(3n+2) { border-color: var(--color-gold); }
-.chip-row span::before { content: ""; width: 1em; height: 1em; border-radius: 50%; border: 1.5px solid var(--color-indigo); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.2' fill='none' stroke='%235b6cf9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
-.proc-stats { flex: 1; display: grid; gap: .6em; margin-top: .8em; align-content: center; }
-.proc-stats div { display: flex; align-items: center; justify-content: space-between; padding: .7em .9em; border: 1px solid var(--color-line-soft); border-radius: 8px; }
-.proc-stats b { display: block; color: var(--color-ink); font-weight: 500; }
-.proc-stats small { color: var(--color-muted); }
-.proc-stats svg { width: 1.6em; height: 1.6em; color: var(--color-indigo-muted); flex: none; }
-.proc-num { position: relative; display: flex; align-items: center; margin: 1.6em 0 1.2em; }
-.proc-num span { position: relative; z-index: 1; width: 2.1em; height: 2.1em; border-radius: 5px; background: var(--color-indigo); color: var(--color-white); display: flex; align-items: center; justify-content: center; font-weight: 500; }
-.proc-step:not(:last-child) .proc-num::after { content: ""; position: absolute; left: 0; right: calc(-1 * clamp(16px, 2vw, 40px)); height: 2px; background: linear-gradient(90deg, var(--color-sky), var(--color-gold)); }
-.proc-step h3 { margin: 0; font-size: 1.45em; font-weight: 500; color: var(--color-ink); letter-spacing: -0.015em; }
-.proc-tag { display: inline-block; margin: .7em 0 .8em; padding: .15em .55em; background: linear-gradient(90deg, var(--color-tag-gold), var(--color-tag-blue)); color: var(--color-ink); font-size: .9em; }
-.proc-step p { margin: 0; line-height: 1.6; color: var(--color-text); }
-.proc-grid.in .proc-step { animation: rise-in .55s cubic-bezier(.2, 1.15, .4, 1) both; }
-.proc-grid.in .proc-step:nth-child(2) { animation-delay: .08s; }
-.proc-grid.in .proc-step:nth-child(3) { animation-delay: .16s; }
-.js .proc-grid:not(.in) .proc-step { opacity: 0; }
+.chip-row span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; height: 38px; padding: 0 12px; border-radius: 4px; border: 2px solid transparent; background: linear-gradient(var(--color-white), var(--color-white)) padding-box, linear-gradient(255deg, var(--color-gold), var(--color-blue-mid)) border-box; color: var(--color-ink); font-weight: 500; }
+.chip-row span::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--color-indigo); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.2' fill='none' stroke='%235b6cf9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
+.proc-stats { flex: 1; display: grid; gap: 8px; margin-top: 16px; }
+.proc-stats div { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: 8px; background: var(--color-white); box-shadow: var(--card-line); }
+.proc-stats b { display: block; margin-bottom: 2px; font-size: var(--text-body); line-height: 1.3; color: var(--color-ink); font-weight: 500; }
+.proc-stats small { font-size: 12.8px; font-weight: 500; color: var(--color-muted); }
+.proc-stats svg { width: 24px; height: 24px; color: var(--color-indigo-muted); flex: none; }
+.proc-num { position: relative; display: flex; align-items: center; margin: 24px 0; }
+.proc-num span { position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 4px; font-size: var(--text-h5); background: var(--color-indigo); color: var(--color-white); display: flex; align-items: center; justify-content: center; font-weight: 500; }
+.proc-step:not(:last-child) .proc-num::after { content: ""; position: absolute; left: 0; right: -24px; height: 3px; background: linear-gradient(90deg, var(--color-sky), var(--color-gold)); }
+.proc-step h3 { margin: 0; font-size: var(--text-h4); line-height: 1.3; font-weight: 500; color: var(--color-ink); }
+.proc-tag { display: inline-block; margin: 12px 0; padding: 3px 9px; border-radius: 2px; font-weight: 500; background: linear-gradient(90deg, var(--color-tag-gold), var(--color-tag-blue)); color: var(--color-ink); }
+.proc-step p { margin: 0; font-size: var(--text-lead); line-height: 1.5; color: var(--color-subtle); }
 .off .chip-row { animation-play-state: paused; }
 
 /* Desktop: the section pins while you scroll through it (class set by the script below) */
 .process.pin { height: calc(100vh + 1500px); padding-top: 0; padding-bottom: 0; }
 .process.pin .proc-stage {
   position: sticky; top: var(--stage-top, 0px); min-height: 100vh; box-sizing: border-box;
-  display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 3vw, 64px) 0;
+  display: flex; flex-direction: column; justify-content: center; padding: 40px 0;
 }
-.process.pin .proc-grid .proc-step { animation: none; opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .8s cubic-bezier(.2, 1.15, .4, 1); }
-.process.pin .proc-grid .proc-step.on { opacity: 1; transform: none; }
+/* --t runs 0 to 1 as you scroll: the step rises 50px into place with the wheel, as on the template */
+.process.pin .proc-grid .proc-step { opacity: var(--t, 0); transform: translateY(calc((1 - var(--t, 0)) * 50px)); transition: none; }
 .process.pin .proc-step:not(:last-child) .proc-num::after { transform: scaleX(var(--fill, 0)); transform-origin: left; }
 @media (max-width: 960px) {
-  .proc-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .proc-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .proc-num { margin: 16px 0; }
   .proc-step .proc-num::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -171,8 +166,8 @@ if (section && stage) {
     const progress = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight)));
     const span = 0.8 / Math.max(1, steps.length - 1);
     steps.forEach((step, i) => {
-      const shown = i === 0 ? box.top < window.innerHeight * 0.6 : progress >= i * span;
-      step.classList.toggle('on', shown);
+      const rise = i === 0 ? 1 : (progress - i * span) / 0.07;
+      step.style.setProperty('--t', String(Math.min(1, Math.max(0, rise))));
       step.style.setProperty('--fill', String(Math.min(1, Math.max(0, (progress - i * span) / span))));
     });
   };
@@ -181,7 +176,7 @@ if (section && stage) {
   const fit = () => stage.style.setProperty('--stage-top', Math.min(0, window.innerHeight - stage.offsetHeight) + 'px');
   const setMode = () => {
     section.classList.toggle('pin', pinnable.matches);
-    if (!pinnable.matches) steps.forEach((step) => { step.classList.remove('on'); step.style.removeProperty('--fill'); });
+    if (!pinnable.matches) steps.forEach((step) => { step.style.removeProperty('--t'); step.style.removeProperty('--fill'); });
     fit();
     update();
   };

@@ -39,14 +39,14 @@ const {
 ---
 <section class="why cv-auto" id="why-us" aria-labelledby="why-heading">
   <SectionHeading eyebrow={eyebrow} id="why-heading" title={title} />
-  <div class="why-grid reveal">
-    <div class="why-col them">
+  <div class="why-grid">
+    <div class="why-col them reveal-card">
       <h3>{themLabel}</h3>
       <ul aria-label={themLabel}>
         {them.map((t) => <li><Icon name="cross" /><span>{t}</span></li>)}
       </ul>
     </div>
-    <div class="why-col us">
+    <div class="why-col us reveal-card" style="--wait:.2s">
       <h3><span>{usLabel}</span></h3>
       <ul aria-label={usLabel}>
         {us.map((t) => <li><Icon name="tick" /><span>{t}</span></li>)}
@@ -54,28 +54,31 @@ const {
     </div>
   </div>
   <div class="why-cta reveal">
-    <Button href={cta.href}>{cta.label}</Button>
+    <Button size="md" href={cta.href}>{cta.label}</Button>
   </div>
 </section>
 
 <style is:global>
-.why { background: var(--color-section-alt); padding: clamp(48px, 4.5vw, 96px) var(--edge); }
-.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 32px); margin-top: var(--head-gap); font-size: clamp(15px, 1.15vw, 22px); }
-.why-col { padding: 6px; border-radius: 14px; display: flex; flex-direction: column; gap: 6px; }
-.why-col.them { background: var(--color-fill-soft); border: 1px solid var(--color-line); }
-.why-col.us { background: linear-gradient(20deg, var(--color-blue) 0%, var(--color-mist) 50%, var(--color-gold) 100%); }
-.why-col > * { background: var(--color-white); border-radius: 9px; }
-.why-col h3 { margin: 0; padding: .8em 1em; text-align: center; font-size: 1.15em; font-weight: 500; color: var(--color-ink); }
-.why-col.us h3 span { background: linear-gradient(90deg, var(--color-wordmark-gold) 0%, var(--color-blue) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
-.why-col ul { flex: 1; list-style: none; margin: 0; padding: 1.5em clamp(18px, 2vw, 40px); display: grid; gap: 1.05em; align-content: start; }
-.why-col li { display: flex; gap: .7em; line-height: 1.45; }
-.why-col li svg { flex: none; width: 1.05em; height: 1.05em; margin-top: .2em; }
+.why { background: var(--color-section); padding: var(--section-y) var(--edge); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 768px; margin: var(--head-gap-sm) auto 0; }
+.why-col { padding: var(--frame); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+.why-col.them { background: var(--color-fill); box-shadow: var(--card-line); }
+.why-col.us { background: var(--brand-gradient); }
+.why-col > * { background: var(--color-white); }
+.why-col ul { box-shadow: inset 0 0 0 1px var(--color-line-soft); }
+.why-col h3 { margin: 0; padding: 12px 16px; border-radius: 6px; text-align: center; font-size: var(--text-lead); line-height: 1.5; font-weight: 400; color: var(--color-ink); }
+.why-col.us h3 span { background: linear-gradient(90deg, var(--color-wordmark-gold) 0%, var(--color-blue) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 500; }
+.why-col ul { flex: 1; list-style: none; margin: 0; padding: 32px 24px; border-radius: 8px; display: grid; gap: 16px; align-content: start; font-size: var(--text-body); }
+.why-col li { display: flex; gap: 4px; line-height: 1.5; }
+.why-col li svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
 .why-col.them li { color: var(--color-subtle); }
 .why-col.them li svg { color: var(--color-danger); }
 .why-col.us li { color: var(--color-ink); }
 .why-col.us li svg { color: var(--color-indigo); }
-.why-cta { display: flex; justify-content: center; margin-top: clamp(28px, 2.6vw, 52px); }
-@media (max-width: 960px) {
-  .why-grid { grid-template-columns: 1fr; }
+.why-cta { display: flex; justify-content: center; margin-top: 40px; }
+@media (max-width: 809.98px) {
+  .why-grid { grid-template-columns: minmax(0, 1fr); }
+  .why-col ul { padding: 24px 16px; }
+  .why-cta { margin-top: 32px; }
 }
 </style>

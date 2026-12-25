@@ -42,26 +42,38 @@ Source of truth: the live homepage, `agencygtm.framer.website/index.html` (hand-
 | Value | Use |
 |---|---|
 | `#ffffff` | Page background, cards, the nav bar, the hero card |
-| `#f1f2f6` | Light section background (hero frame, Tech Stack and alternating sections) |
-| `#e9ebf0` | Darker section background. It alternates with `#f1f2f6`, so two neighbouring sections never share a colour |
+| `#f1f2f6` | Section background, used for the hero frame and every section except Problem and Proof |
+| `#e9ebf0` | Darker background for the Problem and Proof sections, plus the frames of case cards and unselected tabs |
 | `#4b5563` | Secondary body text (hero lead, nav links, eyebrow text, card copy) |
 | `#9ca3af` | Faded text (the "old" line in the Problem headline) |
 | `#cbdcec` | Gradient midpoint (pale blue) |
 | `#5b6cf9` | Indigo accent: card labels, icons, step-number badges, "target" figures |
-| `#0d1f57` | Navy button hover |
+| `#030817` | Navy button hover |
+| `#dde0e8` | The 1px hairline inside every white card (`--card-line`) |
 | `#4a7eff` | Eyebrow outline gradient end (`linear-gradient(255deg, #f5c240 0%, #4a7eff 100%)`) |
 | `#8fb6f5` | Light blue for chip borders and gradient lines |
 | `#e8ebf0` / `#dfe3ea` | Card and input borders, dividers inside cards |
 | `#f1f3f8` / `#f6f7fa` | Inner fills: mock-screen chips, stat tiles, card footers |
 | `#e1e7fa` / `#edefff` | Soft indigo fills behind avatars and icons |
 | `#dc2626` on `#fee2e2` | Negative state ("Pipeline you are missing", "Generic positioning", crosses in Why Us) |
-| `#16a34a` / `#15803d` on `#dcfce7` | Positive state (ticks, "Shared", completed steps) |
+| `#16a34a` / `#15803d` on `#c7ffdc`, outlined `#76ffa7` | Positive state (ticks, "Shared", completed steps) |
 
 ### Gradients
 
 - **Brand gradient:** the `--brand-gradient` token above.
-- **Frame gradient** (feature cards and the calculator): `linear-gradient(20deg or 80deg, #1374ff 0%, #cbdcec 45–50%, #f5c240 100%)`.
-- **Visual panel background** (How It Works, Services, Case Studies): a radial gold glow at the top right, a radial blue glow at the bottom left, over `linear-gradient(180deg, #cbdcec 0%, #8fb6f5 100%)`.
+- **Frames** (feature cards, calculator, comparison, process pictures, offer card, founder photo): the brand gradient, 8px thick with an 8px corner (`--frame`).
+- **Problem section glow:** a CSS dome rising from the bottom edge, blue to pale blue to gold.
+- **Visual panel background** (How It Works, Services, Case Studies): one radial gradient from gold at the top right, through pale blue, to blue at the bottom left (`GradientPanel`).
+
+## Cards
+
+Build every new card from one of these. The three-card "Our Point of View" row is the model.
+
+- **Framed card** (point cards, calculator, comparison, quote, offer): an 8px brand-gradient frame around a white panel, both with 8px corners.
+- **Hairline:** every white card has a 1px line inside its edge, `box-shadow: var(--card-line)`.
+- **Small floating cards** (rows, chips and stats on a gradient panel): 4px corners, hairline plus `var(--card-shadow)`. Build them with `MockCard`.
+- **Case card:** a 12px grey frame that turns into the brand gradient on hover. The whole card is the link.
+- **Sample data** always carries a small "Example" label in the corner of its panel (the `note` prop on `GradientPanel`).
 
 ## Typography
 
@@ -69,22 +81,23 @@ Source of truth: the live homepage, `agencygtm.framer.website/index.html` (hand-
 
 **Weights:** 400 (body), 500 (headings, labels, buttons, names), 600 (bold phrases inside body, the logo in cards, numbers). There is no 700.
 
-Sizes are fluid `clamp()` values that scale with the screen width.
+The hero is fluid and scales with the screen. Everything below it uses fixed sizes measured on the reference template, stepping down below 1200px and 810px. All sizes are tokens in `src/styles/global.css`; the measurements are in `docs/template-measurements.md`.
 
 | Role | Size (rem) | Weight | Line height | Letter spacing |
 |---|---|---|---|---|
 | h1 (hero) | `clamp(2.5rem, 3.7vw, 5.5rem)` | 500 | 1.15 | -0.03em |
-| Problem headline | `clamp(1.875rem, 3.4vw, 4.5rem)` | 500 | 1.15 | -0.03em |
-| h2 (section heading) | `clamp(1.75rem, 3.1vw, 4rem)` | 500 | 1.15 | -0.03em, `text-wrap: balance` |
-| h3, large (Case Studies, Services) | `clamp(1.5rem, 2.2vw, 2.75rem)` | 500 | 1.2 | -0.02em |
-| h3, card title | about 1.4–1.45em of the card text | 500 | 1.25 | -0.015em |
 | Lead (hero) | `clamp(1.0625rem, 1.3vw, 1.625rem)` | 400 | 1.5 | 0 |
-| Section intro | `clamp(1rem, 1.2–1.3vw, 1.4375–1.625rem)` | 400 | 1.5 | 0 |
-| Body in cards | `clamp(0.9375rem, 1.05–1.15vw, 1.3125–1.375rem)` | 400 | 1.6 | 0 |
-| Eyebrow label | `clamp(0.875rem, 1.1vw, 1.25rem)` | 400 | 1.5 | 0 |
-| Button (large) | `clamp(1rem, 1.15vw, 1.375rem)` | 500 | 1 | 0 |
+| Button (hero) | `clamp(1rem, 1.15vw, 1.375rem)` | 500 | 1 | 0 |
+| h2 (section heading) | `3rem`, 2.75 tablet, 1.75 phone | 500 | 1.2 | -0.03em, `text-wrap: balance` |
+| h3 (panel, case study, offer title) | `2rem`, 1.5 tablet, 1.13 phone | 500 | 1.2 | 0 |
+| h4 (card and step title, quote) | `1.4rem`, 1.25 tablet, 1.13 phone | 500 | 1.3 | 0 |
+| h5 (small card title) | `1.13rem`, 1 phone | 500 | 1.3 | 0 |
+| Lead (section intro, step text, FAQ question) | `1.13rem`, 1 phone | 400 | 1.5 | 0 |
+| Body, tabs, eyebrow label | `1rem` | 400 | 1.5 | 0 |
+| Button (body sections), form label | `0.9rem` | 500 | 1.25 | 0 |
+| Card label, tag, caption | `0.88rem` | 500 | 1.2 | 0 |
 | Nav links | `1rem` | 400 | normal | 0 |
-| Small / caption | `0.8125–0.875rem`, or 0.8–0.9em | 400 | 1.45 | 0 |
+| Form hint, tiny label | `0.75rem` | 400 | 1.4 | 0 |
 
 **Rules**
 
@@ -99,30 +112,45 @@ Sizes are fluid `clamp()` values that scale with the screen width.
 
 | Token / rule | Value |
 |---|---|
-| `--edge` (side padding of every section) | `calc(16px + 5vw)`, which lines content up with the hero text. 28px on phones |
-| Section padding (most sections) | `clamp(48px, 4.5vw, 96px)` top and bottom (3rem–6rem) |
-| `--section-y` (Problem section) | `clamp(64px, 6.5vw, 128px)` (4rem–8rem). 56px on phones |
-| `--head-gap` (heading to content) | `clamp(32px, 3.4vw, 64px)` (2rem–4rem). 32px on phones |
-| Section heading block | Centred column, 16px gap between label and heading, `max-width: min(100%, 80vw)` |
+| `--page` | `1200px`, the content column of every body section |
+| `--edge` (side padding of every section) | Centres the 1200px column, never less than `--gutter`: 40px, or 16px on phones |
+| `--section-y` | 72px top and bottom, 48px on phones |
+| `--section-y-lg` (Problem and Founder) | 100px, 72px on tablets, 48px on phones |
+| `--head-gap` (heading to content) | 56px, 48px on tablets, 32px on phones |
+| `--head-gap-sm` (point cards, calculator, comparison) | 48px, 32px on phones |
+| Section heading block | 16px between label and heading. 490, 600 or 800px wide through the `width` prop on `SectionHeading` |
+| Narrower blocks | Point cards 3 x 340px, comparison 768px, quote card 784px, FAQ 900px, calculator 1000px |
 | Hero | Card inside a `#f1f2f6` frame (16px padding, 24px bottom). Top padding `calc(90px + 10vh)` (clears the nav), bottom `10vh`. Inner side padding `5vw`. Two columns `1.05fr / 1fr`, gap `4.5vw` |
 | Navigation | Floating white bar, `max-width: 900px`, 16px × 24px padding, 32px from the top (16px on phones) |
-| Tech Stack | Top `clamp(16px, 1.6vw, 32px)`, bottom `clamp(40px, 3.6vw, 72px)`. Logo rows keep `10vw` side space on desktop |
-| `--max` | `1240px`. Only used by the `.wrap` helper; sections span the full width between `--edge` |
-| Grid gaps | Cards `clamp(14–16px, 1.4–2vw, 28–40px)`; inner lists 0.7–1.3em |
+| Tech Stack | 24px below the hero, 72px at the bottom |
+| Card gaps | 16, 20 or 24px. Card padding 24 or 32px |
 
 **Breakpoints**
 
+- Below 1200px: headings and larger section padding step down.
 - `max-width: 1100px`: the Problem cards go from 4 columns to 2.
-- `max-width: 960px` (phones and small tablets): every multi-column layout stacks to one column, `--edge` becomes 28px, the nav collapses to a menu button, and section headings use the full width.
+- `max-width: 960px`: most multi-column layouts stack and the nav collapses to a menu button.
+- Below 810px: phone type sizes, 16px side padding, 48px section padding, and the comparison and calculator stack.
 - `prefers-reduced-motion: reduce`: all entrance, marquee and reveal motion is switched off and content shows immediately.
 
 ## Visual tone
 
-- **Light and layered:** white cards on cool grey sections. The two greys (`#f1f2f6`, `#e9ebf0`) alternate down the page.
+- **Light and layered:** white cards on cool grey sections. The page is `#f1f2f6`; Problem and Proof step down to `#e9ebf0`.
 - **One accent:** the blue-to-gold gradient frames important things (video, buttons, featured cards, the calculator). It is not used as a background wash for text.
 - **Shown, not claimed:** product-like mock screens (prospect cards, emails, checklists, live-campaign panels) explain the work instead of stock imagery or invented statistics.
-- **Full width and aligned:** content runs edge to edge between the hero's text edges, and text scales with the screen. Nothing floats narrow in the middle.
-- **Quiet, purposeful motion:** the nav drops in, hero items rise in sequence, sections rise once as they arrive, and logo rows slide slowly. Short durations; everything stops for reduced-motion users.
+- **One column, fixed sizes:** body sections share a centred 1200px column with the template's sizes and padding. Only the hero scales with the screen.
+- **Quiet, purposeful motion:** the nav drops in, hero items rise in sequence, sections rise once as they arrive, and logo rows slide slowly. Everything stops for reduced-motion users.
+
+## Motion
+
+Timed on the reference template. The classes and springs live in `src/styles/global.css`; the full list is in `docs/template-measurements.md`.
+
+| What | How |
+|---|---|
+| Labels, headings, text blocks (`.reveal`, `.reveal-group`) | Rise 30px over 1.5s, `--spring`. The heading follows its label by 0.15s |
+| Cards (`.reveal-card`) | Rise 50px over 0.8s, `--spring-card`. Set `--wait` to start one later than its neighbour |
+| Problem and Process on desktop | The section pins and the scroll drives each step |
+| Hover | 0.4s `--spring`. Buttons darken and glow, case cards gain the gradient frame, tabs turn white. Other cards have no hover effect |
 
 ## Do's and don'ts
 
@@ -131,7 +159,7 @@ Sizes are fluid `clamp()` values that scale with the screen width.
 - Change only the existing homepage, section by section. Keep the live site's theme (Geist, navy, gold-to-blue gradients, gradient-outlined labels, the two greys) and its motion.
 - Follow the section order and card structures of the reference template, https://agencygtm.framer.website/, written in IngestLead’s own words.
 - Keep the hero as text on the left and video on the right, full width. Its height fits the content, with 10% of the screen height above and below.
-- Line content up with the hero edges (`--edge`) and let text scale with the screen width.
+- Use the spacing and type tokens for every body section. Check a new block against `docs/template-measurements.md` before choosing a size.
 - Fit each section's height to its content. Keep the Tech Stack label close under the hero.
 - Use only real, approved proof: the Talia quote ("Talia, Integrated Retail"), Afeez's LinkedIn details and photo.
 - Offer only the free test campaign. Say that pricing is shared on the strategy call.
@@ -142,7 +170,7 @@ Sizes are fluid `clamp()` values that scale with the screen width.
 
 - Don't start a new site, a new design direction or a redesign.
 - Don't use a centred, template-style hero stack, or force the hero to full screen height. It leaves an empty band.
-- Don't let narrow content float in the middle of a wide screen. It "looks built with AI".
+- Don't stretch body sections past the 1200px column or scale their text with the screen. It made spacing and type too large.
 - Don't add unnecessary spacing.
 - Don't invent testimonials, client logos, numbers, ratings, timelines, house averages ("34% reply rate") or guarantees.
 - Don't put stock or template portraits next to real names. Use initials avatars until a real photo exists.
@@ -153,8 +181,8 @@ Sizes are fluid `clamp()` values that scale with the screen width.
 ## Image treatment
 
 - **Photos of people** (founder):
-  - square (1:1) with `object-fit: cover`
-  - inside a 3px brand-gradient frame (`linear-gradient(20deg, #1374ff, #cbdcec, #f5c240)`), outer radius 20px, inner radius 17px
+  - 452 x 426px on desktop, with `object-fit: cover`
+  - inside an 8px brand-gradient frame, outer radius 10px, inner radius 8px, with a white name tag at the bottom left
   - in small call tiles: radius 8px, `object-position: center 25%`
   - no filters, overlays or shadows on the photo itself
 - **Missing photos:** a navy (`#081439`) circle with white initials (weight 600), for example "IR" or "A". The circle may sit inside a 5px ring with a `#e3e6ec` border on a `#f6f7fa` fill.
@@ -164,25 +192,23 @@ Sizes are fluid `clamp()` values that scale with the screen width.
   - poster or cover sits on navy with a gold radial glow (top right) and a blue radial glow (bottom left)
   - play button: 132×88px, radius 12px, brand gradient, shadow `0 12px 34px rgba(0, 0, 0, 0.35)`
 - **Tool logos:**
-  - white tiles, `clamp(76px, 7vw, 136px)` square, radius 8px
+  - white tiles, 100px square (72px on phones), radius 8px
   - logo at most 64% wide and 56% tall, radius 6px; wordmarks up to 80% wide and 40% tall, radius 0
   - tiles sit on gradient bands with faded ends, masked to fade at both sides
 - **Hero background:**
   - white card with a square-grid image tiled at 1386px
   - a soft blue-to-gold glow image at 125% width
   - a grey noise tile (449×337px) at 25% opacity, masked to fade in from 22% to 87% of its height
-  - the same glow sits at the bottom of the Problem section
 - **Mock screens and cards:**
   - white, radius 10px, shadow `0 20px 40px rgba(8, 20, 57, 0.18)`
   - placed on the gradient visual panel (radius 12px)
   - small rows inside use radius 4–8px and shadow `0 8px 13px rgba(0, 0, 0, 0.08)`
-- **Floating surfaces** (nav, testimonial card): shadow `0 6px 12.6px rgba(196, 200, 212, 0.5)`, or at 0.35 opacity for cards.
+- **Floating surfaces** (nav): shadow `0 6px 12.6px rgba(196, 200, 212, 0.5)`. Body cards have no shadow of their own.
 - **Radius scale in use:**
   - 4px: outline button, eyebrow, small chips
-  - 8px: buttons, tiles, inputs
-  - 10–12px: cards and panels
-  - 14–16px: framed cards, hero card, nav
-  - 20px: framed photo and grouped card wrapper
+  - 8px: buttons, tiles, inputs, gradient frames
+  - 10–12px: cards, panels, framed photo
+  - 14–16px: hero card, nav
 - **Effects:**
   - The only filter is the blur-to-sharp reveal on the "clarity" highlight (`blur(8px)` to none).
   - Decorative images are `aria-hidden` with empty `alt`. Content images need descriptive `alt` text.

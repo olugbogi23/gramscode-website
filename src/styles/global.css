@@ -22,7 +22,7 @@
 
   /* Navy and blue */
   --color-navy: #081439;
-  --color-navy-hover: #0d1f57;
+  --color-navy-hover: #030817;
   --color-blue: #1374ff;
   --color-blue-mid: #4a7eff;
 
@@ -53,7 +53,6 @@
   --color-line-card: #e3e6ec;
   --color-chip-border: #dde0e8;
   --color-tab: #e1e4ec;
-  --color-case-wrap: #dde1e8;
   --color-connector: #c5c9d4;
 
   /* Status */
@@ -61,8 +60,8 @@
   --color-danger-soft: #fee2e2;
   --color-success: #16a34a;
   --color-success-deep: #15803d;
-  --color-success-soft: #dcfce7;
-  --color-success-line: #bbf7d0;
+  --color-success-soft: #c7ffdc;
+  --color-success-line: #76ffa7;
 
   /* One-off accents */
   --color-linkedin: #0a66c2;
@@ -73,19 +72,28 @@
   /* Font: Geist, self-hosted through @fontsource-variable */
   --font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Type scale: fluid between phone and large desktop */
+  /* Type scale. The hero h1 is fluid; everything below it is a fixed size taken from the
+     reference template (docs/template-measurements.md) and steps down at 1200px and 810px. */
   --text-h1: clamp(2.5rem, 3.7vw, 5.5rem);
   --text-h1--line-height: 1.15;
-  --text-h2: clamp(1.75rem, 3.1vw, 4rem);
-  --text-h2--line-height: 1.15;
-  --text-h3: clamp(1.5rem, 2.3vw, 2.875rem);
+  --text-h2: 3rem;
+  --text-h2--line-height: 1.2;
+  --text-h3: 2rem;
   --text-h3--line-height: 1.2;
-  --text-h4: clamp(1.0625rem, 1.3vw, 1.625rem);
-  --text-h4--line-height: 1.35;
-  --text-body: clamp(1rem, 1.2vw, 1.5rem);
-  --text-body--line-height: 1.6;
-  --text-small: clamp(0.875rem, 1vw, 1.1875rem);
-  --text-small--line-height: 1.5;
+  --text-h4: 1.4rem;
+  --text-h4--line-height: 1.3;
+  --text-h5: 1.13rem;
+  --text-h5--line-height: 1.3;
+  --text-lead: 1.13rem;
+  --text-lead--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-label: 0.9rem;
+  --text-label--line-height: 1.25;
+  --text-small: 0.88rem;
+  --text-small--line-height: 1.2;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
 
   --shadow-nav: 0 1px 2px rgb(8 20 57 / 0.06);
   --shadow-card: 0 20px 40px rgb(8 20 57 / 0.18);
@@ -94,9 +102,27 @@
 :root {
   --brand-gradient: linear-gradient(255deg, var(--color-gold) 0%, var(--color-mist) 64.8%, var(--color-blue) 100%);
   --max: 1240px;
-  --edge: calc(16px + 5vw);               /* lines up with the hero text */
-  --section-y: clamp(64px, 6.5vw, 128px); /* top and bottom space of each section */
-  --head-gap: clamp(32px, 3.4vw, 64px);   /* heading to content */
+  /* Body layout, measured on the reference template. Below 1200px and 810px it steps down (see the end of this file). */
+  --page: 1200px;      /* width of the content column */
+  --gutter: 40px;      /* least space either side of it */
+  --edge: max(var(--gutter), calc(50% - var(--page) / 2)); /* side padding that centres the column in a full-width section */
+  --section-y: 72px;   /* top and bottom space of a section */
+  --section-y-lg: 100px; /* Problem and Founder */
+  --head-gap: 56px;    /* heading to content */
+  --head-gap-sm: 48px; /* heading to content: point cards, calculator, comparison */
+  --frame: 8px;        /* thickness and corner of the gradient frames */
+  /* Cards: a hairline inside every white card; small floating cards add the shadow */
+  --card-line: inset 0 0 0 1px var(--color-chip-border);
+  --card-shadow: 0 8px 13px rgb(0 0 0 / 0.1);
+  /* Springs: --spring for text and hover, --spring-card for cards. Plain curves first for older browsers. */
+  --spring: cubic-bezier(.2, 1.15, .4, 1);
+  --spring-card: cubic-bezier(.2, 1, .4, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0, .079, .249, .438, .609, .748, .852, .923, .969, .995, 1.009, 1.014, 1.015, 1.013, 1.01, 1.008, 1.005, 1.003, 1.002, 1.001, 1);
+    --spring-card: linear(0, .07, .218, .383, .537, .666, .768, .844, .899, .937, .962, .979, .989, .995, .999, 1.001, 1.001, 1.002, 1.001, 1.001, 1);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -128,8 +154,18 @@ h2 { margin: 0; font-size: var(--text-h2); font-weight: 500; line-height: var(--
 @keyframes rise-in { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
 @keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes slide-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, 1.15, .4, 1); }
-.js .reveal.in { opacity: 1; transform: none; }
+/* Entrances, timed on the reference template. Each plays once, when it scrolls in.
+   .reveal: text and single blocks, 30px over 1.5s. .reveal-group: the same for each child.
+   .reveal-card: cards, 50px over .8s. Set --wait to start one later than its neighbour. */
+.js .reveal, .js .reveal-group > * {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 1.5s var(--spring) var(--wait, .15s), transform 1.5s var(--spring) var(--wait, .15s);
+}
+.js .reveal-card {
+  opacity: 0; transform: translateY(50px);
+  transition: opacity .8s var(--spring-card) var(--wait, .1s), transform .8s var(--spring-card) var(--wait, .1s);
+}
+.js .reveal.in, .js .reveal-group.in > *, .js .reveal-card.in { opacity: 1; transform: none; }
 
 /* Speed: heavy below-fold sections are not rendered until scrolled near */
 .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 600px; }
@@ -140,11 +176,19 @@ h2 { margin: 0; font-size: var(--text-h2); font-weight: 500; line-height: var(--
 p, li { text-wrap: pretty; }
 a, button { -webkit-tap-highlight-color: transparent; }
 
+@media (max-width: 1199.98px) {
+  :root { --section-y-lg: 72px; --head-gap: 48px; --text-h2: 2.75rem; --text-h3: 1.5rem; --text-h4: 1.25rem; }
+}
 @media (max-width: 960px) {
-  :root { --edge: 28px; --section-y: 56px; --head-gap: 32px; }
   .wrap { padding: 0 20px; }
   h1 { font-size: 2.25rem; }
 }
+@media (max-width: 809.98px) {
+  :root {
+    --gutter: 16px; --section-y: 48px; --section-y-lg: 48px; --head-gap: 32px; --head-gap-sm: 32px;
+    --text-h2: 1.75rem; --text-h3: 1.13rem; --text-h4: 1.13rem; --text-h5: 1rem; --text-lead: 1rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal, .js .reveal-group > *, .js .reveal-card { opacity: 1; transform: none; transition: none; }
 }

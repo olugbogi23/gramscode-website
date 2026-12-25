@@ -12,7 +12,7 @@ interface Props {
   scale?: number;
 }
 const { image, alt, wide = false, scale } = Astro.props;
-const width = scale ? Math.round(136 * scale) : wide ? 120 : 88;
+const width = scale ? Math.round(100 * scale) : wide ? 80 : 64;
 const height = Math.round((width * image.height) / image.width);
 const raster = image.format !== 'svg';
 ---
@@ -26,7 +26,10 @@ const raster = image.format !== 'svg';
 </li>
 
 <style is:global>
-.tool { flex: none; width: clamp(76px, 7vw, 136px); height: clamp(76px, 7vw, 136px); border-radius: 8px; background: var(--color-white); display: flex; align-items: center; justify-content: center; }
+.tool { flex: none; width: 100px; height: 100px; border-radius: 8px; background: var(--color-white); display: flex; align-items: center; justify-content: center; }
 .tool img { max-width: 64%; max-height: 56%; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
 .tool.wide img { max-width: 80%; max-height: 40%; border-radius: 0; }
+@media (max-width: 809.98px) {
+  .tool { width: 72px; height: 72px; }
+}
 </style>

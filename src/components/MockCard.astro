@@ -1,46 +1,74 @@
 ---
-/** White product-style card that sits on a GradientPanel. Its child classes (mock-person, mock-steps, mock-kpis …) are styled here. */
+/**
+ * White product-style card that sits on a GradientPanel. The parts inside it (mock-person, mock-mail-head,
+ * mock-row, mock-kpis, mock-chart) are styled here.
+ * kind="card" is one padded card, "mail" is a card with a full-width header, "stack" leaves the white
+ * background to the separate cards inside it.
+ */
 interface Props {
-  tag?: string;
+  kind?: 'card' | 'mail' | 'stack';
   style?: string;
 }
-const { tag, style } = Astro.props;
+const { kind = 'card', style } = Astro.props;
 ---
-<div class="mock" style={style}>
-  {tag && <span class="mock-tag">{tag}</span>}
-  <slot />
-</div>
+<div class:list={['mock', `mock-${kind}`]} style={style}><slot /></div>
 
 <style is:global>
-.mock {
-  width: 100%; max-width: 30em; background: var(--color-white); border-radius: 10px; padding: 1.4em;
-  box-shadow: 0 20px 40px rgba(8, 20, 57, .18); font-size: clamp(13px, .95vw, 18px); color: var(--color-subtle);
+.mock { width: 100%; max-width: 356px; font-size: 13px; line-height: 1.2; color: var(--color-subtle); }
+.mock-card, .mock-mail, .mock-row, .mock-kpis div, .mock-chart { background: var(--color-white); box-shadow: var(--card-line), var(--card-shadow); }
+.mock-card, .mock-mail { border-radius: 10px; }
+.mock-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+.mock-mail { overflow: hidden; }
+.mock-row, .mock-kpis div, .mock-chart { border-radius: 4px; }
+
+/* Prospect */
+.mock-person { display: flex; gap: 16px; align-items: center; width: 100%; padding-bottom: 16px; border-bottom: 1px solid var(--color-chip-border); }
+.mock-avatar { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--color-indigo-tint); box-shadow: var(--card-line); display: flex; align-items: center; justify-content: center; }
+.mock-person b { display: block; font-weight: 500; font-size: 16px; color: var(--color-ink); }
+.mock-person .mock-chips { margin-top: 8px; }
+.mock-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.mock-chips span, .mock-row em { padding: 2px 4px; border-radius: 2px; background: var(--color-fill); box-shadow: var(--card-line); }
+.mock-chips.good span, .mock-row em { padding: 4px 6px; font-style: normal; white-space: nowrap; background: var(--color-success-soft); box-shadow: inset 0 0 0 1px var(--color-success-line); }
+.mock-checks { list-style: none; width: 100%; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mock-checks li { display: flex; justify-content: space-between; align-items: center; min-height: 24px; font-size: 16px; font-weight: 500; color: var(--color-ink); }
+.mock-checks li::after { content: ""; width: 18px; height: 18px; margin-right: 3px; border-radius: 2px; background: var(--color-success) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
+.mock-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 4px; background: var(--color-navy); color: var(--color-white); font-size: var(--text-small); }
+
+/* Email */
+.mock-mail-head { display: grid; gap: 4px; padding: 16px; background: var(--color-fill); border-bottom: 1px solid var(--color-chip-border); font-size: 14px; line-height: 1.5; }
+.mock-mail-head b { font-weight: 400; color: var(--color-ink); }
+.mock-mail-body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }
+.mock-mail-body p { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: -.02em; }
+
+/* Rows of separate cards, joined by a line */
+.mock-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--row-gap, 32px); }
+.mock-row { position: relative; display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 16px; }
+.mock-row + .mock-row::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--row-gap, 32px); background: var(--color-white); }
+.mock-row > svg { flex: none; width: 32px; height: 32px; }
+.mock-row b, .mock-row small { display: block; }
+.mock-row b { font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--color-ink); }
+.mock-row small { font-size: 13px; line-height: 1.4; }
+.mock-row em { margin-left: auto; }
+.mock-row .n { flex: none; width: 32px; height: 32px; margin-right: 4px; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: var(--color-indigo); color: var(--color-white); font-size: var(--text-h5); font-weight: 500; }
+
+/* Dashboard */
+.mock-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.mock-kpis div { padding: 16px; font-size: 12px; }
+.mock-kpis strong { display: block; margin-bottom: 4px; font-size: 24px; font-weight: 400; color: var(--color-ink); }
+.mock-chart { padding: 24px; font-size: 12px; }
+.mock-chart > span { display: block; }
+.mock-plot { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; justify-items: center; height: 168px; margin-top: 8px; padding: 0 8px; border: solid var(--color-chip-border); border-width: 0 0 1px 1px; }
+.mock-plot i { width: 20px; height: var(--h); border-radius: 2px 2px 0 0; background: var(--color-faded); }
+.mock-plot i.hi { background: var(--color-indigo); }
+.mock-plot::before { content: ""; position: absolute; left: 70%; right: 10%; top: 20px; height: 12px; border: dashed var(--color-connector); border-width: 1px 1px 0; }
+.mock-plot::after { content: attr(data-note); position: absolute; right: 0; top: 2px; width: 40%; text-align: center; font-size: 10px; color: var(--color-indigo); }
+.mock-axis { display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; margin-top: 8px; padding: 0 8px; }
+.mock-axis b { font-weight: 500; color: var(--color-indigo); }
+@media (max-width: 1199.98px) {
+  .mock-card { padding: 16px; }
 }
-.mock-tag { display: inline-block; margin-bottom: 1em; padding: .15em .55em; border-radius: 4px; background: var(--color-fill); font-size: .85em; color: var(--color-muted); }
-.mock-person { display: flex; gap: .9em; align-items: center; padding-bottom: 1em; border-bottom: 1px solid var(--color-line-soft); }
-.mock-avatar { flex: none; width: 3.4em; height: 3.4em; border-radius: 50%; background: var(--color-indigo-tint); display: flex; align-items: center; justify-content: center; }
-.mock-person b, .mock-line b { display: block; font-weight: 500; color: var(--color-ink); font-size: 1.1em; }
-.mock-chips { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .5em; }
-.mock-chips span { padding: .1em .45em; border-radius: 3px; background: var(--color-fill); border: 1px solid var(--color-chip-border); font-size: .85em; }
-.mock-chips.good span { background: var(--color-success-soft); border-color: var(--color-success-line); color: var(--color-success-deep); }
-.mock-checks { list-style: none; margin: 1em 0; padding: 0; display: grid; gap: .7em; }
-.mock-checks li { display: flex; justify-content: space-between; align-items: center; color: var(--color-ink); font-size: 1.05em; }
-.mock-checks li::after { content: ""; width: 1.1em; height: 1.1em; border-radius: 3px; background: var(--color-success) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
-.mock-btn { display: inline-flex; align-items: center; gap: .5em; margin-top: 1.2em; padding: .6em 1em; border-radius: 4px; background: var(--color-navy); color: var(--color-white); font-weight: 500; }
-.mock-mail-head { padding-bottom: .8em; border-bottom: 1px solid var(--color-line-soft); }
-.mock-mail-head b { color: var(--color-ink); font-weight: 500; }
-.mock-mail-body { padding-top: .8em; line-height: 1.55; }
-.mock-mail-body mark { background: var(--color-indigo-soft); color: var(--color-indigo-deep); border-radius: 3px; padding: 0 .2em; }
-.mock-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .8em; }
-.mock-steps li { display: flex; align-items: center; gap: .8em; padding: .7em .8em; border-radius: 6px; border: 1px solid var(--color-line-soft); }
-.mock-steps .ic { flex: none; width: 2.2em; height: 2.2em; border-radius: 6px; background: var(--color-indigo-soft); display: flex; align-items: center; justify-content: center; }
-.mock-steps em { margin-left: auto; font-style: normal; font-size: .85em; padding: .1em .5em; border-radius: 3px; background: var(--color-fill); }
-.mock-steps em.ok { background: var(--color-success-soft); color: var(--color-success-deep); }
-.mock-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; }
-.mock-kpis div { background: var(--color-fill); border-radius: 6px; padding: .8em; }
-.mock-kpis strong { display: block; font-size: 1.8em; font-weight: 500; color: var(--color-indigo); }
-.mock-bars { display: flex; align-items: flex-end; gap: .6em; height: 7em; margin-top: 1.2em; padding-top: .6em; border-top: 1px solid var(--color-line-soft); }
-.mock-bars span { flex: 1; border-radius: 4px 4px 0 0; background: var(--color-indigo-bar); }
-.mock-bars span.hi { background: var(--color-indigo); }
-.mock-note { display: flex; justify-content: space-between; margin-top: .5em; font-size: .85em; color: var(--color-muted); }
+@media (max-width: 809.98px) {
+  .mock-person b, .mock-checks li, .mock-mail-body p, .mock-row b { font-size: 14px; }
+  .mock-row { padding: 12px; }
+}
 </style>

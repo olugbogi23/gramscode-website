@@ -10,7 +10,7 @@ import type { IconName } from '../data/icons';
 interface CaseStudy {
   company: string;
   initials: string;
-  mockTag: string;
+  mockNote: string;
   mockSteps: { icon: IconName; label: string; status: string }[];
   title: string;
   text: string;
@@ -29,7 +29,7 @@ const {
   cases = [{
     company: 'Integrated Retail',
     initials: 'IR',
-    mockTag: 'Target-market research',
+    mockNote: 'What we shared',
     mockSteps: [
       { icon: 'search', label: 'Target-market research', status: 'Shared' },
       { icon: 'trend-up', label: 'Signal-based lead sourcing', status: 'Explained' },
@@ -46,14 +46,14 @@ const {
 } = Astro.props;
 ---
 <section class="cases" id="case-studies" aria-labelledby="cases-heading">
-  <SectionHeading eyebrow={eyebrow} id="cases-heading" title={title} />
-  <div class="case-wrap reveal">
+  <SectionHeading eyebrow={eyebrow} id="cases-heading" title={title} width="md" />
+  <div class="case-list">
     {cases.map((c) => (
-      <article class="case-card">
-        <GradientPanel>
-          <MockCard tag={c.mockTag}>
-            <ul class="mock-steps">
-              {c.mockSteps.map((s) => <li><span class="ic"><Icon name={s.icon} class="stroke-indigo" size={16} /></span>{s.label}<em class="ok">{s.status}</em></li>)}
+      <article class="case-card reveal-card"><div class="case-inner">
+        <GradientPanel note={c.mockNote}>
+          <MockCard kind="stack" style="max-width:384px">
+            <ul class="mock-rows">
+              {c.mockSteps.map((s) => <li class="mock-row"><Icon name={s.icon} class="stroke-indigo" /><b>{s.label}</b><em>{s.status}</em></li>)}
             </ul>
           </MockCard>
         </GradientPanel>
@@ -70,34 +70,48 @@ const {
             <a href={c.link.href} target="_blank" rel="noopener">{c.link.label} <Icon name="arrow" size={16} /></a>
           </div>
         </div>
-      </article>
+      </div></article>
     ))}
   </div>
 </section>
 
 <style is:global>
-.cases { background: var(--color-section-alt); padding: clamp(48px, 4.5vw, 96px) var(--edge); }
-.case-wrap { margin-top: var(--head-gap); padding: clamp(8px, .8vw, 14px); border-radius: 20px; background: var(--color-case-wrap); }
-.case-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); border-radius: 14px; overflow: hidden; background: var(--color-white); }
-.case-card .sys-visual { border-radius: 0; min-height: 100%; }
-.case-body { display: flex; flex-direction: column; font-size: clamp(15px, 1.1vw, 21px); }
-.case-main { padding: clamp(24px, 2.6vw, 52px); }
-.case-logo { display: flex; align-items: center; gap: .6em; font-weight: 600; font-size: 1.15em; color: var(--color-subtle); letter-spacing: -0.01em; }
-.case-logo i { font-style: normal; width: 2em; height: 2em; border-radius: 6px; background: var(--color-navy); color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: .8em; }
-.case-main h3 { margin: .9em 0 .5em; font-size: clamp(24px, 2.2vw, 44px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--color-ink); text-wrap: balance; }
-.case-main p { margin: 0; line-height: 1.6; color: var(--color-text); max-width: 40em; }
-.case-facts { display: flex; flex-wrap: wrap; gap: 1em 0; margin: 1.6em 0 0; }
-.case-facts div { padding-right: 1.8em; }
-.case-facts div + div { padding-left: 1.8em; border-left: 1px solid var(--color-line); }
-.case-facts dt { order: 2; color: var(--color-muted); font-size: .9em; margin-top: .2em; }
-.case-facts dd { margin: 0; font-size: 1.3em; font-weight: 500; color: var(--color-ink); letter-spacing: -0.01em; }
+.cases { background: var(--color-section); padding: var(--section-y) var(--edge); }
+.case-list { margin-top: var(--head-gap); display: grid; gap: 24px; }
+/* Grey frame that turns into the blue-to-gold one on hover. The whole card follows its link. */
+.case-card { position: relative; padding: 12px; border-radius: 12px; background: var(--color-section-alt); }
+.case-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--brand-gradient); opacity: 0; transition: opacity .4s var(--spring); }
+.case-card:hover::before, .case-card:focus-within::before { opacity: 1; }
+.case-inner { position: relative; display: grid; grid-template-columns: minmax(0, 480fr) minmax(0, 696fr); border-radius: 10px; overflow: hidden; background: var(--color-white); }
+.case-inner::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--card-line); pointer-events: none; }
+.case-inner .sys-visual { border-radius: 0; min-height: 386px; }
+.case-body { display: flex; flex-direction: column; font-size: var(--text-body); line-height: 1.5; }
+.case-main { padding: 32px; }
+.case-logo { display: flex; align-items: center; gap: 8px; font-weight: 500; line-height: 24px; color: var(--color-subtle); }
+.case-logo i { font-style: normal; width: 24px; height: 24px; border-radius: 4px; background: var(--color-navy); color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+.case-main h3 { margin: 16px 0; font-size: var(--text-h3); font-weight: 500; line-height: 1.2; color: var(--color-ink); text-wrap: balance; }
+.case-main p { margin: 0; color: var(--color-subtle); }
+.case-facts { display: flex; flex-wrap: wrap; gap: 16px 0; margin: 32px 0 0; }
+.case-facts div { padding-right: 24px; }
+.case-facts div + div { padding-left: 24px; border-left: 1px solid var(--color-line); }
+.case-facts dt { order: 2; margin-top: 2px; color: var(--color-muted); font-size: var(--text-small); line-height: 1.2; font-weight: 500; }
+.case-facts dd { margin: 0; font-size: var(--case-fact, 28px); font-weight: 500; line-height: 1.2; color: var(--color-ink); letter-spacing: -0.02em; }
 .case-facts div { display: flex; flex-direction: column; }
-.case-foot { margin-top: auto; border-top: 1px solid var(--color-line-soft); background: var(--color-fill-soft); padding: 1.1em clamp(24px, 2.6vw, 52px); }
-.case-foot a { color: var(--color-ink); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: .5em; }
-.case-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.case-foot { margin-top: auto; background: var(--color-fill); padding: 20px 32px; border-top: 1px solid var(--color-chip-border); }
+.case-foot a { color: var(--color-ink); font-size: var(--text-small); line-height: 1.2; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: color .4s var(--spring); }
+.case-foot a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.case-card:hover .case-foot a { color: var(--color-indigo); }
+@media (max-width: 1199.98px) {
+  .case-facts { --case-fact: 24px; gap: 16px 32px; margin-top: 24px; }
+  .case-facts div, .case-facts div + div { padding: 0; border: 0; }
+}
 @media (max-width: 960px) {
-  .case-card { grid-template-columns: 1fr; }
-  .case-card .sys-visual { min-height: 0; }
-  .case-facts div + div { padding-left: 0; border-left: 0; }
+  .case-inner { grid-template-columns: minmax(0, 1fr); }
+  .case-inner .sys-visual { min-height: 0; }
+}
+@media (max-width: 809.98px) {
+  .case-main { padding: 24px 16px; }
+  .case-main h3 { margin: 8px 0; }
+  .case-foot { padding: 16px; }
 }
 </style>
