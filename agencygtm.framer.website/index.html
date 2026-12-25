@@ -51,7 +51,7 @@
 
   /* ── Hero card: the live homepage's look — light grey frame, white rounded card,
         square grid, blue-to-gold glow and a faint texture ── */
-  .hero-shell { background: #f1f2f6; padding: 16px 10vw clamp(40px, 4.5vw, 80px); }
+  .hero-shell { background: #f1f2f6; padding: 16px 3vw clamp(40px, 4.5vw, 80px); }
   .hero-card {
     position: relative; overflow: hidden; border-radius: 16px; padding: calc(112px + 10vh) 0 10vh;  /* clear the navigation bar, then 10% of the screen above and below */
     display: flex; flex-direction: column; justify-content: center;
@@ -69,18 +69,18 @@
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
 
   /* ── Navigation ── */
-  .site-header { position: absolute; top: 32px; left: 0; right: 0; z-index: 10; padding: 0 calc(10vw + 16px); }
+  .site-header { position: absolute; top: 32px; left: 0; right: 0; z-index: 10; padding: 0 32px; }
   .nav {
-    margin: 0 auto; padding: 18px 20px 18px 28px; display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    max-width: 900px; margin: 0 auto; padding: 21px 20px 21px 28px; display: flex; align-items: center; justify-content: space-between; gap: 32px;
     background: #fff; border: 1px solid rgba(17, 17, 17, 0.08); border-radius: 14px; box-shadow: 0 1px 2px rgba(8, 20, 57, 0.06);
   }
   .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
   .logo span { font-size: clamp(22px, 1.6vw, 26px); font-weight: 500; letter-spacing: -0.025em; }
   .logo strong { font-weight: 700; }
   .nav-links { display: flex; gap: clamp(28px, 2.6vw, 44px); list-style: none; margin: 0; padding: 0; }
-  .nav-links a { text-decoration: none; font-size: clamp(16px, 1.15vw, 18px); font-weight: 450; color: #4b5563; }
-  .nav-links a[aria-current="page"] { color: #111; font-weight: 500; }
-  .nav .btn-outline { padding: 13px 20px; font-size: 15px; border-radius: 6px; }
+  .nav-links a { text-decoration: none; font-size: clamp(16px, 1.15vw, 18px); font-weight: 500; color: #4b5563; }
+  .nav-links a[aria-current="page"] { color: #111; font-weight: 600; }
+  .nav .btn-outline { padding: 13px 20px; font-size: 15px; font-weight: 600; border-radius: 6px; }
   .nav-links a:hover { color: var(--ink); }
   .nav-right { display: flex; align-items: center; gap: 12px; }
   .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; align-items: center; justify-content: center; }
