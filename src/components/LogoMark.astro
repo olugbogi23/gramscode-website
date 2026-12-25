@@ -1,12 +1,12 @@
 ---
 /**
- * The DemandGTM mark: a white D on a navy tile, its counter cut by an arrow
- * pointing up and to the right (demand going up). Keep it on light backgrounds;
- * the tile carries its own navy, so it never needs a second colour version on the site.
+ * The IngestLead mark: a white L on a navy tile, with an arrow coming into the
+ * corner of the L (a lead arriving and being taken in). The tile carries its own
+ * navy, so the mark works on light and dark backgrounds without a second version.
  */
 interface Props {
   size?: number;
 }
 const { size = 30 } = Astro.props;
 ---
-<svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true"><rect class="fill-navy" width="32" height="32" rx="8" /><path class="fill-white" d="M8.5 7H16a9 9 0 0 1 0 18H8.5z" /><path class="stroke-navy" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12.6 20.4l6.4-6.4M14.2 13.8h5v5" /></svg>
+<svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true"><rect class="fill-navy" width="32" height="32" rx="8" /><path class="fill-white" d="M8.5 7h4.6v13.4h11.4V25H8.5z" /><path class="stroke-white" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M23 8.5l-6 6M17 9.8v4.7h4.7" /></svg>

@@ -28,7 +28,7 @@ const {
   secondaryCta = { label: 'Apply for a free test campaign', href: CAL_URL },
   assuranceLead = 'Free 30-minute call.',
   assurance = "We'll tell you honestly whether outbound is a fit.",
-  videoLabel = 'Video: How DemandGTM builds your pipeline',
+  videoLabel = 'Video: How IngestLead builds your pipeline',
 } = Astro.props;
 ---
 <div class="hero-shell">
@@ -138,7 +138,7 @@ button.cover:hover .play, button.cover:focus-visible .play { transform: scale(1.
            Leave empty to show the "Video coming soon" cover.
    poster: optional cover image shown before the video plays. */
 const VIDEO = { url: '', poster: '' };
-const TITLE = 'How DemandGTM builds your pipeline';
+const TITLE = 'How IngestLead builds your pipeline';
 
 type Source = { kind: 'iframe' | 'file'; src: string };
 
@@ -152,7 +152,7 @@ function toSource(u: string): Source | null {
   if ((m = u.match(/loom\.com\/(?:share|embed)\/(\w+)/)))
     return { kind: 'iframe', src: 'https://www.loom.com/embed/' + m[1] + '?autoplay=1' };
   if (/\.(mp4|webm)(\?|$)/i.test(u)) return { kind: 'file', src: u };
-  console.warn('DemandGTM video: unsupported link', u);
+  console.warn('IngestLead video: unsupported link', u);
   return null;
 }
 

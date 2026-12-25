@@ -1,5 +1,5 @@
 ---
-/** Mark + DemandGTM wordmark, linking home. "Demand" is set medium, "GTM" bold, as one word. */
+/** Mark + IngestLead wordmark, linking home. "Demand" is set medium, "GTM" bold, as one word. */
 import LogoMark from './LogoMark.astro';
 
 interface Props {
@@ -7,9 +7,9 @@ interface Props {
 }
 const { href = '/' } = Astro.props;
 ---
-<a class="logo" href={href} aria-label="DemandGTM home">
+<a class="logo" href={href} aria-label="IngestLead home">
   <LogoMark size={34} />
-  <span>Demand<strong>GTM</strong></span>
+  <span>Ingest<strong>Lead</strong></span>
 </a>
 
 <style is:global>
