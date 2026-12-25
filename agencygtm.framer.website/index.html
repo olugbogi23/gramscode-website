@@ -515,6 +515,21 @@
   p, li { text-wrap: pretty; }
   a, button { -webkit-tap-highlight-color: transparent; }
 
+  /* ── FAQ (template: "Common queries") ── */
+  .faq { background: #e9ebf0; padding: clamp(48px, 4.5vw, 96px) var(--edge); }
+  .faq-list { margin-top: var(--head-gap); display: grid; gap: 6px; font-size: clamp(16px, 1.2vw, 23px); }
+  .faq-item { border: 1px solid transparent; border-radius: 12px; transition: background .25s ease, border-color .25s ease; }
+  .faq-item[open] { background: #fff; border-color: #dfe3ea; }
+  .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 1em clamp(16px, 1.4vw, 28px); color: var(--ink); font-weight: 500; border-radius: 12px; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:hover { background: rgba(255,255,255,.55); }
+  .faq-item[open] summary:hover { background: transparent; }
+  .faq-item summary svg { flex: none; width: 1.1em; height: 1.1em; transition: transform .25s ease; }
+  .faq-item[open] summary svg { transform: rotate(45deg); }
+  .faq-item p { margin: 0; padding: 0 clamp(16px, 1.4vw, 28px) 1.2em; max-width: 68ch; line-height: 1.6; color: var(--text); font-size: .9em; }
+  .faq-item[open] p { animation: faq-in .3s ease both; }
+  @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
   @media (max-width: 1100px) {
     .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -1111,6 +1126,44 @@
       </div>
     </div>
   </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-heading">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="margin:0"><span>Frequently Asked Questions</span></p>
+      <h2 id="faq-heading">Common questions.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item" name="faq" open>
+        <summary>Who do you work with?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>B2B companies with a clear offer and someone ready to take sales calls. If outbound isn&rsquo;t a fit for you, we&rsquo;ll say so on the first call.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>What does the free test campaign include?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>On the strategy call we agree one segment to test. We research the accounts and buyers in it, write the messaging for you to approve, launch the campaign, then share the replies, meetings and what we learned.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>How much does it cost?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>The test is free. If you want to keep going, we share pricing on the strategy call, based on what the test shows.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Do you handle the setup as well?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>Yes. Market research, your ICP, building and qualifying the list, messaging, the email sending setup and handling replies.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Does AI send the emails on its own?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>No. AI helps with research, scoring and first drafts, but a person approves every campaign before anything is sent.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>How quickly will we see results?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>It depends on your market and your offer, so we don&rsquo;t promise a date. The free test is how we find out: you see real replies from real buyers before you decide anything.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>How involved does our team need to be?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+        <p>A 30-minute strategy call to start, then approving the target list and messaging before launch. After that, someone on your side takes the sales calls the campaign books.</p>
+      </details>
+    </div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "B2B companies with a clear offer and someone ready to take sales calls. If outbound isn’t a fit for you, we’ll say so on the first call."}}, {"@type": "Question", "name": "What does the free test campaign include?", "acceptedAnswer": {"@type": "Answer", "text": "On the strategy call we agree one segment to test. We research the accounts and buyers in it, write the messaging for you to approve, launch the campaign, then share the replies, meetings and what we learned."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The test is free. If you want to keep going, we share pricing on the strategy call, based on what the test shows."}}, {"@type": "Question", "name": "Do you handle the setup as well?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Market research, your ICP, building and qualifying the list, messaging, the email sending setup and handling replies."}}, {"@type": "Question", "name": "Does AI send the emails on its own?", "acceptedAnswer": {"@type": "Answer", "text": "No. AI helps with research, scoring and first drafts, but a person approves every campaign before anything is sent."}}, {"@type": "Question", "name": "How quickly will we see results?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your market and your offer, so we don’t promise a date. The free test is how we find out: you see real replies from real buyers before you decide anything."}}, {"@type": "Question", "name": "How involved does our team need to be?", "acceptedAnswer": {"@type": "Answer", "text": "A 30-minute strategy call to start, then approving the target list and messaging before launch. After that, someone on your side takes the sales calls the campaign books."}}]}</script>
+  </section>
 </main>
 
 <script>
@@ -1263,6 +1316,14 @@
     });
     document.querySelectorAll('.ticker, .proc-chips').forEach(function (el) { mq.observe(el); });
   }
+
+  /* FAQ: one answer open at a time (for browsers without <details name>) */
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) faqItems.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
 
   /* Phone menu */
   var btn = document.querySelector('.menu-btn');
