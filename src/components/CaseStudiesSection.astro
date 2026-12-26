@@ -101,17 +101,25 @@ const {
 .case-foot a { color: var(--color-ink); font-size: var(--text-small); line-height: 1.2; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: color .4s var(--spring); }
 .case-foot a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .case-card:hover .case-foot a { color: var(--color-indigo); }
+/* Tablet, as on the template: a 300px picture beside the text, the card only as tall as its content,
+   the facts still side by side with their divider */
 @media (max-width: 1199.98px) {
-  .case-facts { --case-fact: 24px; gap: 16px 32px; margin-top: 24px; }
-  .case-facts div, .case-facts div + div { padding: 0; border: 0; }
+  .case-inner { grid-template-columns: 300px minmax(0, 1fr); }
+  .case-inner .sys-visual { min-height: 0; padding: 40px 16px 24px; }
+  .case-inner .mock { zoom: .8; }
+  .case-facts { --case-fact: 24px; margin-top: 24px; }
 }
-@media (max-width: 960px) {
-  .case-inner { grid-template-columns: minmax(0, 1fr); }
-  .case-inner .sys-visual { min-height: 0; }
-}
+/* Phone: picture on top in a short strip, the two facts in equal columns. Our facts are words,
+   not the template's short figures, so they step down to 18px to fit side by side. */
 @media (max-width: 809.98px) {
+  .case-inner { grid-template-columns: minmax(0, 1fr); }
+  .case-inner .sys-visual { padding: 48px 16px 16px; }
+  .case-inner .mock { zoom: .72; }
   .case-main { padding: 24px 16px; }
   .case-main h3 { margin: 8px 0; }
+  .case-facts { display: grid; grid-template-columns: 1fr 1fr; --case-fact: 18px; }
+  .case-facts div { padding-right: 16px; }
+  .case-facts div + div { padding-left: 16px; }
   .case-foot { padding: 16px; }
 }
 </style>
