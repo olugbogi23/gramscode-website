@@ -2,7 +2,7 @@
 /** Pipeline-gap calculator. The visitor's numbers stay in the browser; `values` sets the starting figures. */
 import SectionHeading from './SectionHeading.astro';
 import Button from './Button.astro';
-import { CAL_URL } from '../data/site';
+import { BOOK_HREF } from '../data/site';
 
 interface Values { contacts: number; rate: number; target: number; deal: number; meet: number; close: number }
 interface Props {
@@ -17,7 +17,7 @@ const {
   eyebrow = 'The Real Cost',
   title = 'Your pipeline gap, in plain numbers.',
   intro = 'Enter your own numbers to see what the gap to your target reply rate is worth each month.',
-  cta = { label: 'Talk through your numbers', href: CAL_URL },
+  cta = { label: 'Talk through your numbers', href: BOOK_HREF },
   values = { contacts: 1000, rate: 1.5, target: 3, deal: 8000, meet: 40, close: 25 },
 } = Astro.props;
 

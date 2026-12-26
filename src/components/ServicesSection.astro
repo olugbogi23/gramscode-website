@@ -6,7 +6,7 @@ import TextLink from './TextLink.astro';
 import MockCard from './MockCard.astro';
 import GradientPanel from './GradientPanel.astro';
 import Icon from './Icon.astro';
-import { CAL_URL } from '../data/site';
+import { BOOK_HREF } from '../data/site';
 
 interface Link { label: string; href: string }
 interface Props {
@@ -24,23 +24,21 @@ interface Props {
 
 const {
   eyebrow = 'Services',
-  title = 'Try outbound before you commit.',
+  title = 'See results before you commit.',
   offerLabel = 'Free test campaign',
   offerTitle = 'We run a focused outbound test for you, free.',
-  offerText = 'Before you sign anything, we test outbound on one segment of your market. You see real replies from real buyers, and we tell you honestly whether outbound is worth scaling for you.',
+  offerText = "For those that qualify, we'll launch a campaign for your business at no cost if we don't have a current case study to show you or if you've never done outbound before. If it works, we partner. If not, you've lost nothing and learned more.",
   facts = [
     { label: "Who it's for", value: 'B2B companies with a clear offer and someone ready to take sales calls.' },
     { label: 'What it costs', value: 'The test is free. If you want to keep going, we share pricing on the strategy call, based on what the test shows.' },
   ],
-  primaryCta = { label: 'Apply for a free test campaign', href: CAL_URL },
-  secondaryCta = { label: 'Or book a strategy call', href: CAL_URL },
+  primaryCta = { label: 'Apply for free test campaign', href: BOOK_HREF },
+  secondaryCta = { label: 'Or book a strategy call', href: BOOK_HREF },
   planTag = 'How the test runs',
   plan = [
-    { title: 'Strategy call', text: 'We look at your offer and agree on one segment to test' },
-    { title: 'Target list', text: 'Researched accounts and buyers in that segment' },
-    { title: 'Messaging', text: 'Written for that segment and approved by you' },
-    { title: 'Launch', text: 'The campaign goes out and we monitor it closely' },
-    { title: 'Results', text: 'Replies, meetings and what we learned, shared honestly' },
+    { title: 'Apply', text: 'Tell us about your ICP, your offer, and your goals' },
+    { title: 'We launch', text: 'Real campaign, real prospects, real infrastructure' },
+    { title: 'See results', text: 'Get positive responses. Decide if you want more.' },
   ],
 } = Astro.props;
 
