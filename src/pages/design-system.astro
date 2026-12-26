@@ -4,7 +4,7 @@ import globalCss from '../styles/global.css?raw';
 import ColorSwatch from '../components/design-system/ColorSwatch.astro';
 import TypeSpecimen from '../components/design-system/TypeSpecimen.astro';
 import ComponentEntry from '../components/design-system/ComponentEntry.astro';
-import { CAL_URL } from '../data/site';
+import { BOOK_HREF } from '../data/site';
 
 import Button from '../components/Button.astro';
 import OutlineButton from '../components/OutlineButton.astro';
@@ -103,14 +103,14 @@ const path = (name: string) => `src/components/${name}.astro`;
       <h3 class="mt-0 mb-6 text-h3 font-medium">Atoms</h3>
       <ComponentEntry name="Button" path={path('Button')}>
         <div class="flex flex-wrap items-center gap-6">
-          <Button href={CAL_URL}>Large, for the hero</Button>
-          <Button href={CAL_URL} size="md">Medium, for body sections</Button>
-          <Button href={CAL_URL} size="sm">Small button</Button>
-          <Button href={CAL_URL} arrow={false}>No arrow</Button>
+          <Button href={BOOK_HREF}>Large, for the hero</Button>
+          <Button href={BOOK_HREF} size="md">Medium, for body sections</Button>
+          <Button href={BOOK_HREF} size="sm">Small button</Button>
+          <Button href={BOOK_HREF} arrow={false}>No arrow</Button>
         </div>
       </ComponentEntry>
-      <ComponentEntry name="OutlineButton" path={path('OutlineButton')} surface="white"><OutlineButton href={CAL_URL}>Book a Call</OutlineButton></ComponentEntry>
-      <ComponentEntry name="TextLink" path={path('TextLink')}><TextLink href={CAL_URL}>Or book a strategy call</TextLink></ComponentEntry>
+      <ComponentEntry name="OutlineButton" path={path('OutlineButton')} surface="white"><OutlineButton href={BOOK_HREF}>Book a Call</OutlineButton></ComponentEntry>
+      <ComponentEntry name="TextLink" path={path('TextLink')}><TextLink href={BOOK_HREF}>Or book a strategy call</TextLink></ComponentEntry>
       <ComponentEntry name="Eyebrow" path={path('Eyebrow')}><Eyebrow text="Section label" class="m-0" /></ComponentEntry>
       <ComponentEntry name="SectionHeading" path={path('SectionHeading')}><SectionHeading eyebrow="Section label" id="ds-heading-demo" title="A section heading goes here." /></ComponentEntry>
       <ComponentEntry name="SectionHeading (left aligned)" path={path('SectionHeading')}><SectionHeading eyebrow="Section label" id="ds-heading-left-demo" title="A left-aligned heading for two-column sections." align="left" width="md" /></ComponentEntry>

@@ -1,6 +1,7 @@
 /** SVG bodies for the Icon component. `line` = stroke width for line icons; brand marks carry their own token colours. */
 export const icons = {
   arrow: { vb: '0 0 16 16', line: 1.6, body: '<path d="M3 8h10M9 4l4 4-4 4"/>' },
+  'arrow-up': { vb: '0 0 16 16', line: 1.6, body: '<path d="M8 13V3M4 7l4-4 4 4"/>' },
   'check-circle': { vb: '0 0 20 20', line: 1.5, own: true, body: '<circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/>' },
   tick: { vb: '0 0 16 16', line: 1.4, body: '<circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/>' },
   cross: { vb: '0 0 16 16', line: 1.6, cap: true, body: '<path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>' },

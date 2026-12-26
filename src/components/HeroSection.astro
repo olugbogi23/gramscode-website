@@ -5,7 +5,7 @@ import Eyebrow from './Eyebrow.astro';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import heroGlow from '../assets/images/gc-hero-glow-700.webp';
-import { CAL_URL } from '../data/site';
+import { BOOK_HREF } from '../data/site';
 
 interface Link { label: string; href: string }
 interface Props {
@@ -24,8 +24,8 @@ const {
   eyebrow = 'For B2B teams · AI-powered outbound',
   title = 'Fill your B2B pipeline with qualified meetings.',
   lead = '<strong>AI-powered outbound</strong> that replaces hope with a repeatable system, from ICP definition to qualified meetings on your calendar.',
-  primaryCta = { label: 'Book a strategy call', href: CAL_URL },
-  secondaryCta = { label: 'Apply for a free test campaign', href: CAL_URL },
+  primaryCta = { label: 'Apply for a free test campaign', href: BOOK_HREF },
+  secondaryCta = { label: 'Check pipeline gap for free', href: '#pipeline-gap' },
   assuranceLead = 'Free 30-minute call.',
   assurance = "We'll tell you honestly whether outbound is a fit.",
   videoLabel = 'Video: How IngestLead builds your pipeline',
@@ -42,7 +42,11 @@ const {
       <p class="lead" set:html={lead} />
       <div class="cta-row">
         <Button href={primaryCta.href}>{primaryCta.label}</Button>
-        <a class="watch" href={secondaryCta.href} target="_blank" rel="noopener">
+        <a
+          class="watch"
+          href={secondaryCta.href}
+          {...(secondaryCta.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' })}
+        >
           <Icon name="flask" size={18} />
           {secondaryCta.label}
         </a>

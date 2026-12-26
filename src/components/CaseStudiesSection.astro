@@ -1,6 +1,6 @@
 ---
 /** Case-study cards: an example card on the left, the write-up, facts and a link on the right. Only publish write-ups the client has approved. */
-import { CAL_URL } from '../data/site';
+import { BOOK_HREF } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
 import MockCard from './MockCard.astro';
 import GradientPanel from './GradientPanel.astro';
@@ -41,7 +41,7 @@ const {
       { label: 'What we delivered', value: 'Market research' },
       { label: 'What we explained', value: 'Signal-based sourcing' },
     ],
-    link: { label: 'Get research on your market', href: CAL_URL },
+    link: { label: 'Get research on your market', href: BOOK_HREF },
   }],
 } = Astro.props;
 ---
@@ -67,7 +67,7 @@ const {
             </dl>
           </div>
           <div class="case-foot">
-            <a href={c.link.href} target="_blank" rel="noopener">{c.link.label} <Icon name="arrow" size={16} /></a>
+            <a href={c.link.href} {...(/^https?:/.test(c.link.href) ? { target: '_blank', rel: 'noopener' } : {})}>{c.link.label} <Icon name="arrow" size={16} /></a>
           </div>
         </div>
       </div></article>

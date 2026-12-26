@@ -7,7 +7,7 @@ import GlowPanel from './GlowPanel.astro';
 import LogoMark from './LogoMark.astro';
 import Icon from './Icon.astro';
 import type { IconName } from '../data/icons';
-import { CAL_URL, LINKEDIN_URL } from '../data/site';
+import { BOOK_HREF, LINKEDIN_URL } from '../data/site';
 
 interface Link { label: string; href: string }
 interface Social { label: string; href: string; icon: IconName }
@@ -38,7 +38,7 @@ const {
   socialTitle = 'Links',
   social = [
     { label: 'IngestLead founder on LinkedIn', href: LINKEDIN_URL, icon: 'linkedin-line' },
-    { label: 'Book a call on Cal.com', href: CAL_URL, icon: 'calendar' },
+    { label: 'Book a call', href: BOOK_HREF, icon: 'calendar' },
   ],
   owner = 'IngestLead',
 } = Astro.props;
@@ -63,7 +63,7 @@ const year = new Date().getFullYear();
           <h2>{socialTitle}</h2>
           <ul class="foot-social">
             {social.map((s) => (
-              <li><a href={s.href} target="_blank" rel="noopener" aria-label={s.label}><Icon name={s.icon} size={20} /></a></li>
+              <li><a href={s.href} {...(/^https?:/.test(s.href) ? { target: '_blank', rel: 'noopener' } : {})} aria-label={s.label}><Icon name={s.icon} size={20} /></a></li>
             ))}
           </ul>
         </div>

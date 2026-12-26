@@ -3,7 +3,7 @@
 import SectionHeading from './SectionHeading.astro';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
-import { CAL_URL } from '../data/site';
+import { BOOK_HREF } from '../data/site';
 
 interface Props {
   eyebrow?: string;
@@ -34,7 +34,7 @@ const {
     'Report on replies and meetings booked.',
     'Start with a free test campaign, so you see it work first.',
   ],
-  cta = { label: 'Apply for a free test campaign', href: CAL_URL },
+  cta = { label: 'Apply for a free test campaign', href: BOOK_HREF },
 } = Astro.props;
 ---
 <section class="why cv-auto" id="why-us" aria-labelledby="why-heading">

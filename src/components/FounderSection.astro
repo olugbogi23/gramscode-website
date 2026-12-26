@@ -3,7 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import founderPhoto from '../assets/images/gc-founder-afeez.jpg';
-import { CAL_URL, LINKEDIN_URL } from '../data/site';
+import { BOOK_HREF, LINKEDIN_URL } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
 import Button from './Button.astro';
 import TextLink from './TextLink.astro';
@@ -32,7 +32,7 @@ const {
     'Afeez is a GTM engineer with an MSc in Cybersecurity. He builds the AI-powered outbound systems behind IngestLead: finding the right companies, reading their buying signals, qualifying each account and personalising every message.',
     'Before IngestLead he worked as a cyber security analyst, helped develop SecGen, an open-source security testing tool, as a project intern at Teesside University, and spent more than three years teaching computer science. That background shapes how IngestLead works: qualify the company before paying for contact data, and keep a person approving every campaign before anything is sent.',
   ],
-  primaryCta = { label: 'Book a call with Afeez', href: CAL_URL },
+  primaryCta = { label: 'Book a call with Afeez', href: BOOK_HREF },
   secondaryCta = { label: 'Follow the build on LinkedIn', href: LINKEDIN_URL },
 } = Astro.props;
 ---
