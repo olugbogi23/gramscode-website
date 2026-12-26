@@ -29,7 +29,8 @@ for (const file of readdirSync(join(target, '_astro')).filter((f) => f.endsWith(
 }
 
 const html = readFileSync(join(built, 'index.html'), 'utf8')
-  .replaceAll('"/_astro/', '"_astro/')
+  // Every /_astro/ path, including the second and later sizes in a srcset (after a comma or space).
+  .replace(/(["\s,])\/_astro\//g, '$1_astro/')
   .replaceAll('href="/"', 'href="./"')
   .replaceAll('href="/#', 'href="#')
   // Same favicon and share image the live page already publishes; the deploy step rewrites "../" to "./".
@@ -37,7 +38,7 @@ const html = readFileSync(join(built, 'index.html'), 'utf8')
   .replaceAll('https://olugbogi23.github.io/og-image.png', `${pagesUrl}framerusercontent.com/images/ingestlead-og.png`)
   .replace('<meta property="og:type" content="website">', `<meta property="og:type" content="website"><meta property="og:url" content="${pagesUrl}">`);
 
-const leftovers = html.match(/(?:href|src)="\/(?!\/)[^"]*"/g);
+const leftovers = html.match(/(?:href|src|srcset)="\/(?!\/)[^"]*"|[\s,"]\/_astro\/[^\s,"]*/g);
 if (leftovers) {
   console.error(`Root-relative paths left in the page, which would break on GitHub Pages:\n${leftovers.join('\n')}`);
   process.exit(1);
