@@ -37,6 +37,9 @@ import ProcessSection from '../components/ProcessSection.astro';
 import ServicesSection from '../components/ServicesSection.astro';
 import FounderSection from '../components/FounderSection.astro';
 import FaqSection from '../components/FaqSection.astro';
+import BookingSection from '../components/BookingSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import GlowPanel from '../components/GlowPanel.astro';
 
 import clayLogo from '../assets/images/tools/clay.png';
 import smartleadLogo from '../assets/images/tools/smartlead.webp';
@@ -60,6 +63,8 @@ const sections = [
   { name: 'ServicesSection', C: ServicesSection },
   { name: 'FounderSection', C: FounderSection },
   { name: 'FaqSection', C: FaqSection },
+  { name: 'BookingSection', C: BookingSection },
+  { name: 'SiteFooter', C: SiteFooter },
 ];
 const path = (name: string) => `src/components/${name}.astro`;
 ---
@@ -125,6 +130,9 @@ const path = (name: string) => `src/components/${name}.astro`;
             <ul class="mock-rows" style="--row-gap:16px"><li class="mock-row"><Icon name="mail-solid" /><b>A row card</b><em>Status</em></li><li class="mock-row"><Icon name="phone-solid" /><b>Another row</b><em>Status</em></li></ul>
           </MockCard>
         </GradientPanel>
+      </ComponentEntry>
+      <ComponentEntry name="GlowPanel" path={path('GlowPanel')}>
+        <GlowPanel><div class="p-16 text-center text-body text-subtle">Card content goes here.</div></GlowPanel>
       </ComponentEntry>
       <ComponentEntry name="ToolTile" path={path('ToolTile')}>
         <ul class="m-0 flex list-none gap-4 p-0">

@@ -1,0 +1,36 @@
+---
+/**
+ * White rounded card with the hero's grid, blue-and-gold glow and grain, as on the template's
+ * booking and footer cards. glowTop and glowWidth place the glow (percent of the card).
+ */
+import { Image } from 'astro:assets';
+import heroGlow from '../assets/images/gc-hero-glow-700.webp';
+
+interface Props {
+  class?: string;
+  glowTop?: string;
+  glowWidth?: string;
+}
+const { class: className, glowTop = '42%', glowWidth = '115%' } = Astro.props;
+---
+<div class:list={['glow-panel', className]} style={`--glow-top:${glowTop};--glow-w:${glowWidth}`}>
+  <Image class="glow-panel-glow" src={heroGlow} width={700} height={337} quality={80} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+  <div class="glow-panel-grain" aria-hidden="true"></div>
+  <div class="glow-panel-body"><slot /></div>
+</div>
+
+<style is:global>
+.glow-panel {
+  position: relative; overflow: hidden; border-radius: 12px;
+  background: var(--color-white) url("../assets/images/gc-hero-grid.webp") 0 0 / 1386px auto repeat;
+}
+.glow-panel-glow, .glow-panel-grain { position: absolute; pointer-events: none; }
+.glow-panel-glow { top: var(--glow-top); width: var(--glow-w); left: calc((100% - var(--glow-w)) / 2); height: auto; max-width: none; }
+.glow-panel-grain {
+  inset: 0; opacity: .25;
+  background: url("../assets/images/gc-hero-noise.jpg") 0 0 / 449px 337px repeat;
+  -webkit-mask-image: linear-gradient(rgba(0,0,0,0) 22%, black 87%, rgba(0,0,0,0) 100%);
+          mask-image: linear-gradient(rgba(0,0,0,0) 22%, black 87%, rgba(0,0,0,0) 100%);
+}
+.glow-panel-body { position: relative; }
+</style>

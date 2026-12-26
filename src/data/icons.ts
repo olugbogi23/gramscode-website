@@ -5,6 +5,8 @@ export const icons = {
   tick: { vb: '0 0 16 16', line: 1.4, body: '<circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/>' },
   cross: { vb: '0 0 16 16', line: 1.6, cap: true, body: '<path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>' },
   flask: { vb: '0 0 18 18', line: 1.5, body: '<path d="M7 1.5h4M8 1.5v5L3.2 14.3A1.5 1.5 0 004.5 16.5h9a1.5 1.5 0 001.3-2.2L10 6.5v-5M5 11h8"/>' },
+  'linkedin-line': { vb: '0 0 20 20', line: 1.4, body: '<rect x="2.5" y="2.5" width="15" height="15" rx="2"/><path d="M6.5 9v5M6.5 6.3v.1M9.5 14V9M9.5 11.3c0-1.4 1-2.3 2.2-2.3s1.9.8 1.9 2.3V14"/>' },
+  calendar: { vb: '0 0 20 20', line: 1.4, body: '<rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4"/>' },
   'calendar-check': { vb: '0 0 20 20', line: 1.5, own: true, body: '<rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4M7 12.5l2 2 4-4"/>' },
   person: { vb: '0 0 18 18', body: '<circle cx="9" cy="6" r="3.2"/><path d="M2.5 16c.6-3.4 3.3-5.3 6.5-5.3s5.9 1.9 6.5 5.3z"/>' },
   search: { vb: '0 0 16 16', line: 1.5, own: true, plain: true, body: '<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>' },
