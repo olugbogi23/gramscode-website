@@ -1,0 +1,104 @@
+---
+/** The offer card: label, title, description, facts, two calls to action and a numbered plan beside it. */
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import TextLink from './TextLink.astro';
+import MockCard from './MockCard.astro';
+import GradientPanel from './GradientPanel.astro';
+import Icon from './Icon.astro';
+import { CAL_URL } from '../data/site';
+
+interface Link { label: string; href: string }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  offerLabel?: string;
+  offerTitle?: string;
+  offerText?: string;
+  facts?: { label: string; value: string }[];
+  primaryCta?: Link;
+  secondaryCta?: Link;
+  planTag?: string;
+  plan?: { title: string; text: string }[];
+}
+
+const {
+  eyebrow = 'Services',
+  title = 'Try outbound before you commit.',
+  offerLabel = 'Free test campaign',
+  offerTitle = 'We run a focused outbound test for you, free.',
+  offerText = 'Before you sign anything, we test outbound on one segment of your market. You see real replies from real buyers, and we tell you honestly whether outbound is worth scaling for you.',
+  facts = [
+    { label: "Who it's for", value: 'B2B companies with a clear offer and someone ready to take sales calls.' },
+    { label: 'What it costs', value: 'The test is free. If you want to keep going, we share pricing on the strategy call, based on what the test shows.' },
+  ],
+  primaryCta = { label: 'Apply for a free test campaign', href: CAL_URL },
+  secondaryCta = { label: 'Or book a strategy call', href: CAL_URL },
+  planTag = 'How the test runs',
+  plan = [
+    { title: 'Strategy call', text: 'We look at your offer and agree on one segment to test' },
+    { title: 'Target list', text: 'Researched accounts and buyers in that segment' },
+    { title: 'Messaging', text: 'Written for that segment and approved by you' },
+    { title: 'Launch', text: 'The campaign goes out and we monitor it closely' },
+    { title: 'Results', text: 'Replies, meetings and what we learned, shared honestly' },
+  ],
+} = Astro.props;
+
+// Seconds before each plan row rises in, one after another.
+const waits = [0.15, 0.2, 0.3, 0.35, 0.4];
+---
+<section class="offer cv-auto" id="services" aria-labelledby="offer-heading">
+  <SectionHeading eyebrow={eyebrow} id="offer-heading" title={title} />
+  <div class="offer-card reveal-card">
+    <div class="offer-inner">
+      <div class="offer-copy">
+        <p class="offer-label"><Icon name="flask" size={16} /> {offerLabel}</p>
+        <h3 class="offer-title">{offerTitle}</h3>
+        <p class="offer-text">{offerText}</p>
+        <dl class="offer-facts">
+          {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+        </dl>
+        <div class="offer-ctas">
+          <Button size="md" href={primaryCta.href}>{primaryCta.label}</Button>
+          <TextLink href={secondaryCta.href}>{secondaryCta.label}</TextLink>
+        </div>
+      </div>
+      <GradientPanel class="offer-visual" decorative={false} note={planTag}>
+        <MockCard kind="stack" style="max-width:432px">
+          <ol class="mock-rows reveal-group" style="--row-gap:12px">
+            {plan.map((p, i) => <li class="mock-row" style={`--wait:${waits[i] ?? 0.4}s`}><span class="n">{i + 1}</span><div><b>{p.title}</b><small>{p.text}</small></div></li>)}
+          </ol>
+        </MockCard>
+      </GradientPanel>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.offer { background: var(--color-section); padding: var(--section-y) var(--edge); }
+.offer-card {
+  margin-top: var(--head-gap); padding: var(--frame); border-radius: 8px; background: var(--brand-gradient);
+}
+.offer-inner {
+  display: grid; grid-template-columns: minmax(0, 608fr) minmax(0, 496fr); gap: 32px;
+  background: var(--color-white); border-radius: 8px; padding: 32px; box-shadow: var(--card-line);
+}
+.offer-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.offer-label { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 16px; padding: 4px 8px; border-radius: 4px; background: var(--color-indigo-soft); color: var(--color-indigo-deep); font-size: var(--text-small); line-height: 1.2; font-weight: 500; }
+.offer-title { margin: 0 0 16px; font-size: var(--text-h3); font-weight: 500; line-height: 1.2; color: var(--color-ink); max-width: 15em; }
+.offer-text { margin: 0 0 24px; font-size: var(--text-body); line-height: 1.5; color: var(--color-subtle); }
+.offer-facts { display: grid; gap: 12px; width: 100%; margin: 0 0 32px; padding: 24px 0 0; border-top: 1px solid var(--color-line-soft); font-size: var(--text-body); }
+.offer-facts div { display: grid; grid-template-columns: 112px 1fr; gap: 16px; color: var(--color-subtle); line-height: 1.5; }
+.offer-facts dt { color: var(--color-ink); font-weight: 500; }
+.offer-facts dd { margin: 0; }
+.offer-inner .offer-visual { min-height: 0; padding: 48px 24px 24px; }
+.offer-visual .mock-row { padding: 12px 16px; }
+@media (max-width: 960px) {
+  .offer-inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 809.98px) {
+  .offer-inner { padding: 24px 16px; gap: 24px; }
+  .offer-inner .offer-visual { padding: 48px 16px 24px; }
+  .offer-facts div { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>

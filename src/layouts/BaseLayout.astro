@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const {
+  title = 'IngestLead — AI-Powered GTM for B2B Agencies',
+  description = 'IngestLead builds the AI-powered outbound infrastructure that turns cold contacts into qualified pipeline. Email, LinkedIn, and calls.',
+  noindex = false,
+} = Astro.props;
+const ogImage = new URL('/og-image.png', Astro.site ?? Astro.url).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex, nofollow">}
+<link href="/favicon.svg" rel="icon" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+<script is:inline>document.documentElement.className += ' js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<slot />
+
+<script>
+/* Sections rise into view the first time they appear on screen */
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reveals = document.querySelectorAll('.reveal, .reveal-card, .reveal-group, .play-on-view');
+if (still || !('IntersectionObserver' in window)) {
+  reveals.forEach((el) => el.classList.add('in'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0 });
+  reveals.forEach((el) => io.observe(el));
+}
+
+/* Pause the logo and tag marquees while they are off-screen */
+if ('IntersectionObserver' in window) {
+  const mq = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting));
+  });
+  document.querySelectorAll('.ticker, .proc-chips').forEach((el) => mq.observe(el));
+}
+
+/* In-page links (About, Case Studies, FAQ): draw every lazily rendered section once
+   so the jump uses real heights, then land exactly on the target. */
+const jumpTo = (id: string, smooth: boolean) => {
+  const target = document.getElementById(id);
+  if (!target) return false;
+  const root = document.documentElement;
+  root.classList.add('cv-all');
+  target.scrollIntoView({ behavior: smooth && !still ? 'smooth' : 'auto' });
+  // Once the scroll settles, correct any drift from late layout, then let sections lazy-render again.
+  let done = false;
+  const settle = () => {
+    if (done) return;
+    done = true;
+    if (Math.abs(target.getBoundingClientRect().top) > 2) target.scrollIntoView();
+    requestAnimationFrame(() => root.classList.remove('cv-all'));
+  };
+  window.addEventListener('scrollend', settle, { once: true });
+  // Browsers without scrollend get a timer; the rest wait for the scroll itself, however long it runs.
+  if (!smooth || still) setTimeout(settle, 50);
+  else if (!('onscrollend' in window)) setTimeout(settle, 1200);
+  return true;
+};
+document.addEventListener('click', (e) => {
+  const link = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+  if (!link || link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
+  if (jumpTo(decodeURIComponent(link.hash.slice(1)), true)) {
+    e.preventDefault();
+    history.pushState(null, '', link.hash);
+    if (document.getElementById('mobile-menu')?.classList.contains('open')) document.querySelector<HTMLButtonElement>('.menu-btn')?.click();
+  }
+});
+if (location.hash) jumpTo(decodeURIComponent(location.hash.slice(1)), false);
+</script>
+</body>
+</html>

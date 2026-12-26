@@ -1,0 +1,38 @@
+---
+/** Grid of client quotes. Only publish quotes the client has approved. */
+import SectionHeading from './SectionHeading.astro';
+import TestimonialCard from './TestimonialCard.astro';
+
+interface Testimonial { name: string; company: string; initials: string; note?: string; quote: string }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  testimonials?: Testimonial[];
+}
+
+const {
+  eyebrow = 'Proof',
+  title = 'What teams say about our research.',
+  testimonials = [{
+    name: 'Talia',
+    company: 'Integrated Retail',
+    initials: 'IR',
+    note: 'Target-market research prepared by Afeez',
+    quote: '“[Afeez’s research documents] gave us a much clearer picture of our target market and how signal-based lead sourcing works.”',
+  }],
+} = Astro.props;
+---
+<section class="proof cv-auto" id="proof" aria-labelledby="proof-heading">
+  <SectionHeading eyebrow={eyebrow} id="proof-heading" title={title} />
+  <div class="quote-grid">
+    {testimonials.map((t) => (
+      <TestimonialCard class="reveal-card" name={t.name} company={t.company} initials={t.initials} note={t.note}>{t.quote}</TestimonialCard>
+    ))}
+  </div>
+</section>
+
+<style is:global>
+.proof { background: var(--color-section-alt); padding: var(--section-y) var(--edge); }
+.quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; margin: var(--head-gap) 0 0; }
+.quote-grid > :only-child { width: 100%; max-width: 784px; margin: 0 auto; }
+</style>

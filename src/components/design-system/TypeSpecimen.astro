@@ -1,0 +1,15 @@
+---
+/* Internal to /design-system: one row of the type scale. */
+interface Props {
+  label: string;
+  spec: string;
+}
+const { label, spec } = Astro.props;
+---
+<div class="grid gap-2 border-b border-line py-6 md:grid-cols-[14rem_1fr] md:gap-8">
+  <div class="text-sm text-muted">
+    <p class="m-0 font-medium text-ink">{label}</p>
+    <p class="m-0">{spec}</p>
+  </div>
+  <div class="min-w-0"><slot /></div>
+</div>

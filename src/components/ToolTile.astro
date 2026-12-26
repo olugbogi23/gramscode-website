@@ -1,0 +1,35 @@
+---
+/** White square tile holding one tool logo in the Tech Stack ticker. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  /** Wide wordmark logos get more width and less height. */
+  wide?: boolean;
+  /** Override the logo width as a share of the tile (Notion's mark needs 0.48). */
+  scale?: number;
+}
+const { image, alt, wide = false, scale } = Astro.props;
+const width = scale ? Math.round(100 * scale) : wide ? 80 : 64;
+const height = Math.round((width * image.height) / image.width);
+const raster = image.format !== 'svg';
+---
+<li class:list={['tool', { wide }]}>
+  {raster ? (
+    <Image src={image} alt={alt} width={width} height={height} widths={[width, width * 2]} sizes={`${width}px`} quality={80} loading="lazy" decoding="async" style={scale ? `width:${scale * 100}%;height:auto` : undefined} />
+  ) : (
+    /* Vector logos need no resizing, and the dev image endpoint rejects SVG, so they go straight to the hashed asset. */
+    <img src={image.src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={scale ? `width:${scale * 100}%;height:auto` : undefined} />
+  )}
+</li>
+
+<style is:global>
+.tool { flex: none; width: 100px; height: 100px; border-radius: 8px; background: var(--color-white); display: flex; align-items: center; justify-content: center; }
+.tool img { max-width: 64%; max-height: 56%; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+.tool.wide img { max-width: 80%; max-height: 40%; border-radius: 0; }
+@media (max-width: 809.98px) {
+  .tool { width: 72px; height: 72px; }
+}
+</style>

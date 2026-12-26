@@ -1,0 +1,82 @@
+---
+/**
+ * White product-style card that sits on a GradientPanel. The parts inside it (mock-person, mock-mail-head,
+ * mock-row, mock-kpis, mock-chart) are styled here.
+ * kind="card" is one padded card, "mail" is a card with a full-width header, "stack" leaves the white
+ * background to the separate cards inside it.
+ */
+interface Props {
+  kind?: 'card' | 'mail' | 'stack';
+  style?: string;
+}
+const { kind = 'card', style } = Astro.props;
+---
+<div class:list={['mock', `mock-${kind}`]} style={style}><slot /></div>
+
+<style is:global>
+.mock { width: 100%; max-width: 356px; font-size: 13px; line-height: 1.2; color: var(--color-subtle); }
+.mock-card, .mock-mail, .mock-row, .mock-kpis div, .mock-chart { background: var(--color-white); box-shadow: var(--card-line), var(--card-shadow); }
+.mock-card, .mock-mail { border-radius: 10px; }
+.mock-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+.mock-mail { overflow: hidden; }
+.mock-row, .mock-kpis div, .mock-chart { border-radius: 4px; }
+
+/* Prospect */
+.mock-person { display: flex; gap: 16px; align-items: center; width: 100%; padding-bottom: 16px; border-bottom: 1px solid var(--color-chip-border); }
+.mock-avatar { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--color-indigo-tint); box-shadow: var(--card-line); display: flex; align-items: center; justify-content: center; }
+.mock-person b { display: block; font-weight: 500; font-size: 16px; color: var(--color-ink); }
+.mock-person .mock-chips { margin-top: 8px; }
+.mock-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.mock-chips span, .mock-row em { padding: 2px 4px; border-radius: 2px; background: var(--color-fill); box-shadow: var(--card-line); }
+.mock-chips.good span, .mock-row em { padding: 4px 6px; font-style: normal; white-space: nowrap; background: var(--color-success-soft); box-shadow: inset 0 0 0 1px var(--color-success-line); }
+.mock-checks { list-style: none; width: 100%; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mock-checks li { display: flex; justify-content: space-between; align-items: center; min-height: 24px; font-size: 16px; font-weight: 500; color: var(--color-ink); }
+.mock-checks li::after { content: ""; width: 18px; height: 18px; margin-right: 3px; border-radius: 2px; background: var(--color-success) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
+.mock-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 4px; background: var(--color-navy); color: var(--color-white); font-size: var(--text-small); }
+
+/* Email */
+.mock-mail-head { display: grid; gap: 4px; padding: 16px; background: var(--color-fill); border-bottom: 1px solid var(--color-chip-border); font-size: 14px; line-height: 1.5; }
+.mock-mail-head b { font-weight: 400; color: var(--color-ink); }
+.mock-mail-body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }
+.mock-mail-body p { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: -.02em; }
+
+/* Rows of separate cards, joined by a line */
+.mock-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--row-gap, 32px); }
+.mock-row { position: relative; display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 16px; }
+.mock-row + .mock-row::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--row-gap, 32px); background: var(--color-white); }
+.mock-row > svg { flex: none; width: 32px; height: 32px; }
+.mock-row b, .mock-row small { display: block; }
+.mock-row b { font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--color-ink); }
+.mock-row small { font-size: 13px; line-height: 1.4; }
+.mock-row em { margin-left: auto; }
+.mock-row .n { flex: none; width: 32px; height: 32px; margin-right: 4px; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: var(--color-indigo); color: var(--color-white); font-size: var(--text-h5); font-weight: 500; }
+
+/* Dashboard */
+.mock-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.mock-kpis div { padding: 16px; font-size: 12px; }
+.mock-kpis strong { display: block; margin-bottom: 4px; font-size: 24px; font-weight: 400; color: var(--color-ink); }
+.mock-chart { padding: 24px; font-size: 12px; }
+.mock-chart > span { display: block; }
+.mock-plot { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; justify-items: center; height: 168px; margin-top: 8px; padding: 0 8px; border: solid var(--color-chip-border); border-width: 0 0 1px 1px; }
+.mock-plot i { width: 20px; height: var(--h); border-radius: 2px 2px 0 0; background: var(--color-faded); }
+.mock-plot i.hi { background: var(--color-indigo); }
+/* Dashed bracket from the note down to the tops of bars 04 and 05, as on the template.
+   Its legs end at each bar: 168px plot, bars 96px and 128px tall, bracket starts 20px down. */
+.mock-plot::before {
+  content: ""; position: absolute; left: 70%; right: 10%; top: 20px; height: 52px;
+  border-top: 1px dashed var(--color-connector);
+  background:
+    repeating-linear-gradient(to bottom, var(--color-connector) 0 3px, transparent 3px 6px) left top / 1px 52px no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-connector) 0 3px, transparent 3px 6px) right top / 1px 20px no-repeat;
+}
+.mock-plot::after { content: attr(data-note); position: absolute; right: 0; top: 2px; width: 40%; text-align: center; font-size: 10px; color: var(--color-indigo); }
+.mock-axis { display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; margin-top: 8px; padding: 0 8px; }
+.mock-axis b { font-weight: 500; color: var(--color-indigo); }
+@media (max-width: 1199.98px) {
+  .mock-card { padding: 16px; }
+}
+@media (max-width: 809.98px) {
+  .mock-person b, .mock-checks li, .mock-mail-body p, .mock-row b { font-size: 14px; }
+  .mock-row { padding: 12px; }
+}
+</style>

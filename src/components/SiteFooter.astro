@@ -1,0 +1,113 @@
+---
+/**
+ * Page footer on a glow card, laid out as on the template: about text and copyright on the left,
+ * link columns on the right, and the IngestLead wordmark across the full width below.
+ */
+import GlowPanel from './GlowPanel.astro';
+import LogoMark from './LogoMark.astro';
+import Icon from './Icon.astro';
+import type { IconName } from '../data/icons';
+import { CAL_URL, LINKEDIN_URL } from '../data/site';
+
+interface Link { label: string; href: string }
+interface Social { label: string; href: string; icon: IconName }
+interface Column { title: string; links: Link[] }
+interface Props {
+  about?: string;
+  columns?: Column[];
+  socialTitle?: string;
+  social?: Social[];
+  owner?: string;
+}
+
+const {
+  about = 'IngestLead builds AI-powered outbound for B2B teams, from choosing the right companies to qualified meetings on your calendar.',
+  columns = [
+    {
+      title: 'Menu',
+      links: [
+        { label: 'Home', href: '/' },
+        { label: 'How It Works', href: '/#how-it-works' },
+        { label: 'Case Studies', href: '/#case-studies' },
+        { label: 'Process', href: '/#process' },
+        { label: 'About', href: '/#founder' },
+        { label: 'FAQ', href: '/#faq' },
+      ],
+    },
+  ],
+  socialTitle = 'Links',
+  social = [
+    { label: 'IngestLead founder on LinkedIn', href: LINKEDIN_URL, icon: 'linkedin-line' },
+    { label: 'Book a call on Cal.com', href: CAL_URL, icon: 'calendar' },
+  ],
+  owner = 'IngestLead',
+} = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <GlowPanel class="foot-card" glowTop="20%" glowWidth="125%">
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="foot-logo" href="/" aria-label="IngestLead home"><LogoMark size={32} /><span>Ingest<strong>Lead</strong></span></a>
+        <p class="foot-text">{about}</p>
+        <p class="foot-copy">Copyright © {year} {owner}</p>
+      </div>
+      <div class="foot-cols">
+        {columns.map((c) => (
+          <nav class="foot-col" aria-label={c.title}>
+            <h2>{c.title}</h2>
+            <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </nav>
+        ))}
+        <div class="foot-col">
+          <h2>{socialTitle}</h2>
+          <ul class="foot-social">
+            {social.map((s) => (
+              <li><a href={s.href} target="_blank" rel="noopener" aria-label={s.label}><Icon name={s.icon} size={20} /></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <svg class="foot-word" viewBox="0 0 1312 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="foot-word-fill" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" style="stop-color: var(--color-blue)" />
+          <stop offset=".5" style="stop-color: var(--color-mist)" />
+          <stop offset="1" style="stop-color: var(--color-gold)" />
+        </linearGradient>
+      </defs>
+      <text x="0" y="200" textLength="1312" lengthAdjust="spacing" fill="url(#foot-word-fill)">IngestLead</text>
+    </svg>
+  </GlowPanel>
+</footer>
+
+<style is:global>
+.site-footer { background: var(--color-section-alt); padding: 24px; }
+.foot-card { max-width: 1400px; margin: 0 auto; }
+.foot-card > .glow-panel-body { padding: 72px 40px 32px; display: flex; flex-direction: column; gap: 112px; }
+.foot-top { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; width: 100%; max-width: var(--page); margin: 0 auto; }
+.foot-about { display: flex; flex-direction: column; }
+.foot-logo { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; text-decoration: none; color: var(--color-ink); }
+.foot-logo span { font-size: var(--text-h4); font-weight: 500; letter-spacing: -0.02em; }
+.foot-logo strong { font-weight: 700; }
+.foot-text { margin: 16px 0 54px; max-width: 400px; font-size: var(--text-body); line-height: 1.5; color: var(--color-subtle); }
+.foot-copy { margin: 0; font-size: var(--text-small); font-weight: 500; color: var(--color-muted); }
+.foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.foot-col h2 { margin: 0 0 16px; font-size: var(--text-h5); font-weight: 500; line-height: 1.3; letter-spacing: 0; color: var(--color-muted); }
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.foot-col a { font-size: var(--text-body); line-height: 1.5; color: var(--color-ink); text-decoration: none; }
+.foot-col a:hover { color: var(--color-indigo); }
+.foot-col .foot-social { grid-template-columns: repeat(2, 40px); gap: 12px; }
+.foot-social a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 4px; background: var(--color-fill); color: var(--color-subtle); box-shadow: var(--card-line); }
+.foot-social a:hover { color: var(--color-indigo); }
+.foot-word { display: block; width: 100%; height: auto; font-family: var(--font-sans); font-size: 262px; font-weight: 600; letter-spacing: -0.04em; opacity: .85;
+  -webkit-mask-image: linear-gradient(black 40%, transparent 100%); mask-image: linear-gradient(black 40%, transparent 100%); }
+@media (max-width: 809.98px) {
+  .site-footer { padding: 8px; }
+  .foot-card > .glow-panel-body { padding: 48px 16px 16px; gap: 56px; }
+  .foot-top { grid-template-columns: 1fr; gap: 40px; }
+  .foot-text { margin-bottom: 24px; }
+  .foot-cols { grid-template-columns: 1fr 1fr; }
+}
+</style>

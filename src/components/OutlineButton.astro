@@ -1,0 +1,22 @@
+---
+/** Secondary navy outline button, used in the navigation bar. */
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: className } = Astro.props;
+const external = /^https?:/.test(href);
+---
+<a class:list={['btn-outline', className]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}><slot />
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+</a>
+
+<style is:global>
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px;
+  border: 1px solid var(--color-navy); border-radius: 4px; color: var(--color-navy);
+  font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+.btn-outline:hover { background: var(--color-navy); color: var(--color-white); }
+</style>

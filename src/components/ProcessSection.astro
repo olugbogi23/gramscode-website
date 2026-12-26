@@ -1,0 +1,200 @@
+---
+/**
+ * Numbered steps from first call to launch, each with an illustration above it.
+ * On desktop the section pins while you scroll: the steps appear one after another
+ * and the line between the numbers fills in. Phones and reduced-motion get a plain list.
+ */
+import { getImage } from 'astro:assets';
+import listenerPoster from '../assets/images/call-listener-poster.jpg';
+import speakerPoster from '../assets/images/call-speaker-poster.jpg';
+import listenerVideo from '../assets/videos/call-listener.mp4';
+import speakerVideo from '../assets/videos/call-speaker.mp4';
+import SectionHeading from './SectionHeading.astro';
+import LogoMark from './LogoMark.astro';
+import Icon from './Icon.astro';
+
+type Visual = 'call' | 'chips' | 'live';
+interface Step { title: string; tag: string; text: string; visual: Visual }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  steps?: Step[];
+  /** Rows of work items scrolling in the 'chips' illustration; every other row runs the other way. */
+  chipRows?: string[][];
+}
+
+const {
+  eyebrow = 'Seamless Process',
+  title = 'From first call to live campaigns.',
+  steps = [
+    { visual: 'call', title: 'Strategy call', tag: '30 minutes', text: 'We look at your offer, your market and how you find clients today, and tell you honestly whether outbound is a fit.' },
+    { visual: 'chips', title: 'Setting the foundation', tag: 'Before launch', text: 'Market research, your ICP, a qualified list, the messaging and the sending setup. You approve everything before a single contact is reached.' },
+    { visual: 'live', title: 'Campaigns go live', tag: 'Launch', text: 'The first emails go out. We handle replies quickly, keep improving what works and report on replies and meetings booked.' },
+  ],
+  chipRows = [
+    ['Market analysis', 'ICP definition', 'Buying-signal mapping', 'Company qualification'],
+    ['Decision-maker search', 'Waterfall enrichment', 'Messaging', 'Email infrastructure'],
+    ['Domain warm-up', 'Reply handling', 'Pipeline reporting', 'Market analysis'],
+  ],
+} = Astro.props;
+
+const liveStats = [
+  { label: 'Replies', note: 'Answered quickly' },
+  { label: 'Meetings booked', note: 'Reported to you' },
+];
+
+// Two looping, muted call tiles: one listening (mic off), one speaking (sound bars).
+const poster = (src: typeof listenerPoster) => getImage({ src, width: 400, format: 'webp', quality: 80 });
+const tiles = [
+  { video: listenerVideo, poster: (await poster(listenerPoster)).src, speaking: false },
+  { video: speakerVideo, poster: (await poster(speakerPoster)).src, speaking: true },
+];
+---
+<section class="process" id="process" aria-labelledby="process-heading">
+  <div class="proc-stage">
+    <SectionHeading eyebrow={eyebrow} id="process-heading" title={title} width="lg" />
+    <ol class="proc-grid" style="list-style:none;padding:0">
+      {steps.map((s, i) => (
+        <li class="proc-step reveal-card">
+          <div class="proc-visual" aria-hidden="true"><div>
+            {s.visual === 'call' && <>
+              <div class="proc-bar"><b><LogoMark size={20} /><span>Ingest<strong>Lead</strong></span></b><span>Strategy call</span></div>
+              <div class="proc-call">
+                {tiles.map((t) => (
+                  <div class="proc-tile">
+                    <video src={t.video} poster={t.poster} width="400" height="300" muted loop playsinline preload="none"></video>
+                    {t.speaking
+                      ? <span class="proc-wave"><i></i><i></i><i></i><i></i></span>
+                      : <Icon name="mic-off" class="proc-mic" size={14} />}
+                  </div>
+                ))}
+              </div>
+            </>}
+            {s.visual === 'chips' && (
+              <div class="proc-chips">
+                {chipRows.map((row, r) => (
+                  <div class:list={['chip-row', { rev: r % 2 === 1 }]}><div style="display:contents">{row.map((c) => <span>{c}</span>)}</div><div style="display:contents" aria-hidden="true">{row.map((c) => <span>{c}</span>)}</div></div>
+                ))}
+              </div>
+            )}
+            {s.visual === 'live' && <>
+              <div class="proc-bar"><b><LogoMark size={20} /><span>Ingest<strong>Lead</strong></span></b><span class="proc-live">Live campaign</span></div>
+              <div class="proc-stats">
+                {liveStats.map((st) => <div><span><b>{st.label}</b><small>{st.note}</small></span><Icon name="chart" /></div>)}
+              </div>
+            </>}
+          </div></div>
+          <div class="proc-num"><span>{i + 1}</span></div>
+          <h3>{s.title}</h3>
+          <span class="proc-tag">{s.tag}</span>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style is:global>
+.process { background: var(--color-section); padding: var(--section-y) var(--edge); }
+.proc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; font-size: var(--text-small); line-height: 1.2; }
+.proc-step { position: relative; }
+.proc-visual { padding: var(--frame); border-radius: 8px; background: var(--brand-gradient); }
+.proc-visual > div { height: 215px; background: var(--color-fill); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; overflow: hidden; }
+.proc-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 25px; color: var(--color-muted); font-size: 12.8px; font-weight: 500; }
+.proc-bar b { display: flex; align-items: center; gap: 8px; color: var(--color-ink); font-weight: 500; font-size: 1.13rem; }
+.proc-live::before { content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%; background: var(--color-success); margin-right: .45em; vertical-align: middle; }
+.proc-call { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; min-height: 0; }
+.proc-tile { position: relative; border-radius: 6px; overflow: hidden; min-height: 0; background: var(--color-mist); }
+.proc-tile video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.proc-mic { position: absolute; left: .55em; bottom: .5em; color: var(--color-white); filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5)); }
+.proc-wave { position: absolute; left: .55em; bottom: .55em; display: flex; align-items: center; gap: 2px; height: 14px; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5)); }
+.proc-wave i { width: 2px; height: 100%; border-radius: 1px; background: var(--color-white); transform-origin: center; animation: proc-talk .9s ease-in-out infinite; }
+.proc-wave i:nth-child(2) { animation-delay: -.3s; }
+.proc-wave i:nth-child(3) { animation-delay: -.6s; }
+.proc-wave i:nth-child(4) { animation-delay: -.15s; }
+@keyframes proc-talk { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.proc-chips { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; margin: 0 -2px; -webkit-mask: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); mask: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); }
+.chip-row { display: flex; width: max-content; gap: 10px; animation: slide-left 32s linear infinite; }
+.chip-row.rev { animation-name: slide-right; }
+.chip-row span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; height: 38px; padding: 0 12px; border-radius: 4px; border: 2px solid transparent; background: linear-gradient(var(--color-white), var(--color-white)) padding-box, linear-gradient(255deg, var(--color-gold), var(--color-blue-mid)) border-box; color: var(--color-ink); font-weight: 500; }
+.chip-row span::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--color-indigo); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.2' fill='none' stroke='%235b6cf9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
+.proc-stats { flex: 1; display: grid; gap: 8px; margin-top: 16px; }
+.proc-stats div { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: 8px; background: var(--color-white); box-shadow: var(--card-line); }
+.proc-stats b { display: block; margin-bottom: 2px; font-size: var(--text-body); line-height: 1.3; color: var(--color-ink); font-weight: 500; }
+.proc-stats small { font-size: 12.8px; font-weight: 500; color: var(--color-muted); }
+.proc-stats svg { width: 24px; height: 24px; color: var(--color-indigo-muted); flex: none; }
+.proc-num { position: relative; display: flex; align-items: center; margin: 24px 0; }
+.proc-num span { position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 4px; font-size: var(--text-h5); background: var(--color-indigo); color: var(--color-white); display: flex; align-items: center; justify-content: center; font-weight: 500; }
+.proc-step:not(:last-child) .proc-num::after { content: ""; position: absolute; left: 0; right: -24px; height: 3px; background: linear-gradient(90deg, var(--color-sky), var(--color-gold)); }
+.proc-step h3 { margin: 0; font-size: var(--text-h4); line-height: 1.3; font-weight: 500; color: var(--color-ink); }
+.proc-tag { display: inline-block; margin: 12px 0; padding: 3px 9px; border-radius: 2px; font-weight: 500; background: linear-gradient(90deg, var(--color-tag-gold), var(--color-tag-blue)); color: var(--color-ink); }
+.proc-step p { margin: 0; font-size: var(--text-lead); line-height: 1.5; color: var(--color-subtle); }
+.off .chip-row { animation-play-state: paused; }
+
+/* Desktop: the section pins while you scroll through it (class set by the script below) */
+.process.pin { height: calc(100vh + 1500px); padding-top: 0; padding-bottom: 0; }
+.process.pin .proc-stage {
+  position: sticky; top: var(--stage-top, 0px); min-height: 100vh; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: center; padding: 40px 0;
+}
+/* --t runs 0 to 1 as you scroll: the step rises 50px into place with the wheel, as on the template */
+.process.pin .proc-grid .proc-step { opacity: var(--t, 0); transform: translateY(calc((1 - var(--t, 0)) * 50px)); transition: none; }
+.process.pin .proc-step:not(:last-child) .proc-num::after { transform: scaleX(var(--fill, 0)); transform-origin: left; }
+@media (max-width: 960px) {
+  .proc-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .proc-num { margin: 16px 0; }
+  .proc-step .proc-num::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-row, .proc-wave i { animation: none; }
+}
+</style>
+
+<script>
+const section = document.querySelector<HTMLElement>('.process');
+const stage = section?.querySelector<HTMLElement>('.proc-stage');
+if (section && stage) {
+  const steps = Array.from(section.querySelectorAll<HTMLElement>('.proc-step'));
+  const pinnable = window.matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
+  let queued = false;
+
+  // Steps appear across the first 80% of the pinned scroll; each line fills before the next step shows.
+  const update = () => {
+    queued = false;
+    if (!section.classList.contains('pin')) return;
+    const box = section.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight)));
+    const span = 0.8 / Math.max(1, steps.length - 1);
+    steps.forEach((step, i) => {
+      const rise = i === 0 ? 1 : (progress - i * span) / 0.07;
+      step.style.setProperty('--t', String(Math.min(1, Math.max(0, rise))));
+      step.style.setProperty('--fill', String(Math.min(1, Math.max(0, (progress - i * span) / span))));
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  // If the stage is taller than the screen, pin it so its bottom stays in view.
+  const fit = () => stage.style.setProperty('--stage-top', Math.min(0, window.innerHeight - stage.offsetHeight) + 'px');
+  const setMode = () => {
+    section.classList.toggle('pin', pinnable.matches);
+    if (!pinnable.matches) steps.forEach((step) => { step.style.removeProperty('--t'); step.style.removeProperty('--fill'); });
+    fit();
+    update();
+  };
+  pinnable.addEventListener('change', setMode);
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', () => { fit(); queue(); });
+  setMode();
+}
+
+/* Call tiles: play only while on screen, never for reduced-motion visitors */
+const videos = document.querySelectorAll<HTMLVideoElement>('.proc-tile video');
+if (videos.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    });
+  }, { rootMargin: '200px 0px' });
+  videos.forEach((v) => watcher.observe(v));
+}
+</script>

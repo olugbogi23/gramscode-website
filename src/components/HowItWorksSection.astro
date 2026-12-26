@@ -1,0 +1,217 @@
+---
+/**
+ * Walkthrough of the four steps: a title, three points and an example card each.
+ * Desktop (1200px and up) shows them as tabs. Narrower screens drop the tabs and stack every step
+ * as its own card, each rising in as it arrives, as the template does.
+ */
+import SectionHeading from './SectionHeading.astro';
+import MockCard from './MockCard.astro';
+import GradientPanel from './GradientPanel.astro';
+import Icon from './Icon.astro';
+
+type Visual = 'prospect' | 'email' | 'sequence' | 'dashboard';
+interface Step { id: string; tab: string; title: string; points: string[]; visual: Visual }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  steps?: Step[];
+}
+
+const {
+  eyebrow = 'How It Works',
+  title = 'We build the full-stack outbound system.',
+  steps = [
+    {
+      id: 'icp', tab: 'ICP Definition', visual: 'prospect',
+      title: 'Know exactly who to reach before you reach anyone.',
+      points: ['Built from closed-won data, not assumption', 'Buying trigger mapped before outreach starts', 'ICP scorecard your team can use in 60 seconds'],
+    },
+    {
+      id: 'message', tab: 'Message Format', visual: 'email',
+      title: 'Write outbound messages that feel relevant, timely, and hard to ignore.',
+      points: ['Personalised to the role and the buying signal', 'Frameworks tested across outbound campaigns', 'Clear hooks, calls to action and objection-aware copy'],
+    },
+    {
+      id: 'infra', tab: 'Outbound Infrastructure', visual: 'sequence',
+      title: 'Build a reliable outbound engine your team can scale with confidence.',
+      points: ['Domain setup and warm-up handled end to end', 'Deliverability first, so you stay out of spam folders', 'Lead routing and campaign workflows automated'],
+    },
+    {
+      id: 'report', tab: 'Pipeline Reporting', visual: 'dashboard',
+      title: 'Track what drives revenue and improve outbound with clarity.',
+      points: ['One report across campaigns and channels', 'Meetings, replies and pipeline in one place', 'See which messages and ICP segments perform best'],
+    },
+  ],
+} = Astro.props;
+
+const notes: Record<Visual, string> = {
+  prospect: 'Example prospect', email: 'Example email', sequence: 'Example sequence', dashboard: 'Example dashboard',
+};
+const kinds = { prospect: 'card', email: 'mail', sequence: 'stack', dashboard: 'stack' } as const;
+const bars = [31, 53, 26, 96, 128];
+---
+<section class="system" id="how-it-works" aria-labelledby="system-heading">
+  <SectionHeading eyebrow={eyebrow} id="system-heading" title={title} />
+  <div>
+    <div class="sys-tabs" role="tablist" aria-label={`The ${steps.length === 4 ? 'four' : steps.length} steps`}>
+      {steps.map((s, i) => (
+        <button class="sys-tab" type="button" role="tab" id={`sys-tab-${s.id}`} aria-controls={`sys-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'}><span>{s.tab}</span></button>
+      ))}
+    </div>
+    <div class="sys-panels">
+      {steps.map((s, i) => (
+        <div class="sys-panel sys-rise" role="tabpanel" id={`sys-${s.id}`} aria-labelledby={`sys-tab-${s.id}`} hidden={i !== 0}>
+          <div class="sys-copy">
+            <p class="sys-step">STEP {i + 1}</p>
+            <h3 class="sys-title">{s.title}</h3>
+            <ul class="sys-points">
+              {s.points.map((p) => <li><Icon name="check-circle" class="stroke-indigo" />{p}</li>)}
+            </ul>
+          </div>
+          <GradientPanel note={notes[s.visual]}>
+            <MockCard kind={kinds[s.visual]}>
+              {s.visual === 'prospect' && <>
+                <div class="mock-person"><span class="mock-avatar"><Icon name="person" class="fill-indigo" size={30} /></span><div><b>VP of Sales</b>Series B SaaS<div class="mock-chips"><span>180 employees</span><span>Hiring SDRs</span></div></div></div>
+                <ul class="mock-checks"><li>Buying trigger</li><li>Budget authority</li><li>ICP match</li></ul>
+                <div class="mock-chips good"><span>Situation-specific</span><span>Budget match</span><span>Strong ICP</span></div>
+                <span class="mock-btn">Send an outreach <Icon name="arrow" size={14} /></span>
+              </>}
+              {s.visual === 'email' && <>
+                <div class="mock-mail-head"><span>prospect@company.com</span><b>Noticed you’re scaling your SDR team</b></div>
+                <div class="mock-mail-body">
+                  <p>Hi [First name],<br>I noticed you’re scaling your SDR team. Most teams at your stage hit the same wall: volume without a tested ICP…</p>
+                  <div class="mock-chips good"><span>Situation-specific</span><span>Name trigger</span></div>
+                  <span class="mock-btn">Send message <Icon name="arrow" size={14} /></span>
+                </div>
+              </>}
+              {s.visual === 'sequence' && (
+                <ul class="mock-rows">
+                  <li class="mock-row"><Icon name="mail-solid" /><b>Personalised opener : Day 1</b><em>Sent</em></li>
+                  <li class="mock-row"><Icon name="linkedin-solid" /><b>Connection request : Day 3</b><em>Sent</em></li>
+                  <li class="mock-row"><Icon name="phone-solid" /><b>Call attempt : Day 7</b><em>Voicemail</em></li>
+                </ul>
+              )}
+              {s.visual === 'dashboard' && <>
+                <div class="mock-kpis"><div><strong>42</strong>Qualified meetings</div><div><strong>16</strong>Opportunities created</div></div>
+                <div class="mock-chart">
+                  <span>Meetings booked per week</span>
+                  <div class="mock-plot" data-note="After optimisation">{bars.map((h, n) => <i class:list={{ hi: n > 2 }} style={`--h:${h}px`}></i>)}</div>
+                  <div class="mock-axis">{bars.map((_, n) => n > 2 ? <b>0{n + 1}</b> : <span>0{n + 1}</span>)}</div>
+                </div>
+              </>}
+            </MockCard>
+          </GradientPanel>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.system { background: var(--color-section); padding: var(--section-y) var(--edge); }
+.sys-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: var(--head-gap); }
+.sys-tab {
+  padding: 5px 6px; border: 0; border-radius: 6px; background: var(--color-section-alt); cursor: pointer; font: inherit; display: flex;
+}
+.sys-tab span {
+  flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 4px; background: var(--color-fill);
+  font-size: var(--text-body); line-height: 1.5; color: var(--color-subtle);
+  box-shadow: var(--card-line); transition: background .4s var(--spring), color .4s var(--spring);
+}
+.sys-tab:hover span { background: var(--color-white); }
+.sys-tab[aria-selected="true"] { background: var(--brand-gradient); }
+.sys-tab[aria-selected="true"] span { background: var(--color-white); color: var(--color-ink); }
+.sys-panels { margin-top: 16px; }
+.sys-panel {
+  display: grid; grid-template-columns: minmax(0, 608fr) minmax(0, 496fr); gap: 32px;
+  background: var(--color-white); border-radius: 12px; padding: 32px; box-shadow: var(--card-line);
+}
+.sys-panel[hidden] { display: none; }
+.sys-panel.enter .mock { animation: mock-in .8s var(--spring-card) both; }
+@keyframes mock-in { from { opacity: 0; transform: translateY(20px) scaleY(.8); } to { opacity: 1; transform: none; } }
+.sys-panel .sys-visual { min-height: 470px; }
+.sys-copy { display: flex; flex-direction: column; padding: 24px 0; }
+.sys-step { margin: 0 0 6px; font-size: var(--text-small); line-height: 1.2; font-weight: 500; color: var(--color-indigo); }
+.sys-title { margin: 0; font-size: var(--text-h3); font-weight: 500; line-height: 1.2; color: var(--color-ink); max-width: 16em; text-wrap: balance; }
+.sys-points { list-style: none; margin: auto 0 0; padding: 24px 0 0; display: grid; gap: 12px; font-size: var(--text-body); line-height: 1.5; color: var(--color-subtle); }
+.sys-points li { display: flex; align-items: flex-start; gap: 8px; }
+.sys-points svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+/* Below 1200px: no tabs, all four steps stacked 24 apart, picture under the text */
+@media (max-width: 1199.98px) {
+  .sys-tabs { display: none; }
+  .sys-panels { display: grid; gap: 24px; margin-top: var(--head-gap); }
+  .sys-panel, .sys-panel[hidden] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .sys-copy { padding: 0; }
+  .sys-title { max-width: none; }
+  .js .sys-rise {
+    opacity: 0; transform: translateY(50px);
+    transition: opacity .8s var(--spring-card) .1s, transform .8s var(--spring-card) .1s;
+  }
+  .js .sys-rise.in { opacity: 1; transform: none; }
+}
+@media (max-width: 809.98px) {
+  .sys-panel, .sys-panel[hidden] { padding: 24px 16px; gap: 24px; }
+  .sys-points { padding-top: 16px; gap: 8px; }
+  /* As on the template: the example card keeps its desktop layout at about 72% size,
+     centred in a 330px picture (a little taller only when a card needs the room) */
+  .sys-panel .sys-visual { min-height: 330px; padding: 40px 16px 16px; }
+  .system .mock { zoom: .72; }
+  .system .mock-card { padding: 24px; }
+  .system .mock-row { padding: 16px; }
+  .system .mock-person b, .system .mock-checks li, .system .mock-mail-body p, .system .mock-row b { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sys-panel.enter .mock { animation: none; }
+  .js .sys-rise { opacity: 1; transform: none; transition: none; }
+}
+</style>
+
+<script>
+/* Tabs: click, or move with the arrow keys. Each example card settles in when its tab opens. */
+const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.sys-tab'));
+const show = (index: number, focus = false) => {
+  const current = (index + tabs.length) % tabs.length;
+  tabs.forEach((tab, n) => {
+    const on = n === current;
+    const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    if (panel) { panel.hidden = !on; panel.classList.toggle('enter', on); }
+  });
+  if (focus) tabs[current].focus();
+};
+tabs.forEach((tab, n) => {
+  tab.addEventListener('click', () => { if (tab.getAttribute('aria-selected') !== 'true') show(n); });
+  tab.addEventListener('keydown', (e) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (step) { e.preventDefault(); show(n + step, true); }
+  });
+});
+
+/* Below 1200px the tabs are hidden and every step shows as its own card. */
+const stacked = window.matchMedia('(max-width: 1199.98px)');
+const panels = Array.from(document.querySelectorAll<HTMLElement>('.sys-panel'));
+const setLayout = () => {
+  if (stacked.matches) {
+    panels.forEach((p) => { p.hidden = false; p.removeAttribute('role'); p.classList.remove('enter'); });
+  } else {
+    // Back to tabs: only the selected step's panel shows.
+    panels.forEach((p, n) => {
+      p.setAttribute('role', 'tabpanel');
+      p.hidden = tabs[n]?.getAttribute('aria-selected') !== 'true';
+    });
+  }
+};
+stacked.addEventListener('change', setLayout);
+setLayout();
+
+/* Stacked cards rise in the first time each one scrolls into view. */
+if ('IntersectionObserver' in window) {
+  const rise = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  panels.forEach((p) => rise.observe(p));
+} else {
+  panels.forEach((p) => p.classList.add('in'));
+}
+</script>

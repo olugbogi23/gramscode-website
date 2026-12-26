@@ -1,0 +1,43 @@
+---
+/** A row of PointCards stating the company's point of view. */
+import SectionHeading from './SectionHeading.astro';
+import PointCard from './PointCard.astro';
+import Icon from './Icon.astro';
+import type { IconName } from '../data/icons';
+
+interface Point { icon: IconName; title: string; text: string }
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  points?: Point[];
+}
+
+const {
+  eyebrow = 'Our Point of View',
+  title = 'Three things most outbound agencies won’t tell you.',
+  points = [
+    { icon: 'filter', title: 'More emails won’t fix it', text: 'Sending more is the easy answer. A list built on the wrong companies just fails faster. We qualify every company before anyone on it gets an email.' },
+    { icon: 'pulse', title: 'A signal is not a reason', text: 'A company posting a job is not a reason to email them. We check that each signal is recent, relevant and backed by others first.' },
+    { icon: 'person-check', title: 'AI shouldn’t press send', text: 'AI can research, score and draft. It should not decide what goes out in your name. A person approves every campaign before it is sent.' },
+  ],
+} = Astro.props;
+---
+<section class="truths cv-auto" id="point-of-view" aria-labelledby="truths-heading">
+  <SectionHeading eyebrow={eyebrow} id="truths-heading" title={title} width="lg" />
+  <div class="truth-grid">
+    {points.map((p) => (
+      <PointCard title={p.title} class="reveal-card">
+        <Icon slot="icon" name={p.icon} />
+        {p.text}
+      </PointCard>
+    ))}
+  </div>
+</section>
+
+<style is:global>
+.truths { background: var(--color-section); padding: var(--section-y) var(--edge); }
+.truth-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: center; gap: 16px; margin-top: var(--head-gap-sm); }
+@media (max-width: 960px) {
+  .truth-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>

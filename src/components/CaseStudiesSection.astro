@@ -1,0 +1,125 @@
+---
+/** Case-study cards: an example card on the left, the write-up, facts and a link on the right. Only publish write-ups the client has approved. */
+import { CAL_URL } from '../data/site';
+import SectionHeading from './SectionHeading.astro';
+import MockCard from './MockCard.astro';
+import GradientPanel from './GradientPanel.astro';
+import Icon from './Icon.astro';
+import type { IconName } from '../data/icons';
+
+interface CaseStudy {
+  company: string;
+  initials: string;
+  mockNote: string;
+  mockSteps: { icon: IconName; label: string; status: string }[];
+  title: string;
+  text: string;
+  facts: { label: string; value: string }[];
+  link: { label: string; href: string };
+}
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  cases?: CaseStudy[];
+}
+
+const {
+  eyebrow = 'Case Studies',
+  title = 'What the work looks like.',
+  cases = [{
+    company: 'Integrated Retail',
+    initials: 'IR',
+    mockNote: 'What we shared',
+    mockSteps: [
+      { icon: 'search', label: 'Target-market research', status: 'Shared' },
+      { icon: 'trend-up', label: 'Signal-based lead sourcing', status: 'Explained' },
+      { icon: 'lines', label: 'Our outbound process', status: 'Walked through' },
+    ],
+    title: 'A clearer view of the target market.',
+    text: 'We took the Integrated Retail team through our process and shared research on their target market, including how signal-based lead sourcing works. After discussing it internally, the team chose to build on their existing tools for now.',
+    facts: [
+      { label: 'What we delivered', value: 'Market research' },
+      { label: 'What we explained', value: 'Signal-based sourcing' },
+    ],
+    link: { label: 'Get research on your market', href: CAL_URL },
+  }],
+} = Astro.props;
+---
+<section class="cases" id="case-studies" aria-labelledby="cases-heading">
+  <SectionHeading eyebrow={eyebrow} id="cases-heading" title={title} width="md" />
+  <div class="case-list">
+    {cases.map((c) => (
+      <article class="case-card reveal-card"><div class="case-inner">
+        <GradientPanel note={c.mockNote}>
+          <MockCard kind="stack" style="max-width:384px">
+            <ul class="mock-rows">
+              {c.mockSteps.map((s) => <li class="mock-row"><Icon name={s.icon} class="stroke-indigo" /><b>{s.label}</b><em>{s.status}</em></li>)}
+            </ul>
+          </MockCard>
+        </GradientPanel>
+        <div class="case-body">
+          <div class="case-main">
+            <div class="case-logo"><i aria-hidden="true">{c.initials}</i>{c.company}</div>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <dl class="case-facts">
+              {c.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+            </dl>
+          </div>
+          <div class="case-foot">
+            <a href={c.link.href} target="_blank" rel="noopener">{c.link.label} <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+      </div></article>
+    ))}
+  </div>
+</section>
+
+<style is:global>
+.cases { background: var(--color-section); padding: var(--section-y) var(--edge); }
+.case-list { margin-top: var(--head-gap); display: grid; gap: 24px; }
+/* Grey frame that turns into the blue-to-gold one on hover. The whole card follows its link. */
+.case-card { position: relative; padding: 12px; border-radius: 12px; background: var(--color-section-alt); }
+.case-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--brand-gradient); opacity: 0; transition: opacity .4s var(--spring); }
+.case-card:hover::before, .case-card:focus-within::before { opacity: 1; }
+.case-inner { position: relative; display: grid; grid-template-columns: minmax(0, 480fr) minmax(0, 696fr); border-radius: 10px; overflow: hidden; background: var(--color-white); }
+.case-inner::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--card-line); pointer-events: none; }
+.case-inner .sys-visual { border-radius: 0; min-height: 386px; }
+.case-body { display: flex; flex-direction: column; font-size: var(--text-body); line-height: 1.5; }
+.case-main { padding: 32px; }
+.case-logo { display: flex; align-items: center; gap: 8px; font-weight: 500; line-height: 24px; color: var(--color-subtle); }
+.case-logo i { font-style: normal; width: 24px; height: 24px; border-radius: 4px; background: var(--color-navy); color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+.case-main h3 { margin: 16px 0; font-size: var(--text-h3); font-weight: 500; line-height: 1.2; color: var(--color-ink); text-wrap: balance; }
+.case-main p { margin: 0; color: var(--color-subtle); }
+.case-facts { display: flex; flex-wrap: wrap; gap: 16px 0; margin: 32px 0 0; }
+.case-facts div { padding-right: 24px; }
+.case-facts div + div { padding-left: 24px; border-left: 1px solid var(--color-line); }
+.case-facts dt { order: 2; margin-top: 2px; color: var(--color-muted); font-size: var(--text-small); line-height: 1.2; font-weight: 500; }
+.case-facts dd { margin: 0; font-size: var(--case-fact, 28px); font-weight: 500; line-height: 1.2; color: var(--color-ink); letter-spacing: -0.02em; }
+.case-facts div { display: flex; flex-direction: column; }
+.case-foot { margin-top: auto; background: var(--color-fill); padding: 20px 32px; border-top: 1px solid var(--color-chip-border); }
+.case-foot a { color: var(--color-ink); font-size: var(--text-small); line-height: 1.2; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: color .4s var(--spring); }
+.case-foot a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.case-card:hover .case-foot a { color: var(--color-indigo); }
+/* Tablet, as on the template: a 300px picture beside the text, the card only as tall as its content,
+   the facts still side by side with their divider */
+@media (max-width: 1199.98px) {
+  .case-inner { grid-template-columns: 300px minmax(0, 1fr); }
+  .case-inner .sys-visual { min-height: 0; padding: 40px 16px 24px; }
+  .case-inner .mock { zoom: .8; }
+  .case-facts { --case-fact: 24px; margin-top: 24px; }
+}
+/* Phone: picture on top in a short strip, the two facts in equal columns. Our facts are words,
+   not the template's short figures, so they step down to 18px to fit side by side. */
+@media (max-width: 809.98px) {
+  .case-inner { grid-template-columns: minmax(0, 1fr); }
+  .case-inner .sys-visual { padding: 48px 16px 16px; }
+  .case-inner .mock { zoom: .72; }
+  .case-main { padding: 24px 16px; }
+  .case-main h3 { margin: 8px 0; }
+  .case-facts { display: grid; grid-template-columns: 1fr 1fr; --case-fact: 18px; }
+  .case-facts div { padding-right: 16px; }
+  .case-facts div + div { padding-left: 16px; }
+  .case-foot { padding: 16px; }
+}
+</style>

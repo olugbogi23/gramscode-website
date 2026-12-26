@@ -1,0 +1,33 @@
+---
+/**
+ * Eyebrow + h2 used at the top of every section, centred unless align="left".
+ * As on the template, the badge, the heading and any subtitle each rise 30px into place together,
+ * a beat after the block comes into view.
+ * width sets where the heading wraps: sm 490px, md 600px, lg 800px. Extra content (a subtitle) goes in the slot.
+ */
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  id: string;
+  width?: 'sm' | 'md' | 'lg';
+  align?: 'center' | 'left';
+}
+const { eyebrow, title, id, width = 'sm', align = 'center' } = Astro.props;
+---
+<div class:list={['section-head', `head-${width}`, { 'head-left': align === 'left' }, 'reveal-group']}>
+  <Eyebrow text={eyebrow} />
+  <h2 id={id}>{title}</h2>
+  <slot />
+</div>
+
+<style is:global>
+.section-head .eyebrow { margin: 0; --wait: 0s; }
+.section-head > h2 ~ * { --wait: .3s; }
+.section-head { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: 0 auto; text-align: center; }
+.head-sm { max-width: 490px; }
+.head-md { max-width: 600px; }
+.head-lg { max-width: 800px; }
+.head-left { align-items: flex-start; margin: 0; text-align: left; }
+</style>

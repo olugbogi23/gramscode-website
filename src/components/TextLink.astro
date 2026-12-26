@@ -1,0 +1,15 @@
+---
+/** Underlined text link that sits beside a Button. */
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: className } = Astro.props;
+const external = /^https?:/.test(href);
+---
+<a class:list={['offer-link', className]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}><slot /></a>
+
+<style is:global>
+.offer-link { font-size: var(--text-label); color: var(--color-ink); text-underline-offset: 4px; padding-bottom: 8px; }
+.offer-link:hover { color: var(--color-blue); }
+</style>

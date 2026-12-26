@@ -1,0 +1,29 @@
+---
+/** Blue-to-gold gradient backdrop that holds a MockCard. Decorative by default (hidden from screen readers). */
+interface Props {
+  class?: string;
+  decorative?: boolean;
+  /** Small label in the top corner. Use it to mark made-up sample data as an example. */
+  note?: string;
+}
+const { class: className, decorative = true, note } = Astro.props;
+---
+<div class:list={['sys-visual', className]} aria-hidden={decorative ? 'true' : undefined}>
+  {note && <span class="sys-note">{note}</span>}
+  <slot />
+</div>
+
+<style is:global>
+.sys-visual {
+  position: relative; border-radius: 10px; min-height: 320px;
+  display: flex; align-items: center; justify-content: center; padding: 48px 32px;
+  background: radial-gradient(135% 142% at 73% -21%, var(--color-gold) 0%, var(--color-mist) 48.4%, var(--color-blue) 100%);
+}
+.sys-note { position: absolute; left: 16px; top: 16px; padding: 2px 6px; border-radius: 2px; background: var(--color-white); font-size: 12px; line-height: 1.4; color: var(--color-subtle); }
+@media (max-width: 1199.98px) {
+  .sys-visual { padding: 48px 16px 32px; }
+}
+@media (max-width: 809.98px) {
+  .sys-visual { min-height: 0; }
+}
+</style>
